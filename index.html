@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-rTAEfDTozNAX5F62H49UQgAyz5FsH+z1jJ2cwtTPf1I='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://wevourgmybqckzarhynq.supabase.co http://localhost:*; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-5ZcSE1tOSAaFxeA90dhyb/684q84aBYiXUnyevTRC7E='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://wevourgmybqckzarhynq.supabase.co http://localhost:*; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nossa Liga</title>
 <meta name="theme-color" content="#164734">
@@ -714,6 +714,12 @@ table.cls .posb.lead{background:linear-gradient(180deg,#FFE27A,var(--gold2))!imp
 
 .ctag{display:inline-block;margin:3px 0 0;font-size:11px;padding:2px 8px;white-space:nowrap}
 .tv .ctag{font-size:.7em}
+
+.pfchips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.pfcols{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:0 0 14px}@media(max-width:700px){.pfcols{grid-template-columns:1fr}}
+.pfl{list-style:none;margin:0;padding:0}.pfl li{display:flex;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line);font-size:14px}
+.pfl .pfo{flex:1;min-width:0}.pfl small{display:block;color:var(--t2);font-size:12px}.pfl .tag{min-width:24px;text-align:center}
+@media(max-width:560px){.modal .kpis .kpi{flex:1 1 30%!important;padding:8px 10px}}
 </style>
 </head>
 <body>
@@ -2042,21 +2048,28 @@ A.rkCell=d=>{if(!C(d.cid))return render();const c=C(d.cid),ms=entMatches(d.id,d.
 A.rkTot=d=>{const st={season:d.season,champ:d.champ,mode:d.mode,q:'',inactive:true},{tours,list}=computeRanking(st),r=list.find(x=>x.id===d.id);if(!r)return;let body;
  if(d.mode==='d'){const t=T(d.id),trs=d.champ==='all'?(t.transfers||[]).filter(x=>d.season==='all'||String(x.season)===d.season):[];
   body=`<h2>Pontos recebidos por transferência</h2>${trs.length?`<ul class="rows">${trs.map(x=>`<li style="display:block"><b>${esc(P(x.playerId)?.name)}</b> — dupla anterior: ${esc(x.fromLabel)}<br><small class="muted">Pontuação de origem: ${fmt(x.base)} × ${x.pct}% = <b>${fmt(x.points)}</b></small></li>`).join('')}</ul>`:'<p class="muted">Nenhum ponto transferido.</p>'}`}
- else{const ds=db.teams.filter(t=>t.players.includes(d.id));body=`<h2>Duplas do jogador</h2>${ds.length?`<ul class="rows">${ds.map(t=>`<li>${esc(dl(t))} <span class="tag ${t.active?'ok':'off'}">${t.active?'Ativa':'Inativa'}</span></li>`).join('')}</ul>`:'<p class="muted">Sem duplas.</p>'}`}
+ else body='';
  const played=[...tours].filter(c=>r.per[c.id]&&r.per[c.id].j>0).sort((a,b)=>when(b)-when(a)),sum=k=>played.reduce((a,c)=>a+r.per[c.id][k],0);
  const teamIn=c=>d.mode==='d'?d.id:champTeams(c).find(tid=>T(tid)&&T(tid).players.includes(d.id)),partner=c=>{const t=T(teamIn(c));return t?(t.players.filter(x=>x!==d.id).map(x=>P(x)?.name||'?').join(' / ')||'—'):'—'};
  const place=c=>{if(statusKey(c)!=='done')return'Em andamento';const k=r.per[c.id];if(k.place)return PLL[k.place-1];const tid=teamIn(c),g=(champTiers(c)||[]).find(z=>z.includes(tid)),p=champPlace(c,tid);return p?p+'º lugar'+(g&&g.length>1?' (empate)':''):'—'},bn=c=>r.per[c.id].bonus||0,sumB=played.reduce((a,c)=>a+bn(c),0);
  const kp=(l,v)=>`<div class="kpi" style="min-width:0;flex:1"><small>${l}</small><b>${v}</b></div>`;
+ // perfil (só jogador): conquistas, últimos jogos e parceiros, a partir dos torneios dos filtros atuais
+ let prof='';if(d.mode==='i'){const nm=id=>esc(dl(T(id))),pods=played.filter(c=>{const k=r.per[c.id];return k.place&&k.place<=3});
+  const ga=[];for(const c of played)for(const ph of [...c.phases].reverse())for(const rd of [...ph.rounds].reverse())for(const m of [...rd.matches].reverse()){if(ga.length>=5)break;if(mStatus(m)!=='done')continue;const me=[m.a,m.b].find(t=>T(t)&&T(t).players.includes(d.id));if(!me)continue;const op=me===m.a?m.b:m.a,w=winner(m)===me;ga.push({c,w,op,wo:!!m.wo,s:(m.sets||[]).map(x=>me===m.a?x:[x[1],x[0]]).map(x=>x.join('×')).join(' ')})}
+  const pm={};played.forEach(c=>{const k=r.per[c.id],n=partner(c),x=pm[n]=pm[n]||{n,t:0,j:0,v:0};x.t++;x.j+=k.j;x.v+=k.v});const pl=Object.values(pm).sort((a,b)=>b.j-a.j);
+  prof=(pods.length?`<div class="pfchips">${pods.map(c=>{const k=r.per[c.id].place;return`<span class="tag ${k===1?'mine':'done'}">${k===1?'🏆 Campeão':k+'º lugar'} · ${esc(c.name)}</span>`}).join('')}</div>`:'')+
+   `<div class="pfcols"><div><h2>Últimos jogos</h2>${ga.length?`<ul class="pfl">${ga.map(g=>`<li><span class="tag ${g.w?'done':'div'}">${g.w?'V':'D'}</span><span class="pfo">× ${nm(g.op)}<small>${esc(g.c.name)}${g.wo?' · W.O.':''}</small></span><b>${g.s}</b></li>`).join('')}</ul>`:'<p class="muted">Nenhum jogo encerrado.</p>'}</div>`+
+   `<div><h2>Parceiros</h2>${pl.length?`<ul class="pfl">${pl.map(x=>`<li><span class="pfo">${esc(x.n)}<small>${x.t} torneio${x.t===1?'':'s'} · ${x.j} jogos</small></span><b>${x.j?Math.round(x.v*100/x.j):0}%</b></li>`).join('')}</ul>`:'<p class="muted">Sem parceiros nos torneios filtrados.</p>'}</div></div>`}
  let pban='';if(r.parts&&r.en){const mp=+db.settings.minP||0,low=r.parts.filter(x=>x.n*100<mp*r.en);
   if(mp&&low.length&&r.active){const pp=computeRanking({...st,inactive:false,noMin:true}).list.find(x=>x.id===r.id);pban=`<div class="pban low">${I.alert}<div><b>Fora da zona de classificação por participação</b><p>${pp&&pp.pos&&pp.pos!==r.pos?`Pelos pontos ${d.mode==='d'?'esta dupla':'este jogador'} estaria em <b>${pp.pos}º</b>. Está em <b>${r.pos}º</b> porque `:'Não concorre à vaga porque '}${low.map(x=>`<b>${esc(P(x.p)?.name||'?')}</b> jogou <b>${x.n} de ${r.en}</b> etapas encerradas (${Math.floor(x.n/r.en*100)}%)`).join(' e ')}. O mínimo para classificar é <b>${mp}%</b>.</p><small>${esc(partTip(r))}</small><small>A participação é recalculada a cada etapa encerrada.</small></div></div>`}
   else pban=`<div class="pban">${HI.check}<div><b>Participação: ${esc(partTip(r))}</b>${mp?`<small>Mínimo para classificar: ${mp}% das etapas encerradas.</small>`:''}</div></div>`}
- modal(`${mHead('Detalhamento da pontuação',esc(r.name))}${pban}
- <div class="kpis" style="margin:6px 0 14px">${kp('TRANSFERIDOS',fmt(r.tr))}${kp('TORNEIOS',played.length)}${kp('PONTOS CONQUISTADOS',fmt(r.total-r.tr))}${kp('TOTAL ATUAL',fmt(r.total))}</div>
+ modal(`${mHead(d.mode==='i'?'Perfil do jogador':'Detalhamento da pontuação',esc(r.name))}${pban}
+ <div class="kpis" style="margin:6px 0 14px">${d.mode==='i'?kp('TORNEIOS',played.length)+kp('JOGOS',r.j)+kp('VITÓRIAS',r.v)+kp('APROVEIT.',(r.j?Math.round(r.v*100/r.j):0)+'%')+kp('SALDO',(r.dp>0?'+':'')+r.dp)+kp('TOTAL',fmt(r.total)):kp('TRANSFERIDOS',fmt(r.tr))+kp('TORNEIOS',played.length)+kp('PONTOS CONQUISTADOS',fmt(r.total-r.tr))+kp('TOTAL ATUAL',fmt(r.total))}</div>${prof}
  <h2>Histórico de participação nos torneios</h2>
  ${played.length?`<div class="tw"><table class="cls" id="rkHist"><thead><tr><th class="l">Torneio</th><th>Temporada</th><th class="l">${d.mode==='i'?'Dupla / Parceiro':'Dupla'}</th><th>Colocação</th><th title="Partidas disputadas">J</th><th title="Vitórias">V</th><th title="Derrotas">D</th><th title="Pontos conquistados nas partidas (3 por vitória)">Pontos</th><th title="Bônus pela colocação final">Bônus</th><th>Total</th></tr></thead><tbody>${
   played.map(c=>{const k=r.per[c.id];return`<tr><td class="l" style="white-space:normal">${esc(c.name)}</td><td>${esc(c.season)}</td><td class="l" style="white-space:normal">${d.mode==='i'?esc(partner(c)):esc(dl(T(teamIn(c))))}</td><td style="white-space:normal">${place(c)}</td><td>${k.j}</td><td>${k.v}</td><td>${k.d}</td><td>${k.pts}</td><td>${bn(c)}</td><td class="tot">${k.pts+bn(c)}</td></tr>`}).join('')}
   <tr style="font-weight:700"><td class="l">Total</td><td></td><td></td><td>${played.length} torneio${played.length===1?'':'s'}</td><td>${sum('j')}</td><td>${sum('v')}</td><td>${sum('d')}</td><td>${sum('pts')}</td><td>${sumB}</td><td class="tot">${sum('pts')+sumB}</td></tr></tbody></table></div>`:'<p class="muted">Nenhum torneio disputado com os filtros atuais.</p>'}
- <div style="margin-top:14px">${body}</div>
+ ${body?`<div style="margin-top:14px">${body}</div>`:''}
  <p class="note">Total no torneio = vitórias × 3 + bônus da colocação final (1º: 15 · 2º: 9 · 3º: 6 · 4º: 3). A colocação e o bônus só aparecem depois que o campeonato é finalizado. Pontos transferidos ficam separados dos conquistados em quadra.</p>
  <div class="acts"><button class="pill" data-a="closeM">Fechar</button></div>`,{cls:'wide'})};
 
