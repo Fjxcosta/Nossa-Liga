@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-5ZcSE1tOSAaFxeA90dhyb/684q84aBYiXUnyevTRC7E='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://wevourgmybqckzarhynq.supabase.co http://localhost:*; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Pxm909PQX1DFaTxOLt6Yy91sqg/wMo5/JyOe5eo2KO8='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://wevourgmybqckzarhynq.supabase.co http://localhost:*; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nossa Liga</title>
 <meta name="theme-color" content="#164734">
@@ -712,7 +712,7 @@ table.cls .posb.lead{background:linear-gradient(180deg,#FFE27A,var(--gold2))!imp
 .projnote{border-color:var(--g3)!important;background:var(--tint)!important}
 .pvrule{margin-top:12px}.pvrule>summary{cursor:pointer;color:var(--t2);font-size:14px;padding:6px 0}
 
-.ctag{display:inline-block;margin:3px 0 0;font-size:11px;padding:2px 8px;white-space:nowrap}
+.ctag{display:inline-block;margin:3px 0 0;font-size:12px;padding:2px 8px;white-space:nowrap}
 .tv .ctag{font-size:.7em}
 
 .pfchips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
@@ -720,6 +720,27 @@ table.cls .posb.lead{background:linear-gradient(180deg,#FFE27A,var(--gold2))!imp
 .pfl{list-style:none;margin:0;padding:0}.pfl li{display:flex;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line);font-size:14px}
 .pfl .pfo{flex:1;min-width:0}.pfl small{display:block;color:var(--t2);font-size:12px}.pfl .tag{min-width:24px;text-align:center}
 @media(max-width:560px){.modal .kpis .kpi{flex:1 1 30%!important;padding:8px 10px}}
+
+@media(max-width:900px){.tv-t span{display:none}.tv-t b{min-width:0}.tv-s{overflow:hidden;text-overflow:ellipsis;min-width:0}.tv-c{flex:none}}
+.tmore{margin-left:auto;width:40px;height:40px;font-size:22px;line-height:1;border-radius:var(--r-pill);flex:none}
+.cb-b{display:none}@media(max-width:600px){.crumb{flex-wrap:nowrap;gap:6px;font-size:15px}.crumb .cb-t,.crumb .cb-s{display:none}.crumb .cb-b{display:inline;font-size:26px;line-height:1;padding:0 6px 0 0}.crumb .cb-n{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;font-weight:700;color:var(--t1)}.crumb>b{white-space:nowrap}.crumb .cbtn{width:42px;height:42px;padding:0!important;justify-content:center;margin-right:0!important;flex:none}}
+.dmini{grid-column:1/-1;flex-direction:row;flex-wrap:wrap;align-items:center;gap:6px 8px;padding:10px 14px;font-weight:600;color:var(--ok-t)}
+@media(max-width:600px){table.rk .rkc-PP,table.rk .rkc-PC,table.rk .rkt{display:none}table.rk td.l{white-space:normal}table.rk td.l .name{text-align:left}}
+
+.nxh .stt{margin-top:10px}
+.nxl{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+.nxc{background:var(--w);border:1px solid var(--line);border-left:4px solid var(--g3);border-radius:var(--r-md);padding:10px 12px}
+.nxc.nx1{border-color:var(--g3);box-shadow:var(--sh-2)}
+.nxc .rd{font-size:12.5px;color:var(--t2);font-weight:600}.nxc .rd .tag{font-size:12px;padding:1px 8px;margin-left:4px}
+.nxc .op{font-size:17px;font-weight:800;margin:2px 0;line-height:1.25;color:var(--t1)}
+.nxc .sit{font-size:13px;margin-top:2px}.nxc .sit .tag{font-size:12px;padding:2px 8px}.nxc .sit small{font-size:12.5px;color:var(--t2)}
+.nxc .acts{display:flex;gap:8px;margin-top:8px}.nxc .acts .pill{flex:1;justify-content:center;min-height:40px}
+.nxc .pill.gold{background:var(--gold);color:#3B2C00;border-color:var(--gold)}
+.nxf{font-size:12.5px;color:var(--t2);font-weight:600;padding:2px 6px}
+.nxc.off{background:var(--bg);border-left-color:var(--line2);box-shadow:none}.nxc.off .op{color:var(--t2);font-size:15px;font-weight:700}
+.nxr{display:flex;align-items:baseline;justify-content:space-between;gap:10px}.mg-s{white-space:nowrap;font-size:14px}.mg-s.w{color:var(--ok-t)}.mg-s.l{color:var(--red-t)}
+
+.mg-free{color:var(--ok-t)!important;font-weight:700}.mg-busy{color:var(--amb-t)!important;font-weight:700}
 </style>
 </head>
 <body>
@@ -891,17 +912,33 @@ function bindHTML(c){return'<div class="vis"><div class="box bindbox"><div class
  '<input class="inp" data-i="bindQ" placeholder="Seu nome" autocomplete="off" aria-label="Seu nome" value="'+esc(ui.bindQ||'')+'"><ul class="rows bindl" id="bindL">'+bindList(c,ui.bindQ||'')+'</ul><button class="pill ghost sm" data-a="bindAll">'+(ui.bindAll?'Voltar para a busca':'Não achei meu nome — ver todos')+'</button>'+
  '<div class="acts" style="justify-content:center;margin-top:16px"><button class="pill ghost" data-a="bindWatch">Só quero acompanhar</button></div></div></div>'}
 // Link da dupla: o próximo jogo da dupla (com os botões), a posição, os pontos e vitórias–derrotas
-function nextCard(c,me){const tm=me.team;let nx=null,nr=null,np=null;
- for(const ph of c.phases){for(const r of ph.rounds){if(r.hidden)continue;for(const m of r.matches)if((m.a===tm||m.b===tm)&&m.a&&m.b&&mStatus(m)!=='done'){nx=m;nr=r;np=ph;break}if(nx)break}if(nx)break}
- const ph=np||getPhase(c);let pos='',gn='';
- if(ph&&ph.type!=='elim'&&ph.teamIds.includes(tm))for(const sx of standData(ph,false,false)){const rw=sx.rows.find(x=>x.id===tm);if(rw){pos=rw.pos+'º';gn=sx.title||'Classificação'}}
- const st=(ph&&phaseStats(ph)[tm])||{pts:0,v:0,d:0};let body;
- if(nx){const op=dl(T(nx.a===tm?nx.b:nx.a)),can=linkOK(nr)&&!nx.pending&&teamOK(c,nx),mkk=can&&mkLinkOK(nx);
-  body='<div class="op">contra '+esc(op)+'</div><div class="rd">'+esc(np.name)+' · '+esc(nr.title)+' · '+(nx.bo===1?'partida única':'melhor de 3')+'</div>'+
-   (can?'<div class="acts">'+(mkk?'<button class="pill gold" data-a="mkOpen" data-id="'+nx.id+'">♣ Marcador</button>':'')+'<button class="pill ghost" data-a="mOpen" data-id="'+nx.id+'">Informar placar</button></div>'
-   :'<div class="msg">'+(nx.pending?'Placar enviado · aguardando a aprovação do organizador.':!linkOK(nr)?'O placar desta rodada é lançado pelo organizador.':'Sua dupla já informou o placar · aguardando a outra dupla confirmar.')+'</div>'+(ownFix(c,nx)?'<div class="acts"><button class="pill ghost" data-a="mFix" data-id="'+nx.id+'">Corrigir meu informe</button></div>':''))}
- else body='<div class="op">Sem jogo pendente</div><div class="rd">Sua dupla não está em nenhum jogo em aberto. Você pode acompanhar o campeonato normalmente.</div>';
- return'<div class="nxt"><span class="k">SEU PRÓXIMO JOGO</span>'+body+(pos||st.pts||st.v||st.d?'<div class="stt"><div><b>'+(pos||'—')+'</b><span>'+esc(gn||(ph?ph.name:''))+'</span></div><div><b>'+(st.pts||0)+'</b><span>pontos</span></div><div><b>'+(st.v||0)+'–'+(st.d||0)+'</b><span>vitórias–derrotas</span></div></div>':'')+'</div>'}
+function nextCard(c,me){const tm=me.team,mineM=m=>m.a===tm||m.b===tm,open=m=>mineM(m)&&m.a&&m.b&&mStatus(m)!=='done';
+ // fase: a que tem jogo pendente da dupla; sem pendência, a última em que jogou
+ const ph=c.phases.find(p=>p.status!=='done'&&phMatches(p).some(open))||[...c.phases].reverse().find(p=>phMatches(p).some(mineM))||getPhase(c);
+ let pos='',gn='';if(ph&&ph.type!=='elim'&&ph.teamIds.includes(tm))for(const sx of standData(ph,false,false)){const rw=sx.rows.find(x=>x.id===tm);if(rw){pos=rw.pos+'º';gn=sx.title||'Classificação'}}
+ const st=(ph&&phaseStats(ph)[tm])||{pts:0,v:0,d:0},nm=id=>esc(dl(T(id)));
+ const busy=id=>{for(const p of c.phases)for(const m of phMatches(p))if((m.a===id||m.b===id)&&liveOf(m))return m;return null};
+ const cards=[];let first=true;
+ for(const r of (ph?ph.rounds:[])){if(r.hidden)continue;
+  if((r.rest||[]).includes(tm)||(r.byes||[]).includes(tm)){cards.push('<div class="nxf">'+esc(r.title)+' · '+((r.byes||[]).includes(tm)?'avança direto':'folga')+'</div>');continue}
+  for(const m of r.matches){if(!mineM(m))continue;const op=m.a===tm?m.b:m.a;
+   if(m.a&&m.b&&mStatus(m)==='done'&&!m.pending){const w=winner(m)===tm,sc=(m.sets||[]).map(x=>m.a===tm?x:[x[1],x[0]]).map(x=>x.join('×')).join(' ');
+    cards.push('<div class="nxc off"><div class="rd">'+esc(r.title)+' · <span class="tag done">Encerrado</span>'+(m.wo?' <span class="tag wo">W.O.</span>':'')+'</div><div class="nxr"><div class="op">contra '+nm(op)+'</div><b class="mg-s '+(w?'w':'l')+'">'+(w?'Vitória ':'Derrota ')+sc+'</b></div>'+
+     (ownFix(c,m)?'<div class="acts"><button class="pill sm ghost" data-a="mFix" data-id="'+m.id+'">Corrigir meu informe</button></div>':'')+'</div>');continue}
+   if(!m.a||!m.b){cards.push('<div class="nxc"><div class="rd">'+esc(r.title)+'</div><div class="op">Adversário a definir</div></div>');continue}
+   const L=liveOf(m),can=linkOK(r)&&!m.pending&&teamOK(c,m),mkk=can&&mkLinkOK(m),ob=busy(op),mb=busy(tm)&&!L;
+   const sit=L?'<span class="tag live">Em andamento</span> <small>'+(m.a===tm?L.p[0]+' × '+L.p[1]:L.p[1]+' × '+L.p[0])+' no marcador</small>'
+    :m.pending?'<small>Placar enviado · aguardando a aprovação do organizador.</small>'
+    :!teamOK(c,m)?'<small>Sua dupla já informou o placar · aguardando a outra dupla confirmar.</small>'
+    :m.claims&&(m.claims.A||m.claims.B)?'<small>A outra dupla já informou o placar · confira e informe o seu.</small>'
+    :'<small class="'+(ob?'mg-busy':'mg-free')+'">'+(ob?'adversário jogando agora (contra '+nm(ob.a===op?ob.b:ob.a)+')':mb?'você está jogando agora':'adversário livre · dá para adiantar')+'</small>';
+   cards.push('<div class="nxc'+(first?' nx1':'')+'"><div class="rd">'+esc(r.title)+' · '+(m.bo===1?'partida única':'melhor de 3')+(first?' <span class="tag mine">Próximo</span>':'')+'</div><div class="op">contra '+nm(op)+'</div><div class="sit">'+sit+'</div>'+
+    (can?'<div class="acts">'+(mkk?'<button class="pill sm gold" data-a="mkOpen" data-id="'+m.id+'">'+(L&&lvDecided(m,L)?'Confirmar placar':'♣ Marcador')+'</button>':'')+'<button class="pill sm ghost" data-a="mOpen" data-id="'+m.id+'">Informar placar</button></div>':!linkOK(r)?'<div class="sit"><small>O placar desta rodada é lançado pelo organizador.</small></div>':'')+
+    (ownFix(c,m)?'<div class="acts"><button class="pill sm ghost" data-a="mFix" data-id="'+m.id+'">Corrigir meu informe</button></div>':'')+'</div>');first=false}}
+ const nPend=ph?phMatches(ph).filter(open).length:0,nTot=ph?phMatches(ph).filter(mineM).length:0,nDone=ph?phMatches(ph).filter(m=>mineM(m)&&m.a&&m.b&&mStatus(m)==='done'&&!m.pending).length:0;
+ const head='<div class="nxt nxh"><span class="k">SEUS JOGOS'+(ph?' · '+esc(ph.name):'')+(nTot?' · '+nDone+' de '+nTot+' jogados':'')+'</span>'+(nPend?'':'<div class="rd" style="margin-top:4px">Sem jogo pendente. Você pode acompanhar o campeonato normalmente.</div>')+
+  (pos||st.pts||st.v||st.d?'<div class="stt"><div><b>'+(pos||'—')+'</b><span>'+esc(gn||(ph?ph.name:''))+'</span></div><div><b>'+(st.pts||0)+'</b><span>pontos</span></div><div><b>'+(st.v||0)+'–'+(st.d||0)+'</b><span>vitórias–derrotas</span></div></div>':'')+'</div>';
+ return head+(cards.length?'<div class="nxl">'+cards.join('')+'</div>':'')}
 function lkBar(c,t){if(!tmOn(c))return'';const me=lkMe();
  if(me){const p=P(me.player),open=c.phases.some(ph=>phMatches(ph).some(m=>(m.a===me.team||m.b===me.team)&&m.a&&m.b&&mStatus(m)!=='done'));
   return'<div class="lkme">'+I.user+'<span>Você: <b>'+esc(p?p.name:'—')+'</b> · '+esc(dl(T(me.team)))+'</span></div>'+(statusKey(c)!=='done'?nextCard(c,me):'')+(me.pin===false&&statusKey(c)!=='done'?'<div class="lkpin sm">🔑 <span>Crie seu PIN para usar o link em outro navegador.</span><button class="lnk" data-a="pinNew">Criar PIN</button></div>':'')}
@@ -1241,9 +1278,9 @@ function rkPodium(st){let L;try{L=computeRanking(st).list.filter(r=>r.pos&&r.tot
 function rankHTML(st){const{tours,list,enc,minP,seasonV}=computeRanking(st),q=norm(st.q),rows=list.filter(r=>!q||norm(r.name).includes(q));
  const d=`data-mode="${st.mode}" data-season="${st.season}"`;
  if(!rows.length)return`<p class="empty">${st.mode==='d'?'Nenhuma dupla encontrada. Forme duplas com dois jogadores em Cadastro de equipes.':'Nenhum jogador encontrado.'}</p>`;
- const tbl=`<div class="tw"><table class="rk"><thead><tr><th>Pos.</th><th class="l">${st.mode==='d'?'Dupla':'Jogador'}</th>${RKH.map(([a,t])=>`<th title="${t}"><abbr title="${t}">${a}</abbr></th>`).join('')}${seasonV?`<th title="${PEH}"><abbr title="${PEH}">%E</abbr></th>`:''}${tours.map(c=>`<th class="rkt" title="Pontos no torneio ${esc(c.name)}"><span>${esc(c.name)}</span></th>`).join('')}<th title="Total de pontos"><abbr title="Total de pontos">TP</abbr></th></tr></thead><tbody>${
- rows.map(r=>`<tr class="${r.q?'q':r.qt?'qt':''}"><td><span class="posb" title="${r.qd?'Classificada no jogo de desempate':r.q?'Classificada para o torneio final':r.qt?'Empate na última vaga: as duplas em azul disputam uma partida de desempate':r.el===false?'Abaixo da participação mínima':''}">${r.pos?r.pos+'º':'—'}</span></td><td class="l"><button class="name" data-a="rkTot" data-id="${r.id}" data-champ="${st.champ}" ${d} title="Ver o histórico de torneios">${esc(r.name)}</button> ${r.active?'':'<span class="tag off">Inativa</span>'}</td><td>${r.j}</td><td>${r.v}</td><td>${r.d}</td><td>${r.pg}</td><td>${r.pc}</td><td>${r.dp}</td>${seasonV?`<td><span class="pe${r.el===false?' low':''}" title="${esc(partTip(r))}">${pctTxt(r)||'—'}</span></td>`:''}${
-  tours.map(c=>`<td>${r.per[c.id]?`<button class="cellb" data-a="rkCell" data-id="${r.id}" data-cid="${c.id}" ${d}>${r.per[c.id].pts+(r.per[c.id].bonus||0)}</button>`:'—'}</td>`).join('')
+ const tbl=`<div class="tw"><table class="rk"><thead><tr><th>Pos.</th><th class="l">${st.mode==='d'?'Dupla':'Jogador'}</th>${RKH.map(([a,t])=>`<th class="rkc-${a}" title="${t}"><abbr title="${t}">${a}</abbr></th>`).join('')}${seasonV?`<th class="rkc-E" title="${PEH}"><abbr title="${PEH}">%E</abbr></th>`:''}${tours.map(c=>`<th class="rkt" title="Pontos no torneio ${esc(c.name)}"><span>${esc(c.name)}</span></th>`).join('')}<th title="Total de pontos"><abbr title="Total de pontos">TP</abbr></th></tr></thead><tbody>${
+ rows.map(r=>`<tr class="${r.q?'q':r.qt?'qt':''}"><td><span class="posb" title="${r.qd?'Classificada no jogo de desempate':r.q?'Classificada para o torneio final':r.qt?'Empate na última vaga: as duplas em azul disputam uma partida de desempate':r.el===false?'Abaixo da participação mínima':''}">${r.pos?r.pos+'º':'—'}</span></td><td class="l"><button class="name" data-a="rkTot" data-id="${r.id}" data-champ="${st.champ}" ${d} title="Ver o histórico de torneios">${esc(r.name)}</button> ${r.active?'':'<span class="tag off">Inativa</span>'}</td><td>${r.j}</td><td>${r.v}</td><td>${r.d}</td><td class="rkc-PP">${r.pg}</td><td class="rkc-PC">${r.pc}</td><td>${r.dp}</td>${seasonV?`<td><span class="pe${r.el===false?' low':''}" title="${esc(partTip(r))}">${pctTxt(r)||'—'}</span></td>`:''}${
+  tours.map(c=>`<td class="rkt">${r.per[c.id]?`<button class="cellb" data-a="rkCell" data-id="${r.id}" data-cid="${c.id}" ${d}>${r.per[c.id].pts+(r.per[c.id].bonus||0)}</button>`:'—'}</td>`).join('')
  }<td class="tot"><button class="cellb" data-a="rkTot" data-id="${r.id}" data-champ="${st.champ}" ${d}>${fmt(r.total)}</button></td></tr>`).join('')}</tbody></table></div><p class="rkleg">${RKH.map(([a,t])=>`<b>${a}</b> ${t}`).join(' · ')}${seasonV?' · <b>%E</b> Participação nas etapas encerradas'+(st.mode==='d'?' (o menor percentual entre os dois jogadores)':''):''} · <b>TP</b> Total de pontos</p>`;
  const top=seasonV&&minP?`<p class="note rkmin">${I.info}<span>Para classificar à mesa final, <b>cada jogador</b> precisa ter jogado pelo menos <b>${minP}%</b> das etapas encerradas${enc?` (hoje: <b>${needN(minP,enc)} de ${enc}</b>)`:' (nenhuma etapa encerrada ainda)'}.</span></p>`:'';
  const tied=list.filter(r=>r.qt),dec=list.filter(r=>r.qd);
@@ -1323,7 +1360,7 @@ function render(){const root=document.getElementById('root'),h=location.hash.rep
   side=`<a href="#/campeonatos">${I.back}Meus campeonatos</a><div class="ctitle" style="padding-top:14px">${I.trophy}<span>${esc(c.name)}</span></div>${it('inicio','Início',I.home)}${it('classificacao','Classificação',I.list)}${isMaster()?it('config','Configurações',I.gear):''}<a class="navhelp" role="button" tabindex="0" data-a="help">${HI.help}Ajuda</a>${isApp()||!isMaster()?'':'<a class="navhelp" role="button" tabindex="0" data-a="instApp">'+HI.phone+'Instalar app</a>'}
    <div class="foot"><span>${I.user}${esc(userName())}</span><button data-a="sair">${I.logout}Sair</button></div>`;
   const names={inicio:'Início',classificacao:'Classificação',config:'Configurações'};
-  main=`<div class="crumb"><a href="#/campeonatos">Meus Campeonatos</a>/<span>${esc(c.name)}</span>/<b>${names[tab]}</b><span class="sp"></span><button class="pill ghost" data-a="tvOpen" style="display:inline-flex;gap:6px;align-items:center;margin-right:8px" title="Exibir em uma TV ou projetor">${I.table}Telão</button><button class="pill ghost" data-a="share" ${canEdit()?'':'hidden'} style="display:inline-flex;gap:6px;align-items:center">${I.share}Compartilhar</button></div>`+
+  main=`<div class="crumb"><a href="#/campeonatos" aria-label="Meus Campeonatos"><span class="cb-b" aria-hidden="true">‹</span><span class="cb-t">Meus Campeonatos</span></a><i class="cb-s">/</i><span class="cb-n">${esc(c.name)}</span>/<b>${names[tab]}</b><span class="sp"></span><button class="pill ghost cbtn" data-a="tvOpen" style="display:inline-flex;gap:6px;align-items:center;margin-right:8px" title="Exibir em uma TV ou projetor" aria-label="Telão">${I.table}<span class="cb-t">Telão</span></button><button class="pill ghost cbtn" data-a="share" ${canEdit()?'':'hidden'} style="display:inline-flex;gap:6px;align-items:center" aria-label="Compartilhar">${I.share}<span class="cb-t">Compartilhar</span></button></div>`+
    ({inicio:vHome,classificacao:vClass,config:vConfig})[tab](c)}
  else{const p=['campeonatos','jogadores','equipes','ranking','caixa','usuario'].includes(h[0])&&(h[0]!=='caixa'||canCash())&&(!['jogadores','equipes'].includes(h[0])||canEdit())?h[0]:'campeonatos';
   const it=(k,l,i)=>`<a href="#/${k}" class="${p===k?'on':''}">${i}${l}</a>`;
@@ -1362,7 +1399,7 @@ function vTeams(){const free=db.players.filter(p=>!db.teams.some(t=>t.active&&t.
   ${t.auto&&t.players.length===2?'':t.players.map(id=>`<span class="chip">${esc(P(id)?.name)}${t.active&&t.players.length<2?`<button data-a="tUnlink" data-id="${t.id}" data-p="${id}" aria-label="Desvincular ${esc(P(id)?.name)}">${I.x}</button>`:''}</span>`).join('')}
   ${t.active&&t.players.length<2?`<select class="sm" data-c="tLink" data-id="${t.id}" aria-label="Vincular jogador"><option value="">+ Vincular jogador…</option>${free.map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join('')}</select>`:''}
   ${(t.transfers||[]).length?`<span class="tag" title="Pontos recebidos por transferência">+${fmt(t.transfers.reduce((a,x)=>a+x.points,0))} transferidos</span>`:''}
-  ${ed&&t.active?`<span class="tacts"><button class="pill ghost sm" data-a="tUndo" data-id="${t.id}" title="Corrigir uma dupla formada por engano, sem mexer em pontos">Desfazer dupla</button>${t.players.length===2?`<button class="pill ghost sm" data-a="tEnd" data-id="${t.id}" title="Fim real da parceria: aplica a transferência de pontos">Encerrar dupla</button>`:''}</span>`:''}</li>`).join('')}</ul>
+  ${ed&&t.active?`<button class="ibtn tmore" data-a="tMore" data-id="${t.id}" aria-label="Ações da dupla ${esc(dl(t))}" title="Ações da dupla">⋯</button>`:''}</li>`).join('')}</ul>
  <p class="note"><b>Desfazer dupla</b>: corrige uma formação feita por engano, sem transferir nem descontar pontos. <b>Encerrar dupla</b>: fim real da parceria, com a transferência de ${db.settings.pct}% dos pontos para cada integrante. <b>Excluir selecionadas</b>: remove equipes sem vínculos; os jogadores continuam cadastrados e nenhum ponto é movimentado.</p>${WARN}`}
 function seasons(){return[...new Set([String(new Date().getFullYear()),...db.champs.map(c=>String(c.season))])].sort().reverse()}
 // Explica, no rodapé do ranking, por que nenhuma dupla aparece como classificada (quando for o caso).
@@ -1466,8 +1503,8 @@ function dashHTML(c){const{all,live,wait,div,appr}=attnOf(c);
  const nr=ph&&ph.rounds.find(r=>r.matches.some(m=>m.a&&m.b&&mStatus(m)!=='done')),nxt=nr?nr.matches.filter(m=>m.a&&m.b&&mStatus(m)!=='done'&&!liveOf(m)&&!m.pending&&!(m.claims&&Object.keys(m.claims).length)):[];
  const bars=c.phases.map(p=>{const q=phMatches(p).filter(m=>m.a&&m.b),d=q.filter(m=>mStatus(m)==='done').length,t=q.length;return'<div class="dbar"><div><span>'+esc(p.name)+' · '+TYPE[p.type]+'</span><span>'+(t?d+' de '+t:'aguardando a fase anterior')+'</span></div><i><b style="width:'+(t?Math.round(d/t*100):0)+'%"></b></i></div>'}).join('');
  return'<div class="dkpis">'+kpi(ms.length?dn+'/'+ms.length:'—','JOGOS DA FASE',ms.length?Math.round(dn/ms.length*100)+'% concluído':'sem jogos gerados','')+kpi(live.length,'AO VIVO AGORA','no marcador','g')+kpi(wait.length+appr.length,'AGUARDANDO',appr.length?'confirmação ou aprovação':'a outra dupla confirmar','y')+kpi(div.length,'DIVERGÊNCIAS',div.length?'precisam de você':'nenhuma','r')+'</div>'+
-  '<div class="dgrid"><section class="dbox"><h2>⚠ Precisa da sua atenção</h2>'+(att.join('')||'<p class="muted">Nada pendente.</p>')+'</section>'+
-  '<section class="dbox"><h2>♣ Ao vivo agora</h2>'+(live.map(x=>{const L=liveOf(x.m);return row(x,x.m.bo===1?L.p[0]+' × '+L.p[1]:lvWins(L).join(' × '),'ok','no marcador')}).join('')||'<p class="muted">Nenhum jogo sendo marcado.</p>')+'</section>'+
+  '<div class="dgrid">'+(!att.length&&!live.length?'<section class="dbox dmini">✓ Nada pendente e nenhum jogo no marcador agora</section>':'<section class="dbox"><h2>⚠ Precisa da sua atenção</h2>'+(att.join('')||'<p class="muted">Nada pendente.</p>')+'</section>'+
+  '<section class="dbox"><h2>♣ Ao vivo agora</h2>'+(live.map(x=>{const L=liveOf(x.m);return row(x,x.m.bo===1?L.p[0]+' × '+L.p[1]:lvWins(L).join(' × '),'ok','no marcador')}).join('')||'<p class="muted">Nenhum jogo sendo marcado.</p>')+'</section>')+
   '<section class="dbox"><h2>Andamento por fase</h2>'+bars+'</section>'+
   '<section class="dbox"><h2>Próximos jogos'+(nr?' · '+esc(nr.title):'')+'</h2>'+(nxt.map(m=>row({m,r:nr,ph},'A jogar','neu')).join('')||'<p class="muted">Nenhum jogo a iniciar.</p>')+'</section></div>'}
 function vHome(c){const sk=statusKey(c),teams=[...new Set(champTeams(c))].map(T).filter(t=>t&&t.players.length===2).sort((a,b)=>cmpN(dl(a),dl(b)));
@@ -2680,6 +2717,7 @@ F.tieSave=async f=>{const c=cur.c,ph=cur.ph,type=f.elements.type.value,key=f.ele
  save();closeModal(true);render();toast('Decisão administrativa registrada. Finalize a fase para aplicar a classificação.')};
 
 /* ----- partida / placar ----- */
+A.tMore=d=>{const t=T(d.id);if(!t)return;modal('<div style="display:flex;flex-direction:column;gap:6px"><p style="margin:2px 4px 6px;font-weight:700;color:#fff;opacity:.9">'+esc(dl(t))+'</p><button data-a="tUndo" data-id="'+t.id+'" data-close="1"><span class="mkico">↺</span><span>Desfazer dupla<small style="display:block;font-weight:500;opacity:.8">Formada por engano: não mexe em pontos</small></span></button>'+(t.players.length===2?'<button data-a="tEnd" data-id="'+t.id+'" data-close="1"><span class="mkico">⏹</span><span>Encerrar dupla<small style="display:block;font-weight:500;opacity:.8">Fim da parceria: transfere os pontos</small></span></button>':'')+'</div>',{cls:'menu'})};
 A.mMenu=d=>{const x=findMatch(d.id);if(!x)return toast('Este confronto não existe mais.','err');const mko=mkAdminOK(x),lvx=CLOUD&&LIVE.has(d.id)&&mStatus(x.m)!=='done';if(!canEdit()&&!mko&&!lvx)return A.mOpen(d);
  modal('<div style="display:flex;flex-direction:column;gap:6px">'+(mko?'<button data-a="mkOpen" data-id="'+d.id+'" data-close="1"><span class="mkico">♣</span><span>Marcador</span></button>':'')+'<button data-a="mOpen" data-id="'+d.id+'" data-close="1">'+I.edit+'Editar resultado</button>'+(canEdit()&&x.m.a&&x.m.b&&mStatus(x.m)!=='done'&&!x.m.pending?'<button data-a="woPick" data-id="'+d.id+'" data-close="1"><span class="mkico">⚑</span>W.O.</button>':'')+(lvx&&(LIVE.get(d.id).h||{}).M?'<button data-a="mkRelease" data-id="'+d.id+'" data-close="1"><span class="mkico">🔓</span>Liberar o marcador para as duplas</button>':'')+(lvx?'<button data-a="mkClear" data-id="'+d.id+'" data-close="1"><span class="mkico">♣</span>Apagar placar do marcador</button>':'')+(canEdit()?'<button data-a="mDel" data-id="'+d.id+'" data-close="1">'+I.trash+'Excluir confronto</button>':'')+'</div>',{cls:'menu'})};
 // W.O.: vale só para esta partida; a dupla ausente perde por 12 × 0 (melhor de 3: 12 × 0 e 12 × 0) e continua no torneio.
