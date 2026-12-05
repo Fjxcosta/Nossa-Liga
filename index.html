@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Pxm909PQX1DFaTxOLt6Yy91sqg/wMo5/JyOe5eo2KO8='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://wevourgmybqckzarhynq.supabase.co http://localhost:*; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-dWms6GGULGFkAg+fXVYEK6SW0mkOsHgrc5vX5pdn0ZQ='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://wevourgmybqckzarhynq.supabase.co http://localhost:*; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nossa Liga</title>
 <meta name="theme-color" content="#164734">
@@ -741,6 +741,11 @@ table.cls .posb.lead{background:linear-gradient(180deg,#FFE27A,var(--gold2))!imp
 .nxr{display:flex;align-items:baseline;justify-content:space-between;gap:10px}.mg-s{white-space:nowrap;font-size:14px}.mg-s.w{color:var(--ok-t)}.mg-s.l{color:var(--red-t)}
 
 .mg-free{color:var(--ok-t)!important;font-weight:700}.mg-busy{color:var(--amb-t)!important;font-weight:700}
+
+.nxc.wait{background:var(--amb-bg);border-left-color:var(--gold2)}.nxc.wait .op{font-size:15px}
+.nxc.wait.dv{background:var(--red-bg2);border-left-color:var(--red-t)}
+.nxc.conf{border-left-color:var(--gold2)}
+.nxc .pill.pend{background:var(--gold);color:#3B2C00;border-color:var(--gold2);font-weight:800}
 </style>
 </head>
 <body>
@@ -918,7 +923,7 @@ function nextCard(c,me){const tm=me.team,mineM=m=>m.a===tm||m.b===tm,open=m=>min
  let pos='',gn='';if(ph&&ph.type!=='elim'&&ph.teamIds.includes(tm))for(const sx of standData(ph,false,false)){const rw=sx.rows.find(x=>x.id===tm);if(rw){pos=rw.pos+'º';gn=sx.title||'Classificação'}}
  const st=(ph&&phaseStats(ph)[tm])||{pts:0,v:0,d:0},nm=id=>esc(dl(T(id)));
  const busy=id=>{for(const p of c.phases)for(const m of phMatches(p))if((m.a===id||m.b===id)&&liveOf(m))return m;return null};
- const cards=[];let first=true;
+ const cards=[];let first=true,waitN=0;
  for(const r of (ph?ph.rounds:[])){if(r.hidden)continue;
   if((r.rest||[]).includes(tm)||(r.byes||[]).includes(tm)){cards.push('<div class="nxf">'+esc(r.title)+' · '+((r.byes||[]).includes(tm)?'avança direto':'folga')+'</div>');continue}
   for(const m of r.matches){if(!mineM(m))continue;const op=m.a===tm?m.b:m.a;
@@ -926,6 +931,13 @@ function nextCard(c,me){const tm=me.team,mineM=m=>m.a===tm||m.b===tm,open=m=>min
     cards.push('<div class="nxc off"><div class="rd">'+esc(r.title)+' · <span class="tag done">Encerrado</span>'+(m.wo?' <span class="tag wo">W.O.</span>':'')+'</div><div class="nxr"><div class="op">contra '+nm(op)+'</div><b class="mg-s '+(w?'w':'l')+'">'+(w?'Vitória ':'Derrota ')+sc+'</b></div>'+
      (ownFix(c,m)?'<div class="acts"><button class="pill sm ghost" data-a="mFix" data-id="'+m.id+'">Corrigir meu informe</button></div>':'')+'</div>');continue}
    if(!m.a||!m.b){cards.push('<div class="nxc"><div class="rd">'+esc(r.title)+'</div><div class="op">Adversário a definir</div></div>');continue}
+   // placar já informado e ainda não confirmado: mostra o que falta (e só quem informou vê o próprio placar)
+   const cl=m.claims||{},sd=m.a===tm?'A':'B',os=sd==='A'?'B':'A',mineS=x=>(x||[]).map(g=>m.a===tm?g:[g[1],g[0]]).map(g=>g.join('×')).join(' ');
+   const wcard=(cls,tag,txt,btn)=>'<div class="nxc '+cls+'"><div class="rd">'+esc(r.title)+' · '+tag+'</div><div class="op">contra '+nm(op)+'</div><div class="sit">'+txt+'</div>'+(btn||'')+'</div>';
+   if(m.pending){waitN++;cards.push(wcard('wait','<span class="tag pend">Aguardando aprovação</span>','<small>Placar enviado'+(m.sets&&m.sets.length?' (<b>'+mineS(m.sets)+'</b>)':'')+' · o organizador confere e aprova.</small>'));continue}
+   if(cl.A&&cl.B){waitN++;cards.push(wcard('wait dv','<span class="tag div">Placar divergente</span>','<small>'+(cl[sd].sets?'Sua dupla informou <b>'+mineS(cl[sd].sets)+'</b>':'Sua dupla já informou')+(cl[os].sets?' · '+nm(op)+' informou <b>'+mineS(cl[os].sets)+'</b>':' · a outra dupla informou diferente')+'. O organizador vai conferir.</small>'));continue}
+   if(cl[sd]&&!cl[os]){waitN++;cards.push(wcard('wait','<span class="tag pend">Pendente de confirmação</span>','<small>'+(cl[sd].sets?'Sua dupla informou <b>'+mineS(cl[sd].sets)+'</b>':'Sua dupla já informou o placar')+' · falta <b>'+nm(op)+'</b> informar.</small>',ownFix(c,m)?'<div class="acts"><button class="pill sm ghost" data-a="mFix" data-id="'+m.id+'">Corrigir meu informe</button></div>':''));continue}
+   if(cl[os]&&!cl[sd]&&linkOK(r)&&teamOK(c,m)){waitN++;cards.push(wcard('conf'+(first?' nx1':''),'<span class="tag pend">Pendente de confirmação</span>'+(first?' <span class="tag mine">Próximo</span>':''),'<small><b>'+nm(op)+'</b> já informou o placar · <b>falta a sua dupla</b> informar para confirmar.</small>','<div class="acts"><button class="pill sm pend" data-a="mOpen" data-id="'+m.id+'">⚠ Pendente · informar placar</button></div>'));first=false;continue}
    const L=liveOf(m),can=linkOK(r)&&!m.pending&&teamOK(c,m),mkk=can&&mkLinkOK(m),ob=busy(op),mb=busy(tm)&&!L;
    const sit=L?'<span class="tag live">Em andamento</span> <small>'+(m.a===tm?L.p[0]+' × '+L.p[1]:L.p[1]+' × '+L.p[0])+' no marcador</small>'
     :m.pending?'<small>Placar enviado · aguardando a aprovação do organizador.</small>'
@@ -936,7 +948,7 @@ function nextCard(c,me){const tm=me.team,mineM=m=>m.a===tm||m.b===tm,open=m=>min
     (can?'<div class="acts">'+(mkk?'<button class="pill sm gold" data-a="mkOpen" data-id="'+m.id+'">'+(L&&lvDecided(m,L)?'Confirmar placar':'♣ Marcador')+'</button>':'')+'<button class="pill sm ghost" data-a="mOpen" data-id="'+m.id+'">Informar placar</button></div>':!linkOK(r)?'<div class="sit"><small>O placar desta rodada é lançado pelo organizador.</small></div>':'')+
     (ownFix(c,m)?'<div class="acts"><button class="pill sm ghost" data-a="mFix" data-id="'+m.id+'">Corrigir meu informe</button></div>':'')+'</div>');first=false}}
  const nPend=ph?phMatches(ph).filter(open).length:0,nTot=ph?phMatches(ph).filter(mineM).length:0,nDone=ph?phMatches(ph).filter(m=>mineM(m)&&m.a&&m.b&&mStatus(m)==='done'&&!m.pending).length:0;
- const head='<div class="nxt nxh"><span class="k">SEUS JOGOS'+(ph?' · '+esc(ph.name):'')+(nTot?' · '+nDone+' de '+nTot+' jogados':'')+'</span>'+(nPend?'':'<div class="rd" style="margin-top:4px">Sem jogo pendente. Você pode acompanhar o campeonato normalmente.</div>')+
+ const head='<div class="nxt nxh"><span class="k">SEUS JOGOS'+(ph?' · '+esc(ph.name):'')+(nTot?' · '+nDone+' de '+nTot+' jogados':'')+(waitN?' · '+waitN+(waitN>1?' pendentes':' pendente')+' de confirmação':'')+'</span>'+(nPend?'':'<div class="rd" style="margin-top:4px">Sem jogo pendente. Você pode acompanhar o campeonato normalmente.</div>')+
   (pos||st.pts||st.v||st.d?'<div class="stt"><div><b>'+(pos||'—')+'</b><span>'+esc(gn||(ph?ph.name:''))+'</span></div><div><b>'+(st.pts||0)+'</b><span>pontos</span></div><div><b>'+(st.v||0)+'–'+(st.d||0)+'</b><span>vitórias–derrotas</span></div></div>':'')+'</div>';
  return head+(cards.length?'<div class="nxl">'+cards.join('')+'</div>':'')}
 function lkBar(c,t){if(!tmOn(c))return'';const me=lkMe();
@@ -1682,7 +1694,7 @@ const agoTxt=t=>{const mi=Math.max(0,Math.round((Date.now()-t)/60000));return mi
 const sideT=(m,k)=>esc(dl(T(k==='A'?m.a:m.b)));
 function confItem(x,ro){const{ph,r,m}=x,can=ro?linkOK(r)&&statusKey(cur.c)!=='done'&&teamOK(cur.c,m):canEdit();
  const txt=x.div?'<b class="neg">Placar informado divergente</b>'+(m.claims.A.sets&&m.claims.B.sets?' — '+sideT(m,'A')+' informou <b>'+esc(setsTxt(m.claims.A.sets)||'?')+'</b> · '+sideT(m,'B')+' informou <b>'+esc(setsTxt(m.claims.B.sets)||'?')+'</b>':'')
-  :'Aguardando confirmação — falta <b>'+sideT(m,x.miss)+'</b> informar <small class="muted">('+sideT(m,x.done)+' informou '+agoTxt(x.at)+')</small>';
+  :'Pendente de confirmação — falta <b>'+sideT(m,x.miss)+'</b> informar <small class="muted">('+sideT(m,x.done)+' informou '+agoTxt(x.at)+')</small>';
  return'<li><span style="flex:1;min-width:200px"><small class="muted">'+esc(ph.name)+' · '+esc(r.title)+'</small><br><b>'+sideT(m,'A')+' × '+sideT(m,'B')+'</b><br>'+txt+'</span>'+(can?'<button class="pill sm'+(x.div?'':' ghost')+'" data-a="mOpen" data-id="'+m.id+'">'+(ro?'Informar':'Resolver')+'</button>':'')+'</li>'}
 // ---------- painéis do master: celulares vinculados e confirmação de placares ----------
 async function lkFetch(c,force){if(!c||!tmOn(c)||!isMaster())return;const A0=ui.lkAdm[c.id];if(!force&&A0&&(A0.busy||Date.now()-A0.at<5000))return;ui.lkAdm[c.id]={...(A0||{}),busy:true,at:Date.now()};
@@ -1729,7 +1741,7 @@ function lkPanelsIn(c){const A0=ui.lkAdm[c.id];if(!A0||!A0.devices)return'<h2 st
  const body=tab==='dev'?devTab:tab==='wait'?(wait.length?'<div class="cpgrid">'+wait.map(wcard).join('')+'</div>':'<p class="muted">Nenhum confronto aguardando confirmação.</p>')
   :tab==='div'?(div.length?'<div class="cpgrid">'+div.map(dcard).join('')+'</div>':'<p class="muted">Nenhuma divergência aberta.</p>')
   :'<p class="note" style="margin:0 0 10px"><b>'+dm.size+'</b> divergência(s) neste campeonato · <b>'+rm.size+'</b> resolvida(s) · <b>'+div.length+'</b> aberta(s)</p>'+(hist.length?'<div class="cphist">'+hist.map(hcard).join('')+'</div>':'<p class="muted">Nada registrado ainda.</p>');
- return'<h2 style="margin-top:16px">Lançamento pelas duplas <button class="ibtn" data-a="lkRefresh" title="Atualizar" aria-label="Atualizar">↻</button></h2><div class="cptabs">'+tb('dev','Celulares vinculados ('+nDev+'/'+nPl+')')+tb('wait','Aguardando confirmação ('+wait.length+')')+tb('div','Divergências ('+div.length+')')+tb('hist','Histórico ('+hist.length+')')+'</div>'+body}
+ return'<h2 style="margin-top:16px">Lançamento pelas duplas <button class="ibtn" data-a="lkRefresh" title="Atualizar" aria-label="Atualizar">↻</button></h2><div class="cptabs">'+tb('dev','Celulares vinculados ('+nDev+'/'+nPl+')')+tb('wait','Pendente de confirmação ('+wait.length+')')+tb('div','Divergências ('+div.length+')')+tb('hist','Histórico ('+hist.length+')')+'</div>'+body}
 function jogosHTML(c,ph,ro){const r=getRound(ph,ro),rs=ro?ph.rounds.filter(x=>!x.hidden):ph.rounds;cur.r=r;
  const last=ph.rounds[ph.rounds.length-1],canNext=!ro&&ph.type==='elim'&&last&&last.matches.length&&last.matches.every(m=>mStatus(m)==='done')&&(last.byes||[]).length+last.matches.length>1;
  const phaseBtns=ro||!canEdit()||(tmOn(c)&&!isMaster())?'':ph.status==='done'||statusKey(c)==='done'?'<button class="pill ghost" data-a="phReopen" data-id="'+ph.id+'">REABRIR FASE</button>':'<button class="pill dark" data-a="phFinish" data-id="'+ph.id+'">FINALIZAR FASE</button>';
@@ -1849,7 +1861,7 @@ const HELP={
    ['Melhor de 3','Preencha as partidas jogadas; a 3ª só se for necessária.']],
    tip:'Depois que o placar vale, só o organizador corrige.'},
   {k:'conf',t:'Confirmação',i:()=>HI.check,only:'team',d:'O placar só vale quando as duas duplas informam o mesmo.',s:[
-   ['Você informou','O jogo fica <b>“Aguardando confirmação”</b> até a outra dupla informar. O seu placar não aparece para ninguém.'],
+   ['Você informou','O jogo fica <b>“Pendente de confirmação”</b> até a outra dupla informar. O seu placar não aparece para ninguém.'],
    ['A outra dupla informou igual','O placar vale na hora e a classificação é atualizada.'],
    ['Ficou diferente','Aparece a tarja vermelha <b>“Placar informado divergente”</b> com os dois valores. Conversem: quem errou lança de novo.']],
    tip:'Se a dupla certa lançar o placar errado para “concordar”, o errado vale. Na divergência, quem errou é quem corrige.'},
@@ -2747,10 +2759,10 @@ A.mLinkMenu=d=>{const x=findMatch(d.id);if(!x)return;const on=mkLinkOK(x.m);
 // Confirmação pelas duas duplas: uma informou → aguarda a outra; as duas informaram valores diferentes → divergência.
 // Linha discreta embaixo do confronto: falta uma dupla informar / placares diferentes.
 function claimLine(m){const c=m.claims,ks=c?['A','B'].filter(k=>c[k]):[];if(!ks.length||mStatus(m)==='done'||!m.a||!m.b)return'';const tv=/\/telao$/.test(location.hash),nm=k=>esc(dl(T(k==='A'?m.a:m.b)));
- if(ks.length<2)return'<div class="cline">'+I.info+'<span>Aguardando confirmação'+(tv?'':' — falta <b>'+nm(ks[0]==='A'?'B':'A')+'</b> informar o placar')+'</span></div>';
+ if(ks.length<2)return'<div class="cline">'+I.info+'<span>Pendente de confirmação'+(tv?'':' — falta <b>'+nm(ks[0]==='A'?'B':'A')+'</b> informar o placar')+'</span></div>';
  return'<div class="cline div">'+I.alert+'<span><b>Placar informado divergente</b>'+(!tv&&c.A.sets&&c.B.sets?' — '+nm('A')+' informou <b>'+esc(setsTxt(c.A.sets))+'</b> · '+nm('B')+' informou <b>'+esc(setsTxt(c.B.sets))+'</b>':'')+'</span></div>'}
 function claimTag(m){const c=m.claims,ks=c?Object.keys(c).filter(k=>k==='A'||k==='B'):[];if(!ks.length||mStatus(m)==='done')return'';
- if(ks.length<2)return'<span class="tag pend">Aguardando confirmação</span>';
+ if(ks.length<2)return'<span class="tag pend">Pendente de confirmação</span>';
  return'<span class="tag div">Placar informado divergente</span>'+(c.A.sets&&c.B.sets&&!/\/telao$/.test(location.hash)?'<small class="cdiv">'+esc(dl(T(m.a)))+' informou <b>'+esc(setsTxt(c.A.sets))+'</b> · '+esc(dl(T(m.b)))+' informou <b>'+esc(setsTxt(c.B.sets))+'</b></small>':'')}
 function byField(m){const x=findMatch(m.id);if(x&&tmOn(x.c)){const me=lkMe(),p=me&&P(me.player);return'<p class="note byme">Informando como <b>'+esc(p?p.name:'—')+'</b> ('+esc(me?dl(T(me.team)):'—')+'). O placar só vale quando a outra dupla informar o mesmo.</p>'}let last='';try{last=localStorage.getItem('gc_byn')||''}catch(e){}
  return'<label class="field byf"><span>Quem está informando o placar? <b class="neg">*</b></span><select class="inp" name="by" data-c="byPick"><option value="">Selecione…</option><option value="A">'+esc(dl(T(m.a)))+'</option><option value="B">'+esc(dl(T(m.b)))+'</option><option value="o">Outra pessoa</option></select></label><label class="field byo" hidden><span>Nome de quem está informando <b class="neg">*</b></span><input class="inp" name="byn" maxlength="40" autocomplete="name" value="'+esc(last)+'"></label>'}
