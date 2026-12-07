@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-D9/9Qa2UBGRddOShiQv+C39HBdNABvZxGAEtMwO7Mz0='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://wevourgmybqckzarhynq.supabase.co http://localhost:*; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-ezVuvk2yiR8Vz8/Cw+RDrA3yixh8tnruRjxo4Hr3Vgc='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://wevourgmybqckzarhynq.supabase.co http://localhost:*; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nossa Liga</title>
 <meta name="theme-color" content="#164734">
@@ -584,7 +584,7 @@ table.cls.zoned tbody tr:not(.q):not(.qt) td{background:#FDF0EE}
 table.cls.zoned tbody tr:not(.q):not(.qt) .posb{background:#FBD9D3;color:#9B2C1F;border-color:#F2B3A8}
 table.cls .posb.lead{background:linear-gradient(180deg,#FFE27A,var(--gold2))!important;color:#3B2C00!important;border-color:#E0A800!important}
 .zlegend{display:flex;gap:6px 14px;flex-wrap:wrap;align-items:center;font-size:12px;color:var(--t2s);margin:2px 0 8px}.zlegend i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-2px;margin-right:5px}.zlegend .zq{background:#CDEBD8}.zlegend .ze{background:#FBD9D3}.zlegend .zl{background:var(--gold2)}.zlegend .mob{display:none}
-@media(max-width:600px){table.cls .c-pg,table.cls .c-pc{display:none}.zlegend .mob{display:inline}}
+@media(max-width:600px){table.cls .c-pg,table.cls .c-pc{display:none}table.cls td.c-ap,table.cls th.c-ap{padding-left:2px;padding-right:4px}table.cls td.c-ap small{font-size:.8em}table.cls td.c-ap{font-size:12.5px;color:var(--muted,#5b6b62)}.zlegend .mob{display:inline}}
 .match.mine{border-left:5px solid var(--gold2);background:#FFFBEA}.tag.mine{background:#FFE9A6;color:#5C4300}
 .lkpin.sm{background:none;border:0;padding:0;margin:2px 0;font-size:12.5px;color:var(--t2s);gap:6px;flex-wrap:nowrap}.lkpin.sm span{min-width:0;flex:1}.lkpin .lnk{color:var(--ok-t);font-weight:800;text-decoration:underline;white-space:nowrap;background:none;border:0;padding:0;font-size:12.5px;cursor:pointer}
 .nxt{background:linear-gradient(160deg,#1E7A52,#0E3D2B);color:#fff;border-radius:var(--r-lg);padding:16px;box-shadow:var(--sh-2)}
@@ -700,6 +700,7 @@ table.cls .posb.lead{background:linear-gradient(180deg,#FFE27A,var(--gold2))!imp
 @media(min-width:1100px){.vis .bindbox{zoom:.8}}
 
 .tag.fix{background:var(--amb-bg);color:#8A5A00}.cprev{font-size:12px;color:var(--t2)}
+.tag.dsx{background:#25332B;color:#fff}.dsnote{display:flex;gap:8px;align-items:center;margin:0 0 10px}
 .tag.wo{background:var(--red-bg);color:var(--red-t);font-weight:800}
 
 .gopt{display:flex;align-items:flex-start;gap:10px;border:1.5px solid var(--line);border-radius:var(--r-md);background:var(--w);padding:12px 14px;margin:0 0 10px;cursor:pointer;transition:border-color .15s,background .15s}
@@ -934,8 +935,9 @@ function nextCard(c,me){const tm=me.team,mineM=m=>m.a===tm||m.b===tm,open=m=>min
  for(const r of (ph?ph.rounds:[])){if(r.hidden)continue;
   if((r.rest||[]).includes(tm)||(r.byes||[]).includes(tm)){cards.push('<div class="nxf">'+esc(r.title)+' · '+((r.byes||[]).includes(tm)?'avança direto':'folga')+'</div>');continue}
   for(const m of r.matches){if(!mineM(m))continue;const op=m.a===tm?m.b:m.a;
+   if(m.ds==='x'){cards.push('<div class="nxc off"><div class="rd">'+esc(r.title)+' · <span class="tag off">Não disputado</span></div><div class="nxr"><div class="op">contra '+nm(op)+'</div></div></div>');continue}
    if(m.a&&m.b&&mStatus(m)==='done'&&!m.pending){const w=winner(m)===tm,sc=(m.sets||[]).map(x=>m.a===tm?x:[x[1],x[0]]).map(x=>x.join('×')).join(' ');
-    cards.push('<div class="nxc off"><div class="rd">'+esc(r.title)+' · <span class="tag done">Encerrado</span>'+(m.wo?' <span class="tag wo">W.O.</span>':'')+'</div><div class="nxr"><div class="op">contra '+nm(op)+'</div><b class="mg-s '+(w?'w':'l')+'">'+(w?'Vitória ':'Derrota ')+sc+'</b></div>'+(m.corr?'<div class="sit">'+corrTag(m,tm)+'</div>':'')+
+    cards.push('<div class="nxc off"><div class="rd">'+esc(r.title)+' · <span class="tag done">Encerrado</span>'+(m.wo?' <span class="tag wo">'+(m.ds?'W.O. · desistência':'W.O.')+'</span>':'')+'</div><div class="nxr"><div class="op">contra '+nm(op)+'</div><b class="mg-s '+(w?'w':'l')+'">'+(w?'Vitória ':'Derrota ')+sc+'</b></div>'+(m.corr?'<div class="sit">'+corrTag(m,tm)+'</div>':'')+
      (ownFix(c,m)?'<div class="acts"><button class="pill sm ghost" data-a="mFix" data-id="'+m.id+'">Corrigir meu informe</button></div>':'')+'</div>');continue}
    if(!m.a||!m.b){cards.push('<div class="nxc"><div class="rd">'+esc(r.title)+'</div><div class="op">Adversário a definir</div></div>');continue}
    // placar já informado e ainda não confirmado: mostra o que falta (e só quem informou vê o próprio placar)
@@ -958,7 +960,8 @@ function nextCard(c,me){const tm=me.team,mineM=m=>m.a===tm||m.b===tm,open=m=>min
  const nPend=ph?phMatches(ph).filter(open).length:0,nTot=ph?phMatches(ph).filter(mineM).length:0,nDone=ph?phMatches(ph).filter(m=>mineM(m)&&m.a&&m.b&&mStatus(m)==='done'&&!m.pending).length:0;
  // situação da dupla: campeã/pódio, classificada (fase encerrada ou garantida), eliminada
  let sit='';if(ph){const pi=c.phases.indexOf(ph),nx=c.phases[pi+1],R=c.result||{},pl=[R.champion,R.vice,R.third,R.fourth].indexOf(tm);
-  if(statusKey(c)==='done'&&pl>=0)sit=['🏆 Campeã do torneio','🥈 Vice-campeã','🥉 3º lugar','4º lugar'][pl];
+  if((ph.desist||{})[tm])sit='!Sua dupla desistiu desta fase';
+  else if(statusKey(c)==='done'&&pl>=0)sit=['🏆 Campeã do torneio','🥈 Vice-campeã','🥉 3º lugar','4º lugar'][pl];
   else if(ph.status==='done'&&nx){const ids=ph.finalizedSnapshot?.ids||nx.teamIds;if(ids.includes(tm)){const g=nx.groups.find(g=>g.teamIds.includes(tm)),gen=phMatches(nx).some(m=>m.a===tm||m.b===tm);sit='✓ Classificada para a '+esc(nx.name)+(g?' · '+esc(g.name):'')+(gen?'':'<small>Aguardando os jogos da '+esc(nx.name)+'</small>')}else sit='!Eliminada'+(pos?' · '+pos+' '+esc(gn):'')}
   else if(ph.status!=='done'&&nx&&ph.type==='pc'){const CL=clinchState(ph);if(CL.q.has(tm))sit='✓ Classificação garantida para a '+esc(nx.name);else if(CL.x.has(tm))sit='!Sem chance de classificação'}}
  const sitH=sit?'<div class="nxst'+(sit[0]==='!'?' x':'')+'">'+(sit[0]==='!'?sit.slice(1):sit)+'</div>':'';
@@ -1142,8 +1145,8 @@ window.addEventListener('beforeunload',e=>{if(CLOUD&&(ws.busy||cx.busy||ws.dirty
 const SLOTT={};/* vagas de prévia ("1º Grupo A"): existem só na tela, nunca são gravadas */
 const P=id=>db.players.find(p=>p.id===id), T=id=>db.teams.find(t=>t.id===id)||(id&&id[0]==='?'?SLOTT[id]:undefined), C=id=>db.champs.find(c=>c.id===id);
 const dl=t=>!t?'—':t.players.length?t.players.map(id=>P(id)?.name||'?').join(' / '):t.name;
-const DEFCOLS=[['pts',1],['j',1],['v',1],['d',1],['pg',1],['pc',1],['dp',1],['pe',0],['e',0]];
-const COL={pts:['Pontos de Classificação','PTS'],j:['Jogos disputados','J'],v:['Vitórias','V'],d:['Derrotas','D'],pg:['Pontos Pró','PP'],pc:['Pontos Contra','PC'],dp:['Diferença de pontos','DP'],pe:['Pontos Extras','PE'],e:['Empate','E']};
+const DEFCOLS=[['pts',1],['j',1],['v',1],['d',1],['pg',1],['pc',1],['dp',1],['ap',1],['pe',0],['e',0]];
+const COL={pts:['Pontos de Classificação','PTS'],j:['Jogos disputados','J'],v:['Vitórias','V'],d:['Derrotas','D'],pg:['Pontos Pró','PP'],pc:['Pontos Contra','PC'],dp:['Diferença de pontos','DP'],ap:['Aproveitamento: % dos pontos disputados que a dupla conquistou','%'],pe:['Pontos Extras','PE'],e:['Empate','E']};
 const CRIT={pts:'Pontos',v:'Vitórias',pg:'Pontos ganhos',dp:'Saldo de pontos',h2h:'Confronto direto'};
 const TYPE={pc:'Pontos corridos',elim:'Mata-mata'};
 const newPhase=(n,type)=>({id:uid(),name:n+'ª Fase',type,bo:1,status:'prep',advance:{mode:'group',total:0,byGroup:{}},teamIds:[],groups:[],cols:DEFCOLS.map(([k,on])=>({k,on:!!on})),criteria:['pts','v','dp','pg','h2h'],rounds:[],audit:[]});
@@ -1190,7 +1193,7 @@ const phLive=ph=>phMatches(ph).some(m=>liveOf(m)||claimWL(m));
 
 /* ----- partidas ----- */
 function setsWon(m){let a=0,b=0;const limit=need(m);for(const s of m.sets||[]){if(!s||a>=limit||b>=limit)break;if(s[0]>s[1])a++;else if(s[1]>s[0])b++}return[a,b]}
-function mStatus(m){if(!m.a||!m.b)return'wait';const[a,b]=setsWon(m),n=need(m),decided=a>=n||b>=n;
+function mStatus(m){if(!m.a||!m.b)return'wait';if(m.ds==='x')return'done';const[a,b]=setsWon(m),n=need(m),decided=a>=n||b>=n;
  if(m.status==='live')return'live';
  if(m.status==='done')return decided?'done':'live';
  return decided?'done':hasSets(m)?'live':'wait'}
@@ -1236,17 +1239,17 @@ function resultGames(ph,m){if(!m.a||!m.b)return[];if(m.bo===1&&(mStatus(m)!=='do
 function phaseStats(ph,live){const st={},z=id=>st[id]||(st[id]={pts:0,j:0,v:0,d:0,pg:0,pc:0,dp:0,pe:0,e:0});
  ph.teamIds.forEach(z);
  for(const m of phMatches(ph)){const L=live&&liveOf(m),W=live&&!L&&claimWL(m);for(const g of L?liveGames(m,L):W?W.map(w=>({a:0,b:0,winner:w})):resultGames(ph,m)){const A=z(m.a),B=z(m.b),ap=g.a,bp=g.b;
-  A.pg+=ap;A.pc+=bp;B.pg+=bp;B.pc+=ap;if(!g.winner)continue;A.j++;B.j++;
+  if(!m.ds){A.pg+=ap;A.pc+=bp;B.pg+=bp;B.pc+=ap}if(!g.winner)continue;A.j++;B.j++;
   const w=winPts(ph);if(g.winner===m.a){A.v++;B.d++;A.pts+=w}else{B.v++;A.d++;B.pts+=w}}}
- for(const k in st)st[k].dp=st[k].pg-st[k].pc;return st}
-function rankGroups(ph,st,ids){const done=phMatches(ph).filter(m=>mStatus(m)==='done');
+ const w0=winPts(ph);for(const k in st){const x=st[k];x.dp=x.pg-x.pc;x.ap=x.j?Math.round(x.pts/(x.j*w0)*100):null}return st}
+function rankGroups(ph,st,ids){const D=ph.desist||{},dsx=ids.filter(id=>D[id]).sort((a,b)=>(D[b].at||0)-(D[a].at||0));if(dsx.length)ids=ids.filter(id=>!D[id]);const done=phMatches(ph).filter(m=>mStatus(m)==='done');
  const part=(g,i)=>{if(g.length<2||i>=ph.criteria.length)return[g];const k=ph.criteria[i];let val;
   if(k==='h2h'){const set=new Set(g),w={};g.forEach(t=>w[t]=0);done.forEach(m=>{if(set.has(m.a)&&set.has(m.b))resultGames(ph,m).forEach(x=>w[x.winner]++)});val=t=>w[t]}
   else val=t=>st[t][k];
   const s=[...g].sort((x,y)=>val(y)-val(x)),out=[];let cur=[s[0]];
   for(let j=1;j<s.length;j++){if(val(s[j])===val(s[j-1]))cur.push(s[j]);else{out.push(...part(cur,i+1));cur=[s[j]]}}
   out.push(...part(cur,i+1));return out};
- return ids.length?part(ids,0):[]}
+ return(ids.length?part(ids,0):[]).concat(dsx.map(id=>[id]))}
 function standData(ph,all,live){const st=phaseStats(ph,live);
  const secs=all?[{title:ph.groups.length?'Classificação geral':'',ids:[...ph.teamIds]}]:ph.groups.length?ph.groups.map(g=>({title:g.name,groupId:g.id,ids:g.teamIds.filter(id=>ph.teamIds.includes(id))})):[{title:'',ids:[...ph.teamIds]}];
  if(ph.groups.length&&!all){const un=ph.teamIds.filter(id=>!ph.groups.some(g=>g.teamIds.includes(id)));if(un.length)secs.push({title:'Sem grupo',ids:un})}
@@ -1262,10 +1265,10 @@ function computeRanking(st){
  const ents=t=>st.mode==='d'?[t.id]:t.players;
  for(const c of tours)for(const ph of c.phases){
   ph.teamIds.forEach(tid=>{const t=T(tid);t&&ents(t).forEach(id=>cell(row(id),c.id))});
-  for(const m of phMatches(ph))for(const g of resultGames(ph,m)){
+  for(const m0 of phMatches(ph)){const m=m0.ds&&m0.dsPrev&&(m0.dsPrev.sets||[]).some(Boolean)?{...m0,sets:m0.dsPrev.sets,wo:m0.dsPrev.wo||undefined,status:undefined,ds:undefined}:m0;for(const g of resultGames(ph,m)){
    [[m.a,g.a,g.b],[m.b,g.b,g.a]].forEach(([tid,forPts,against])=>{const t=T(tid);if(!t)return;ents(t).forEach(id=>{const R=row(id),k=cell(R,c.id),win=g.winner===tid;
     R.j++;k.j++;if(!m.wo){R.pg+=forPts;R.pc+=against;R.dp=R.pg-R.pc;k.pg+=forPts;k.pc+=against}
-    if(win){R.v++;k.v++;const w=db.settings.ppw;k.pts+=w;R.total+=w}else{R.d++;k.d++}})})}}
+    if(win){R.v++;k.v++;const w=db.settings.ppw;k.pts+=w;R.total+=w}else{R.d++;k.d++}})})}}}
  for(const c of tours)champPodium(c).forEach((tid,i)=>{const t=tid&&T(tid);if(!t)return;ents(t).forEach(id=>{const R=row(id),k=cell(R,c.id);k.bonus=BONUS[i];k.place=i+1;R.total+=BONUS[i];R.bonus=(R.bonus||0)+BONUS[i]})});
  let list;
  if(st.mode==='d'){list=db.teams.filter(t=>t.players.length===2||rows.has(t.id)).map(t=>{const r=row(t.id);r.name=dl(t);r.active=t.active&&t.players.length===2;
@@ -1547,12 +1550,16 @@ function getPhase(c){return c.phases.find(p=>p.id===ui.phase[c.id])||c.phases[0]
 function getRound(ph,ro){const rs=ro?ph.rounds.filter(r=>!r.hidden):ph.rounds;return rs.find(r=>r.id===ui.round[ph.id])||rs[0]}
 function hasNextPhase(ph){return db.champs.some(c=>{const i=c.phases.indexOf(ph);return i>=0&&i<c.phases.length-1})}
 function tieKey(scope,seen,candidates,slots){return scope+'|'+seen+'|'+[...candidates].sort().join('|')+'|'+slots}
-function phaseQualifiers(ph,live){const adv=ph.advance||{mode:ph.groups.length?'group':'total',total:0,byGroup:{}},st=phaseStats(ph,live),ids=[],ties=[],errors=[],decisions=ph.qualifierDecisions||{};
+function phaseQualifiers(ph,live){const adv=ph.advance||{mode:ph.groups.length?'group':'total',total:0,byGroup:{}},st=phaseStats(ph,live),ids=[],ties=[],errors=[],decisions=ph.qualifierDecisions||{},D=ph.desist||{};let openIds=[];
  const apply=(order,n,scope,label)=>{let seen=0;for(const g of order){if(seen>=n)break;const slots=Math.min(g.length,n-seen),sorted=[...g].sort((a,b)=>cmpN(dl(T(a)),dl(T(b))));if(slots===g.length)ids.push(...sorted);else if(slots>0){const key=tieKey(scope,seen,g,slots),chosen=decisions[key],valid=Array.isArray(chosen)&&chosen.length===slots&&chosen.every(x=>g.includes(x))&&new Set(chosen).size===slots;if(valid)ids.push(...chosen);else ties.push({type:'qualifier',key,label,slots,candidates:sorted})}seen+=g.length}};
- if(adv.mode==='total'){const n=Math.max(0,Math.floor(+adv.total||0));if(n<1)errors.push('Defina uma quantidade positiva de duplas classificadas.');if(n>ph.teamIds.length)errors.push('A quantidade de classificados supera o total de duplas da fase.');apply(rankGroups(ph,st,ph.teamIds),n,'total','Classificação geral')}
- else if(!ph.groups.length)errors.push('A classificação por grupo exige grupos cadastrados.');else{const assigned=new Set(ph.groups.flatMap(g=>g.teamIds)),un=ph.teamIds.filter(id=>!assigned.has(id));if(un.length)errors.push('Distribua todas as duplas em grupos antes de classificar por grupo.');for(const g of ph.groups){const eligible=g.teamIds.filter(id=>ph.teamIds.includes(id)),n=Math.max(0,Math.floor(+(adv.byGroup?.[g.id]??adv.total)||0));if(n<1)errors.push('Defina uma quantidade positiva para o grupo '+g.name+'.');if(n>eligible.length)errors.push('A quantidade de classificados supera as duplas elegíveis do grupo '+g.name+'.');apply(rankGroups(ph,st,eligible),n,'group:'+g.id,g.name)}}
+ if(adv.mode==='total'){const n=Math.max(0,Math.floor(+adv.total||0));if(n<1)errors.push('Defina uma quantidade positiva de duplas classificadas.');if(n>ph.teamIds.length)errors.push('A quantidade de classificados supera o total de duplas da fase.');{const el=ph.teamIds.filter(id=>!D[id]);apply(rankGroups(ph,st,el),Math.min(n,el.length),'total','Classificação geral')}}
+ else if(!ph.groups.length)errors.push('A classificação por grupo exige grupos cadastrados.');else{const assigned=new Set(ph.groups.flatMap(g=>g.teamIds)),un=ph.teamIds.filter(id=>!assigned.has(id));if(un.length)errors.push('Distribua todas as duplas em grupos antes de classificar por grupo.');let open=0;for(const g of ph.groups){const all=g.teamIds.filter(id=>ph.teamIds.includes(id)),eligible=all.filter(id=>!D[id]),n=Math.max(0,Math.floor(+(adv.byGroup?.[g.id]??adv.total)||0));if(n<1)errors.push('Defina uma quantidade positiva para o grupo '+g.name+'.');if(n>all.length)errors.push('A quantidade de classificados supera as duplas elegíveis do grupo '+g.name+'.');const take=Math.min(n,eligible.length);open+=n-take;apply(rankGroups(ph,st,eligible),take,'group:'+g.id,g.name)}
+ // desistência: a vaga que sobra vai para a melhor não classificada de qualquer grupo (aproveitamento, saldo, pontos pró)
+ if(open>0&&!errors.length){const qs=new Set(ids),tc=new Set(ties.flatMap(t=>t.candidates)),w=winPts(ph),ap=id=>{const x=st[id];return x&&x.j?x.pts/(x.j*w):0},kv=id=>[ap(id),(st[id]||{}).dp||0,(st[id]||{}).pg||0];
+  const pool=ph.teamIds.filter(id=>!D[id]&&!qs.has(id)&&!tc.has(id)).sort((a,b)=>{const x=kv(a),y=kv(b);return y[0]-x[0]||y[1]-x[1]||y[2]-x[2]}),tiers=[];
+  pool.forEach(id=>{const L=tiers[tiers.length-1];if(L&&kv(L[0]).every((v,i)=>v===kv(id)[i]))L.push(id);else tiers.push([id])});const b0=ids.length;apply(tiers,Math.min(open,pool.length),'open','Vaga aberta (desistência)');openIds=ids.slice(b0)}}
  const want=adv.mode==='total'?Math.floor(+adv.total||0):ph.groups.reduce((a,g)=>a+Math.max(0,Math.floor(+(adv.byGroup?.[g.id]??adv.total)||0)),0);if(want===1)errors.push('A fase seguinte precisa receber pelo menos 2 duplas. Aumente a quantidade de classificados em + → Fases → Editar fase.');
- return{ids:[...new Set(ids)],ties,errors}}
+ return{ids:[...new Set(ids)],ties,errors,open:openIds}}
 function phaseFinalInfo(ph){if(ph.type==='elim'){const m=finalOf(ph),t=thirdOf(ph);if(!m||mStatus(m)!=='done')return{error:'Falta encerrar a Final.'};if(t&&mStatus(t)!=='done')return{error:'Falta encerrar a Disputa de 3º lugar.'};const w=winner(m),w3=t?winner(t):null;return{champion:w,vice:w===m.a?m.b:m.a,third:w3,fourth:t?(w3===t.a?t.b:t.a):null,ties:[]}}
  const groups=rankGroups(ph,phaseStats(ph),ph.teamIds);if(!groups.length)return{error:'Não há duplas classificadas para identificar o resultado final.'};const first=groups[0],second=groups[1]||[],sig=JSON.stringify(groups.slice(0,2).map(g=>[...g].sort())),d=ph.finalDecision;
  if(first.length>1){const valid=d&&d.key===sig&&first.includes(d.champion)&&first.includes(d.vice)&&d.champion!==d.vice;if(!valid)return{ties:[{type:'final',key:sig,label:'Definir campeã e vice-campeã',champions:first,runnerUps:first}]};return{champion:d.champion,vice:d.vice,ties:[]}}
@@ -1575,7 +1582,7 @@ function tieModal(c,ph,tie){cur.ph=ph;const common='<input type="hidden" name="t
 const qualTxt=ph=>{const a=ph.advance||{};if(a.mode!=='total'&&!ph.groups.length&&+(ph.plan&&ph.plan.groups)>1){const v=Array.from({length:+ph.plan.groups},(_,i)=>perOf(a,i));return new Set(v).size===1?v[0]+' por grupo':v.map((x,i)=>gLetter(i)+': '+x).join(', ')}if(a.mode==='total'||!ph.groups.length)return(a.total||0)+' no total';const v=ph.groups.map(g=>+(a.byGroup?.[g.id]??a.total)||0);return new Set(v).size===1?v[0]+' por grupo':ph.groups.map((g,i)=>g.name+': '+v[i]).join(', ')};
 
 // Zona de classificação: sempre a mesma função da finalização (phaseQualifiers); vale igual em "Por grupo" e "Geral".
-function qualState(ph,live){const none={ok:new Set(),pend:new Set(),on:false};if(!hasNextPhase(ph)||!phMatches(ph).some(m=>mStatus(m)==='done'||(live&&(liveOf(m)||claimWL(m)))))return none;const q=phaseQualifiers(ph,live);if(q.errors.length)return none;return{ok:new Set(q.ids),pend:new Set(q.ties.flatMap(t=>t.candidates)),on:true}}
+function qualState(ph,live){const none={ok:new Set(),pend:new Set(),open:new Set(),on:false};if(!hasNextPhase(ph)||!phMatches(ph).some(m=>mStatus(m)==='done'||(live&&(liveOf(m)||claimWL(m)))))return none;const q=phaseQualifiers(ph,live);if(q.errors.length)return none;return{ok:new Set(q.ids),pend:new Set(q.ties.flatMap(t=>t.candidates)),open:new Set(q.open||[]),on:true}}
 // "Classificada" / "Eliminada" garantidas, com a fase em andamento. Só marca quando é certeza (cálculo por pontos):
 // Classificada: no máximo (vagas − 1) adversárias ainda alcançam os pontos que ela já tem.
 // Eliminada: pelo menos (vagas) adversárias já têm mais pontos do que ela ainda consegue somar.
@@ -1589,10 +1596,11 @@ function clinchState(ph){const out={q:new Set(),x:new Set()};if(ph.type!=='pc'||
  const st=phaseStats(ph),w=winPts(ph),pend={};ms.forEach(m=>{if(mStatus(m)==='done')return;[m.a,m.b].forEach(id=>pend[id]=(pend[id]||0)+need(m))});
  const adv=ph.advance||{},byPts=ph.criteria&&ph.criteria[0]==='pts';
  const pools=adv.mode!=='total'&&ph.groups.length?ph.groups.map(g=>({ids:g.teamIds.filter(id=>ph.teamIds.includes(id)),n:Math.max(0,Math.floor(+(adv.byGroup?.[g.id]??adv.total)||0))})):[{ids:[...ph.teamIds],n:Math.max(0,Math.floor(+adv.total||0))}];
+ const DS=ph.desist||{};pools.forEach(P=>P.ids=P.ids.filter(id=>!DS[id]));const vac=pools.some(P=>P.n>P.ids.length),qo=new Set(Q.open||[]);
  for(const P of pools){if(!P.n||P.n>=P.ids.length)continue;const open=P.ids.some(id=>pend[id]);
-  if(!open){P.ids.forEach(id=>{if(tied.has(id))return;(qi.has(id)?out.q:out.x).add(id)});continue}
+  if(!open){P.ids.forEach(id=>{if(tied.has(id))return;if(qi.has(id)&&!(vac&&qo.has(id)))out.q.add(id);else if(!vac&&!qi.has(id))out.x.add(id)});continue}
   if(!byPts)continue;const min=id=>(st[id]||{}).pts||0,max=id=>min(id)+(pend[id]||0)*w;
-  P.ids.forEach(id=>{const o=P.ids.filter(x=>x!==id);if(o.filter(x=>max(x)>=min(id)).length<=P.n-1)out.q.add(id);else if(o.filter(x=>min(x)>max(id)).length>=P.n)out.x.add(id)})}
+  P.ids.forEach(id=>{const o=P.ids.filter(x=>x!==id);if(o.filter(x=>max(x)>=min(id)).length<=P.n-1)out.q.add(id);else if(!vac&&o.filter(x=>min(x)>max(id)).length>=P.n)out.x.add(id)})}
  return out}
 function standHTML(ph,pick){const cols=ph.cols.filter(x=>x.on),all=ui.cls==='all'||!ph.groups.length,lv=phLive(ph),Q=qualState(ph,lv),CL=clinchState(ph);
  // ao vivo: a seta compara com a posição oficial (só partidas encerradas); o placar mostra a partida atual, a dupla primeiro
@@ -1600,7 +1608,7 @@ function standHTML(ph,pick){const cols=ph.cols.filter(x=>x.on),all=ui.cls==='all
  const chip=id=>{if(!lv)return'';const m=phMatches(ph).find(x=>(x.a===id||x.b===id)&&liveOf(x));if(!m)return'';const L=liveOf(m),i=m.a===id?0:1,a=L.p[i],b=L.p[1-i];return'<span class="lvc '+(a>b?'w':a<b?'l':'e')+'" title="Partida em andamento">'+a+'×'+b+'</span>'};
  const arw=r=>{if(!lv||base[r.id]==null)return'';const d=base[r.id]-r.pos;return d>0?'<small class="lva up" title="Subiu '+d+' posição(ões) com os jogos em andamento">▲'+d+'</small>':d<0?'<small class="lva dn" title="Caiu '+(-d)+' posição(ões) com os jogos em andamento">▼'+(-d)+'</small>':''};
  return standData(ph,all,lv).filter((s,i)=>!pick||pick.includes(i)).map(s=>`<div class="gcard">${s.title?`<h3 class="gt">${esc(s.title)}</h3>`:''}<div class="tw"><table class="cls${hasNextPhase(ph)&&Q.on?' zoned':''}"><thead><tr><th>Pos.</th><th class="l">Dupla</th>${cols.map(x=>`<th class="c-${x.k}" title="${COL[x.k][0]}">${COL[x.k][1]}</th>`).join('')}</tr></thead><tbody>${
-  s.rows.length?s.rows.map(r=>{const k=Q.ok.has(r.id)?'q':Q.pend.has(r.id)?'qt':'';return`<tr class="${k}"><td class="${k}" title="${k==='q'?'Classificada para a próxima fase':k==='qt'?'Empate na última vaga: aguarda decisão':r.tie?'Empatadas em todos os critérios':''}"><span class="posb${r.pos===1?' lead':''}">${r.pos}º${r.tie?'<small>=</small>':''}</span>${arw(r)}</td><td class="l" style="white-space:normal"><button class="name" data-a="tGames" data-id="${r.id}" data-ph="${ph.id}" title="Ver os confrontos desta dupla">${esc(r.name)}${chip(r.id)}</button>${CL.q.has(r.id)?'<span class="tag done ctag" title="Vaga garantida, qualquer que seja o resultado dos jogos que faltam">✓ Classificada</span>':CL.x.has(r.id)?'<span class="tag off ctag" title="Não alcança mais a vaga">Eliminada</span>':''}</td>${cols.map(x=>`<td class="c-${x.k}${x.k==='pts'?' tot':''}">${r.s[x.k]}</td>`).join('')}</tr>`}).join(''):`<tr><td colspan="${cols.length+2}" class="muted">Sem duplas neste grupo.</td></tr>`}</tbody></table></div></div>`).join('')+(Q.pend.size?'<p class="note" style="margin:0 0 10px"><b>Posição em amarelo:</b> empate na última vaga de classificação. A definição só acontece na finalização da fase, com decisão registrada.</p>':'')}
+  s.rows.length?s.rows.map(r=>{const k=Q.ok.has(r.id)?'q':Q.pend.has(r.id)?'qt':'';return`<tr class="${k}"><td class="${k}" title="${k==='q'?'Classificada para a próxima fase':k==='qt'?'Empate na última vaga: aguarda decisão':r.tie?'Empatadas em todos os critérios':''}"><span class="posb${r.pos===1?' lead':''}">${r.pos}º${r.tie?'<small>=</small>':''}</span>${arw(r)}</td><td class="l" style="white-space:normal"><button class="name" data-a="tGames" data-id="${r.id}" data-ph="${ph.id}" title="Ver os confrontos desta dupla">${esc(r.name)}${chip(r.id)}</button>${(ph.desist||{})[r.id]?'<span class="tag dsx ctag" title="Desistiu: os jogos dela viraram W.O. para os adversários">Desistiu</span>':Q.open.has(r.id)?'<span class="tag done ctag" title="Classificada pela vaga deixada por uma desistência (melhor campanha entre as não classificadas)">Vaga aberta</span>':CL.q.has(r.id)?'<span class="tag done ctag" title="Vaga garantida, qualquer que seja o resultado dos jogos que faltam">✓ Classificada</span>':CL.x.has(r.id)?'<span class="tag off ctag" title="Não alcança mais a vaga">Eliminada</span>':''}</td>${cols.map(x=>`<td class="c-${x.k}${x.k==='pts'?' tot':''}">${x.k==='ap'?(r.s.ap==null?'–':r.s.ap+'<small>%</small>'):r.s[x.k]}</td>`).join('')}</tr>`}).join(''):`<tr><td colspan="${cols.length+2}" class="muted">Sem duplas neste grupo.</td></tr>`}</tbody></table></div></div>`).join('')+(Q.pend.size?'<p class="note" style="margin:0 0 10px"><b>Posição em amarelo:</b> empate na última vaga de classificação. A definição só acontece na finalização da fase, com decisão registrada.</p>':'')}
 function bracketHTML(ph,ro){if(!ph.rounds.length)return'<div class="center"><span class="muted">O chaveamento aparece aqui depois de gerar as partidas.</span></div>';
  const R=ph.rounds.map(r=>({r,items:(arr(r.slots).length?r.slots:[...(r.byes||[]).map(t=>({t})),...r.matches.map(m=>({m:m.id}))]).map(s=>({s,m:s.m?r.matches.find(x=>x.id===s.m):null})).filter(it=>!it.s.m||it.m)}));
  const key=(it,ri)=>it.m?'m'+it.m.id:'b'+ri+(it.s.src?'m'+it.s.src.m:'t'+it.s.t);
@@ -1649,7 +1657,7 @@ function phasePreview(c,ph){const pj=phaseProjection(c,ph),base=phasePreviewSlot
  let body='';
  if(ph.type==='elim'){const br=bracketPhase(c,tmp);if(!br)return base;body='<div class="preview">'+noAct(bracketHTML(br,true)).replace(/class="br-m live/g,'class="br-m wait').replace(/<span class="tag live">[^<]*<\/span>/g,'<span class="tag wait">'+ST.wait+'</span>')+'</div>'}
  else{const cols=ph.cols.filter(x=>x.on),LB=projLabels(tmp,O),G=tmp.groups.length?tmp.groups:[{name:'',teamIds:tmp.teamIds}];
-  const row=id=>{const lb=LB[id]||'',o=og(id);return'<tr'+(O[id]&&O[id].tie?' class="ptie"':'')+'><td><span class="posb">–</span></td><td class="l" style="white-space:normal"><button class="name" title="'+esc(lb+(o&&o!==lb?' · '+o:''))+'">'+esc(dl(T(id)))+'</button></td>'+cols.map(k=>'<td class="c-'+k.k+(k.k==='pts'?' tot':'')+'">0</td>').join('')+'</tr>'};
+  const row=id=>{const lb=LB[id]||'',o=og(id);return'<tr'+(O[id]&&O[id].tie?' class="ptie"':'')+'><td><span class="posb">–</span></td><td class="l" style="white-space:normal"><button class="name" title="'+esc(lb+(o&&o!==lb?' · '+o:''))+'">'+esc(dl(T(id)))+'</button></td>'+cols.map(k=>'<td class="c-'+k.k+(k.k==='pts'?' tot':'')+'">'+(k.k==='ap'?'–':'0')+'</td>').join('')+'</tr>'};
   body='<div class="preview pvgroups">'+G.map((g,gi)=>{return'<div class="gcard">'+(g.name?'<h3 class="gt">'+esc(g.name)+'</h3>':'')+'<div class="tw"><table class="cls pjt"><thead><tr><th>Pos.</th><th class="l">Dupla</th>'+cols.map(x=>'<th class="c-'+x.k+'" title="'+COL[x.k][0]+'">'+COL[x.k][1]+'</th>').join('')+'</tr></thead><tbody>'+g.teamIds.map(row).join('')+'</tbody></table></div></div>'}).join('')+'</div>'}
  const tn=pj.ties.length?'<p class="note tienote">'+pj.ties.map(t=>'<b>Empate'+(t.gn?' no '+esc(t.gn):'')+'</b> ('+(t.slots===1?'1 vaga':t.slots+' vagas')+'): '+t.c.map(x=>esc(dl(T(x)))).join(', ').replace(/, ([^,]*)$/,' ou $1')+'. Quem avança é decidido pelo organizador ao finalizar a '+esc(pv.name)+'.').join('<br>')+'</p>':'';
  return note+body+tn+'<details class="pvrule"><summary>Ver a regra das vagas</summary>'+base+'</details>'}
@@ -1664,7 +1672,7 @@ function phasePreviewSlots(c,ph){const i=c.phases.indexOf(ph),pv=c.phases[i-1];i
   const G=planSplit(L,pg,ph.plan.split);
   const cols=ph.cols.filter(x=>x.on),a=ph.advance||{},nx=c.phases[i+1];
   const cards=G.map((g,gi)=>{const q=nx&&a.mode==='group'?perOf(a,gi):0;return'<div class="gcard"><h3 class="gt">'+gLetter(gi)+' <small class="pvq">'+g.length+' duplas'+(q?' · '+(q===1?'classifica o 1º':'classificam os '+q+' primeiros'):'')+'</small></h3><div class="tw"><table class="cls"><thead><tr><th>Pos.</th><th class="l">Dupla</th>'+cols.map(x=>'<th title="'+COL[x.k][0]+'">'+COL[x.k][1]+'</th>').join('')+'</tr></thead><tbody>'+
-   g.map(x=>'<tr><td><span class="posb">–</span></td><td class="l" style="white-space:normal"><button class="name">'+esc(lab(x))+'</button></td>'+cols.map(k=>'<td class="'+(k.k==='pts'?'tot':'')+'">0</td>').join('')+'</tr>').join('')+'</tbody></table></div></div>'}).join('');
+   g.map(x=>'<tr><td><span class="posb">–</span></td><td class="l" style="white-space:normal"><button class="name">'+esc(lab(x))+'</button></td>'+cols.map(k=>'<td class="'+(k.k==='pts'?'tot':'')+'">'+(k.k==='ap'?'–':'0')+'</td>').join('')+'</tr>').join('')+'</tbody></table></div></div>'}).join('');
   const tot=nx&&a.mode!=='group'&&+a.total?'<p class="note">Classificam '+(+a.total)+' duplas pela classificação geral desta fase.</p>':'';
   const multi=Object.values(tier).some(t=>t.length>1);
   return note((ph.plan.split==='best'?'Divisão em '+pg+' grupos premiando a melhor campanha da '+esc(pv.name)+': o Grupo A fica com o melhor classificado e, de cada pote seguinte, com a dupla mais fraca':'Divisão em '+pg+' grupos em ziguezague pela classificação geral da '+esc(pv.name))+(multi?': primeiro todos os 1º colocados, depois os 2º… Entre duplas de mesma colocação, vem antes a de melhor aproveitamento (“Melhor 1º” = o 1º colocado com melhor aproveitamento; “2º melhor 1º” = o seguinte…)':''))+'<div class="preview pvgroups">'+cards+tot+'</div>'}
@@ -1702,7 +1710,7 @@ function matchCard(m,r,ro){const L=liveOf(m),mv=L?{...m,sets:lvSets(L)}:m,st=sho
  return '<div class="match'+(L?' lv':'')+(mine?' mine':'')+'"><button class="mt l'+na+'" data-a="'+action+'" data-id="'+m.id+'" '+(ro||!canEdit()?'disabled':'')+'>'+nm(m.a)+'</button>'+
  '<button class="score" data-a="'+action+'" data-id="'+m.id+'" '+(can?'':'disabled')+' aria-label="'+(ro?'Informar placar':'Opções do confronto')+'"><span class="sbox'+(myC?' pend':'')+ca+'"'+(myC?' title="Informado pela sua dupla · aguardando a outra"':'')+'>'+va+'</span>×<span class="sbox'+(myC?' pend':'')+cb+'">'+vb+'</span></button>'+
  '<button class="mt r'+nb+'" data-a="'+action+'" data-id="'+m.id+'" '+(ro||!canEdit()?'disabled':'')+'>'+nm(m.b)+'</button>'+
- '<div class="mfoot"><span>'+(mine?'<span class="tag mine">Seu jogo</span> ':'')+(m.wo?'<span class="tag wo" title="Vitória por W.O.">W.O.</span> ':'')+'<span class="tag '+st+'">'+ST[st]+'</span> '+(m.lq?'<span class="tag lq">Aguardando envio</span>':m.pending?'<span class="tag pend">Aguardando aprovação</span>':'')+(m.third?' <span class="tag pend">Disputa de 3º lugar</span>':'')+(m.corr?' '+corrTag(m,null):'')+(one?'':' <small class="muted">'+esc(fmt)+'</small>')+'</span><span class="mbtns">'+
+ '<div class="mfoot"><span>'+(mine?'<span class="tag mine">Seu jogo</span> ':'')+(m.ds==='x'?'<span class="tag off" title="As duas duplas desistiram">Não disputado</span> ':m.wo?'<span class="tag wo" title="Vitória por W.O.">'+(m.ds?'W.O. · desistência':'W.O.')+'</span> ':'')+'<span class="tag '+st+'">'+ST[st]+'</span> '+(m.lq?'<span class="tag lq">Aguardando envio</span>':m.pending?'<span class="tag pend">Aguardando aprovação</span>':'')+(m.third?' <span class="tag pend">Disputa de 3º lugar</span>':'')+(m.corr?' '+corrTag(m,null):'')+(one?'':' <small class="muted">'+esc(fmt)+'</small>')+'</span><span class="mbtns">'+
  (ro?(mkS?'<button class="pill sm ghost" data-a="mkOpen" data-id="'+m.id+'">'+(L&&lvDecided(m,L)?'Confirmar placar':'♣ Marcador')+'</button> ':'')+(can?'<button class="pill sm" data-a="mOpen" data-id="'+m.id+'">Informar placar</button>':'')+(!can&&ownFix(cur.c,m)&&linkOK(r)&&statusKey(cur.c)!=='done'&&!/\/telao$/.test(location.hash)?'<button class="pill sm ghost" data-a="mFix" data-id="'+m.id+'">Corrigir meu informe</button>':''):'')+'</span></div>'+(m.lq||m.pending?'':claimLine(m))+games+'</div>'}
 
 // Confrontos aguardando a confirmação da outra dupla (ou com placares divergentes), em todo o campeonato.
@@ -2295,14 +2303,38 @@ A.vTab=d=>{ui.v.tab=d.v;render()};A.vMode=d=>{ui.v.mode=d.v;render()};
 const menu=items=>modal(items.map(([a,l,i])=>`<button data-a="${a}" data-close="1">${i}${l}</button>`).join(''),{cls:'menu'});
 // Consulta (somente leitura) dos confrontos de uma dupla na fase. Estatísticas vêm de phaseStats; resultado, de mStatus/winner.
 A.tGames=d=>{let ph=null;for(const c of db.champs)for(const x of c.phases)if(x.id===d.ph)ph=x;const t=T(d.id);if(!ph||!t)return;
- const s=phaseStats(ph)[t.id]||{j:0,v:0,d:0,pg:0,pc:0,dp:0},nm=id=>id&&T(id)?esc(dl(T(id))):'A definir',RES={win:'Vitória',loss:'Derrota',pend:'Pendente'},rows=[];
- ph.rounds.forEach(r=>{if(visitor&&r.hidden)return;const items=r.matches.filter(m=>m.a===t.id||m.b===t.id).map(m=>{const st=mStatus(m),w=winner(m),res=st==='done'&&w?(w===t.id?'win':'loss'):'pend',[va,vb]=shown(m),det=m.bo!==1&&setsTxt(m.sets)?' <small class="muted">Partidas: '+esc(setsTxt(m.sets))+'</small>':'';
-   return'<div class="tg '+res+'"><span class="tn r'+(m.a===t.id?' me':'')+'">'+nm(m.a)+'</span><span class="tsc"><span class="sbox">'+va+'</span>×<span class="sbox">'+vb+'</span></span><span class="tn'+(m.b===t.id?' me':'')+'">'+nm(m.b)+'</span><div class="tf"><span><span class="tag '+st+'">'+ST[st]+'</span>'+det+'</span><b class="tres">'+RES[res]+'</b></div></div>'});
+ const s=phaseStats(ph)[t.id]||{j:0,v:0,d:0,pg:0,pc:0,dp:0},nm=id=>id&&T(id)?esc(dl(T(id))):'A definir',RES={win:'Vitória',loss:'Derrota',pend:'Pendente',x:'Não disputado'},rows=[],c=db.champs.find(x=>x.phases.includes(ph)),dsd=!!(ph.desist||{})[t.id];
+ ph.rounds.forEach(r=>{if(visitor&&r.hidden)return;const items=r.matches.filter(m=>m.a===t.id||m.b===t.id).map(m=>{const st=mStatus(m),w=winner(m),res=m.ds==='x'?'x':st==='done'&&w?(w===t.id?'win':'loss'):'pend',[va,vb]=shown(m),det=m.bo!==1&&setsTxt(m.sets)?' <small class="muted">Partidas: '+esc(setsTxt(m.sets))+'</small>':'';
+   return'<div class="tg '+res+'"><span class="tn r'+(m.a===t.id?' me':'')+'">'+nm(m.a)+'</span><span class="tsc"><span class="sbox">'+va+'</span>×<span class="sbox">'+vb+'</span></span><span class="tn'+(m.b===t.id?' me':'')+'">'+nm(m.b)+'</span><div class="tf"><span><span class="tag '+st+'">'+ST[st]+'</span>'+(m.ds==='x'?'':m.wo?' <span class="tag wo">'+(m.ds?'W.O. · desistência':'W.O.')+'</span>':'')+det+'</span><b class="tres">'+RES[res]+'</b></div></div>'});
   if((r.byes||[]).includes(t.id))items.push('<p class="note" style="margin:0 0 8px">Avança direto nesta rodada.</p>');if((r.rest||[]).includes(t.id))items.push('<p class="note" style="margin:0 0 8px">Folga nesta rodada.</p>');
   if(items.length)rows.push('<h4 class="tgr">'+esc(r.title)+'</h4>'+items.join(''))});
  const k=(l,v,tt)=>'<div class="tk" title="'+tt+'"><small>'+l+'</small><b>'+v+'</b></div>';
- modal(mHead('Confrontos da dupla — '+esc(dl(t)),esc(ph.name)+' · '+TYPE[ph.type]+' · '+BOT[ph.bo])+'<div class="tks">'+k('J',s.j,'Partidas disputadas')+k('V',s.v,'Vitórias')+k('D',s.d,'Derrotas')+k('PP',s.pg,'Pontos Pró')+k('PC',s.pc,'Pontos Contra')+k('DP',s.dp,'Saldo de pontos')+'</div>'+
-  (rows.join('')||'<p class="empty">Nenhum confronto cadastrado para esta dupla nesta fase.</p>')+'<div class="acts"><button class="pill" data-a="closeM">Fechar</button></div>',{cls:'wide'})};
+ modal(mHead('Confrontos da dupla — '+esc(dl(t)),esc(ph.name)+' · '+TYPE[ph.type]+' · '+BOT[ph.bo])+(dsd?'<p class="note dsnote"><span class="tag dsx">Desistiu</span> Os jogos desta dupla nesta fase viraram W.O. para os adversários (só a vitória, sem saldo).</p>':'')+'<div class="tks">'+k('J',s.j,'Partidas disputadas')+k('V',s.v,'Vitórias')+k('D',s.d,'Derrotas')+k('PP',s.pg,'Pontos Pró')+k('PC',s.pc,'Pontos Contra')+k('DP',s.dp,'Saldo de pontos')+'</div>'+
+  (rows.join('')||'<p class="empty">Nenhum confronto cadastrado para esta dupla nesta fase.</p>')+'<div class="acts">'+(c&&dsd&&dsCan(c,ph,t.id,true)?'<button class="pill ghost" data-a="dsUndo" data-id="'+t.id+'" data-ph="'+ph.id+'">↺ Desfazer desistência</button>':c&&!dsd&&dsCan(c,ph,t.id)?'<button class="pill red" data-a="dsAsk" data-id="'+t.id+'" data-ph="'+ph.id+'">⚑ Dupla desistiu</button>':'')+'<button class="pill" data-a="closeM">Fechar</button></div>',{cls:'wide'})};
+/* ---------- desistência (só o master, fase de grupos/pontos corridos em andamento) ----------
+   Todos os jogos da dupla na fase viram W.O. para o adversário (só a vitória, sem saldo). Jogo entre duas desistentes: não disputado.
+   O placar real fica guardado em m.dsPrev (o ranking da temporada usa o que aconteceu em quadra) e "Desfazer" devolve tudo. */
+const dsCan=(c,ph,id,undo)=>!visitor&&(CLOUD?isMaster():canEdit())&&ph.type==='pc'&&ph.status!=='done'&&statusKey(c)!=='done'&&(undo||phMatches(ph).some(m=>m.a&&m.b&&(m.a===id||m.b===id)));
+const dsWO=(m,abs)=>{const g=abs==='a'?[0,12]:[12,0];return m.bo===1?[g]:[g,[...g]]};
+async function dsSet(m,sets,wo,by,status){if(wo)m.wo=wo;else delete m.wo;return scoreAdmin(m,sets,wo?'W.O.':by,status)}
+const dsFind=d=>{const c=db.champs.find(x=>x.phases.some(p=>p.id===d.ph)),ph=c&&c.phases.find(p=>p.id===d.ph),t=T(d.id);return c&&ph&&t?{c,ph,t}:null};
+A.dsAsk=async d=>{const x=dsFind(d);if(!x)return;const{c,ph,t}=x;if(!dsCan(c,ph,t.id))return;const D=ph.desist||{},nm=id=>esc(dl(T(id))),ms=phMatches(ph).filter(m=>m.a&&m.b&&(m.a===t.id||m.b===t.id));
+ const li=ms.map(m=>{const o=m.a===t.id?m.b:m.a,w=mStatus(m)==='done'?winner(m):null,sc=(m.sets||[]).map(g=>m.a===o?g:[g[1],g[0]]).map(g=>g.join(' × ')).join(' · ');
+  return'<br>• '+nm(o)+' — '+(D[o]?'<b>não disputado</b> (as duas desistiram)':(w===t.id?'<s>perdeu '+esc(sc)+'</s> → ':w===o?'venceu '+esc(sc)+' → ':'')+'<b>vence por W.O.</b>')}).join('');
+ if(!await confirmBox({title:dl(t)+' desistiu?',msg:'Os <b>'+ms.length+' jogo(s)</b> desta dupla na '+esc(ph.name)+' viram <b>W.O.</b> para o adversário (só a vitória, <b>sem saldo</b>):'+li+'<br><br>A dupla vai para o <b>último lugar</b> do grupo e não se classifica. Se faltar dupla para as vagas do grupo, a vaga vai para a melhor não classificada de qualquer grupo. No ranking da temporada, ela mantém o que conquistou em quadra.<br><small class="muted">Os placares reais ficam guardados: dá para desfazer.</small>',ok:'Confirmar desistência',danger:true}))return;
+ while(stack.length)closeModal(true);ph.desist={...D,[t.id]:{at:Date.now(),by:userName()}};save();let fail=0;
+ for(const m of ms){const side=m.a===t.id?'a':'b',o=side==='a'?m.b:m.a;if(!m.dsPrev)m.dsPrev={sets:(m.sets||[]).map(g=>g?[...g]:g),wo:m.wo||null};
+  try{if(ph.desist[o]){m.ds='x';if(!await dsSet(m,[],null,'Desistência','live'))fail++}else{m.ds=side;if(!await dsSet(m,dsWO(m,side),side,'W.O.','done'))fail++}}catch(e){fail++}}
+ phaseAudit(c,ph,'desist',{summary:dl(t)+' desistiu: '+ms.length+' jogo(s) viraram W.O.'});save();render();
+ fail?alertBox('Desistência incompleta',fail+' jogo(s) não foram atualizados (conexão ou alteração em outro aparelho). Abra a dupla e use “Desfazer desistência”, depois aplique de novo.'):toast('Desistência registrada: '+ms.length+' jogo(s) viraram W.O.')};
+A.dsUndo=async d=>{const x=dsFind(d);if(!x)return;const{c,ph,t}=x;if(!(ph.desist||{})[t.id]||!dsCan(c,ph,t.id,true))return;
+ if(!await confirmBox({title:'Desfazer desistência',msg:'Os jogos de <b>'+esc(dl(t))+'</b> voltam aos placares reais guardados. Jogos que não aconteceram voltam a ficar pendentes.',ok:'Desfazer'}))return;
+ while(stack.length)closeModal(true);const D={...ph.desist};delete D[t.id];ph.desist=D;save();let fail=0;
+ for(const m of phMatches(ph)){if(!m.ds||!(m.a===t.id||m.b===t.id))continue;const side=m.a===t.id?'a':'b',o=side==='a'?m.b:m.a;
+  try{if(D[o]){const os=side==='a'?'b':'a';m.ds=os;if(!await dsSet(m,dsWO(m,os),os,'W.O.','done'))fail++}
+  else{const pv=m.dsPrev||{sets:[]},ps=(pv.sets||[]).filter(Boolean);delete m.ds;delete m.dsPrev;if(!await dsSet(m,ps,pv.wo||null,'Desistência desfeita',ps.length?autoStatus(m,ps):'live'))fail++}}catch(e){fail++}}
+ phaseAudit(c,ph,'desist-undo',{summary:'Desistência de '+dl(t)+' desfeita.'});save();render();
+ fail?alertBox('Desfazer incompleto',fail+' jogo(s) não foram atualizados. Tente de novo.'):toast('Desistência desfeita: os placares reais voltaram.')};
 A.clsView=d=>{ui.cls=d.v==='all'?'all':'g';render()};
 A.cMenu=()=>menu([['cDuplas','Duplas',I.users],['cGrupos','Grupos',I.layers],['cFases','Fases',I.list],['cExp','Exportar',I.down],['cTabela','Tabela',I.table],['cCrit','Critério de classificação',I.flag],['cReord','Reordenar',I.order]]);
 let dw;
@@ -2645,9 +2677,14 @@ function planGroups(ph){const n=+(ph.plan&&ph.plan.groups)||0;if(ph.type!=='pc'|
  const O=ph.origin||{},L=ph.teamIds.every(id=>O[id])?seedOrder(ph):[...ph.teamIds],G=planSplit(L,n,ph.plan.split);
  ph.groups=G.map((ids,i)=>({id:ph.groups[i]?.id||uid(),name:ph.groups[i]?.name||'Grupo '+(i<26?String.fromCharCode(65+i):i+1),teamIds:ids}));
  ph.seeds=[];ph.drawn=true;ph.zig=true;const a=ph.advance;if(a&&a.mode==='group'){const by={};ph.groups.forEach((g,i)=>by[g.id]=perOf(a,i));a.byGroup=by}return true}
+// Cabeças de chave do mata-mata: por colocação; entre grupos, na ordem da campanha do melhor classificado de cada grupo
+// (aproveitamento, depois saldo). Todas as colocações seguem a mesma ordem de grupos: 1º e 2º do mesmo grupo continuam em lados opostos.
+function elimSeedOrder(ph){const O=ph.origin||{},gk={};ph.teamIds.forEach(id=>{const o=O[id],k=gk[o.g];if(!k||o.pos<O[k].pos||(o.pos===O[k].pos&&((o.ap||0)>(O[k].ap||0)||((o.ap||0)===(O[k].ap||0)&&(o.dp||0)>(O[k].dp||0)))))gk[o.g]=id});
+ const go=Object.keys(gk).sort((x,y)=>{const a=O[gk[x]],b=O[gk[y]];return a.pos-b.pos||(b.ap||0)-(a.ap||0)||(b.dp||0)-(a.dp||0)||(a.g||0)-(b.g||0)}),gi=g=>go.indexOf(String(g));
+ return[...ph.teamIds].sort((a,b)=>O[a].pos-O[b].pos||gi(O[a].g)-gi(O[b].g))}
 function elimPlan(ph,mode){
  if(!phMatches(ph).length){const n=ph.teamIds.length;if(n<2)return{alert:['Faltam duplas','Adicione pelo menos 2 duplas à fase (+ → Duplas) para gerar as partidas.']};
-  const O=ph.origin||{},crossed=ph.teamIds.every(id=>O[id]),seedL=crossed?[...ph.teamIds].sort((a,b)=>O[a].pos-O[b].pos||O[a].g-O[b].g):shuffle(ph.teamIds);
+  const O=ph.origin||{},crossed=ph.teamIds.every(id=>O[id]),seedL=crossed?elimSeedOrder(ph):shuffle(ph.teamIds);
   let p=1;while(p<n)p*=2;const pow=p===n,all=false;let pairs=[];
   if(all){const L=[...seedL];if(n%2)pairs.push([L.shift(),null]);for(let i=0;i<L.length/2;i++)pairs.push([L[i],L[L.length-1-i]])}
   else{const sl=bracketOrder(p).map(x=>seedL[x-1]||null);for(let i=0;i<p;i+=2)pairs.push(sl[i]?[sl[i],sl[i+1]]:[sl[i+1],null])}
@@ -2773,7 +2810,7 @@ A.mLinkMenu=d=>{const x=findMatch(d.id);if(!x)return;const on=mkLinkOK(x.m);
 // Confirmação pelas duas duplas: uma informou → aguarda a outra; as duas informaram valores diferentes → divergência.
 // Linha discreta embaixo do confronto: falta uma dupla informar / placares diferentes.
 // VERSÃO 17 do banco: placar encerrado que o organizador corrigiu depois (o "antes" só chega para as duas duplas do jogo)
-function corrTag(m,tm){const k=m.corr;if(!k||mStatus(m)!=='done'||m.pending)return'';const pv=Array.isArray(k.prev)&&k.prev.length?k.prev.map(g=>tm&&m.b===tm?[g[1],g[0]]:g).map(g=>g.join('×')).join(' '):'';
+function corrTag(m,tm){const k=m.corr;if(!k||m.ds||mStatus(m)!=='done'||m.pending)return'';const pv=Array.isArray(k.prev)&&k.prev.length?k.prev.map(g=>tm&&m.b===tm?[g[1],g[0]]:g).map(g=>g.join('×')).join(' '):'';
  return'<span class="tag fix">✎ Corrigido pelo organizador</span>'+(pv?' <small class="cprev">antes: '+esc(pv)+'</small>':'')}
 function claimLine(m){const c=m.claims,ks=c?['A','B'].filter(k=>c[k]):[];if(!ks.length||mStatus(m)==='done'||!m.a||!m.b)return'';const tv=/\/telao$/.test(location.hash),nm=k=>esc(dl(T(k==='A'?m.a:m.b)));
  if(ks.length<2)return'<div class="cline">'+I.info+'<span>Pendente de confirmação'+(tv?'':' — falta <b>'+nm(ks[0]==='A'?'B':'A')+'</b> informar o placar')+'</span></div>';
