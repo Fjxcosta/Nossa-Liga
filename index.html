@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-4oAv/XM9G04iQG6QGj5Fg5N6KU4WJPfCst1t4BIc8tc='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://wevourgmybqckzarhynq.supabase.co http://localhost:*; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-whgTF9u09dg0qMKuqZKU5GGQcJO2GVDk51rqIFWDd6Y='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://wevourgmybqckzarhynq.supabase.co http://localhost:*; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nossa Liga</title>
 <meta name="theme-color" content="#164734">
@@ -452,7 +452,7 @@ table.rk tr.qt .posb{background:#DBEAFE;color:#1E3A8A;box-shadow:inset 0 0 0 1.5
 .gcardm .gh{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
 .gcardm .score-pair{grid-template-columns:minmax(0,1fr) 60px 16px 60px minmax(0,1fr)}
 .gcardm .score-team-label.w{color:var(--g1);font-weight:700}
-.gacts{display:flex;gap:8px;justify-content:flex-end;margin-top:8px}
+.gacts{display:flex;gap:8px;justify-content:flex-end;margin-top:8px;flex-wrap:wrap}.gacts .rep{color:#B3261E;border-color:#E8B4B0}.reptag{display:block;font-size:12px;font-weight:600;color:#8A5A00;margin-top:1px}
 .gacts:empty{display:none}
 @media(max-width:520px){.gcardm .score-pair{grid-template-columns:minmax(0,1fr) 48px 14px 48px minmax(0,1fr)}}
 
@@ -749,7 +749,7 @@ table.cls .posb.lead{background:linear-gradient(180deg,#FFE27A,var(--gold2))!imp
 .nxc .pill.gold{background:var(--gold);color:#3B2C00;border-color:var(--gold)}
 .nxf{font-size:12.5px;color:var(--t2);font-weight:600;padding:2px 6px}
 .nxc.off{background:var(--bg);border-left-color:var(--line2);box-shadow:none}.nxc.off .op{color:var(--t2);font-size:15px;font-weight:700}
-.nxr{display:flex;align-items:baseline;justify-content:space-between;gap:10px}.mg-s{white-space:nowrap;font-size:14px}.mg-s.w{color:var(--ok-t)}.mg-s.l{color:var(--red-t)}
+.nxr{display:flex;align-items:baseline;justify-content:space-between;gap:2px 10px;flex-wrap:wrap}.nxr .op{min-width:0;overflow-wrap:anywhere}.nxr .mg-s{margin-left:auto}.mg-s{white-space:nowrap;font-size:14px}.mg-s.w{color:var(--ok-t)}.mg-s.l{color:var(--red-t)}
 
 .mg-busy{color:var(--amb-t)!important;font-weight:700}
 
@@ -2909,12 +2909,35 @@ async function commitScore(f,x,sets,state,btn){const{m,ph,r,c}=x;
 // Melhor de 3: cada partida tem o seu card e o seu botão de salvar; a disputa encerra sozinha quando alguém chega a 2 vitórias.
 function gamesModal(x){const{m,ph,r}=x,[wa,wb]=setsWon(m),n=(m.sets||[]).filter(Boolean).length,dec=wa>=2||wb>=2,NA=esc(dl(T(m.a))),NB=esc(dl(T(m.b)));
  const card=i=>{const[k,l]=gameState(m,i),g=(m.sets&&m.sets[i])||['',''],edit=k==='wait'&&i===n,w=k==='done'?(g[0]>g[1]?'a':'b'):'';
-  return'<div class="gcardm '+k+(edit?' cur':'')+'" data-g="'+i+'"><div class="gh"><b>Partida '+(i+1)+'</b><span class="tag '+(k==='done'?'done':edit?'live':'')+'">'+l+'</span></div>'+
+  return'<div class="gcardm '+k+(edit?' cur':'')+'" data-g="'+i+'"><div class="gh"><b>Partida '+(i+1)+repLab(m,i)+'</b><span class="tag '+(k==='done'?'done':edit?'live':'')+'">'+l+'</span></div>'+
    '<div class="score-pair"><span class="score-team-label a'+(w==='a'?' w':'')+'">'+NA+'</span><input type="number" min="0" max="12" step="1" name="s'+i+'a" inputmode="numeric" value="'+g[0]+'" '+(edit?'':'disabled')+' aria-label="Placar da Dupla 1, partida '+(i+1)+'"><span class="score-times">×</span><input type="number" min="0" max="12" step="1" name="s'+i+'b" inputmode="numeric" value="'+g[1]+'" '+(edit?'':'disabled')+' aria-label="Placar da Dupla 2, partida '+(i+1)+'"><span class="score-team-label b'+(w==='b'?' w':'')+'">'+NB+'</span></div>'+
-   '<div class="gacts">'+(k==='done'&&canEdit()?'<button type="button" class="pill ghost sm" data-a="mGameEdit" data-g="'+i+'">Corrigir</button>':'')+'<button type="button" class="pill sm" data-a="mGame" data-g="'+i+'" '+(edit?'':'hidden')+'>Salvar Partida '+(i+1)+'</button></div></div>'};
+   '<div class="gacts">'+(k==='done'&&canEdit()?'<button type="button" class="pill ghost sm rep" data-a="mGameRep" data-g="'+i+'">↺ Repetir partida</button><button type="button" class="pill ghost sm" data-a="mGameEdit" data-g="'+i+'">Corrigir</button>':'')+'<button type="button" class="pill sm" data-a="mGame" data-g="'+i+'" '+(edit?'':'hidden')+'>Salvar Partida '+(i+1)+'</button></div></div>'};
  modal('<form data-f="mGameForm" novalidate>'+mHead('Editar resultado',esc(ph.name)+' · '+esc(r.title)+' · Melhor de 3 partidas')+'<input type="hidden" name="id" value="'+m.id+'"><input type="hidden" name="rev" value="'+(m.rev||0)+'">'+
   '<div class="gsum"><span class="score-team-label a">'+NA+'</span><span class="sbox">'+wa+'</span><span class="score-times">×</span><span class="sbox">'+wb+'</span><span class="score-team-label b">'+NB+'</span></div><p class="note" style="text-align:center;margin:4px 0 12px">'+(dec?'Disputa encerrada por '+Math.max(wa,wb)+' × '+Math.min(wa,wb)+'.':'Placar da disputa (vitórias). Cada partida é salva separadamente; vence quem chegar a 2 vitórias.')+'</p>'+
   [0,1,2].map(card).join('')+resExtras(m)+'<p class="err" role="alert"></p><div class="acts"><button type="button" class="pill ghost" data-a="closeM">Fechar</button></div></form>',{cls:'res',guard:true})}
+// Repetir partida (melhor de 3): só a partida aberta sai da disputa (fica no histórico); as outras continuam valendo.
+// Se havia partida depois dela, essa sobe uma posição e a repetição é jogada por último (a ordem não muda quem vence: 2 de 3).
+const repTxt=(m,i)=>{const r=m&&m.rep;return r&&r.n===i?(r.of===i?' · repetida':' · repetição da Partida '+(r.of+1)):''};
+const repLab=(m,i)=>{const t=repTxt(m,i);return t?'<small class="reptag">'+t.slice(3).replace(/^r/,'R')+'</small>':''};
+A.mGameRep=async(d,el)=>{const f=el.closest('form'),x=f&&findMatch(f.id.value);if(!x)return f&&setErr(f,'Este confronto foi excluído por outra pessoa.');const{m,c}=x,i=+d.g,N=i+1;
+ if(+f.rev.value!==(m.rev||0))return setErr(f,conflictMsg(m));
+ const cur0=(m.sets||[]).filter(Boolean).map(z=>[+z[0],+z[1]]);if(!cur0[i])return;
+ const out=cur0.filter((z,k)=>k!==i);let wa=0,wb=0;for(const g of out)g[0]>g[1]?wa++:wb++;
+ const NA=esc(dl(T(m.a))),NB=esc(dl(T(m.b)));
+ if(wa>=2||wb>=2)return alertBox('Não dá para repetir a Partida '+N,'Sem a Partida '+N+', <b>'+(wa>=2?NA:NB)+'</b> já tem 2 vitórias nas outras partidas: a repetição não mudaria o vencedor. Se o placar da Partida '+N+' estiver errado, use <b>Corrigir</b>.');
+ const g=cur0[i],nx=cur0.slice(i+1);
+ if(!await confirmBox({title:'Repetir a Partida '+N,msg:'O placar da <b>Partida '+N+' ('+g[0]+' × '+g[1]+')</b> sai da disputa e fica guardado no histórico. As outras partidas continuam valendo.'+
+   (nx.length?'<br><br>A Partida '+(i+2)+' ('+nx[0][0]+' × '+nx[0][1]+') continua valendo e passa a ser a Partida '+(i+1)+'; a repetição será jogada como Partida '+(out.length+1)+'.':'')+
+   '<br><br>A disputa fica em <b>'+wa+' × '+wb+'</b> e as duplas jogam a partida de novo, inclusive pelo marcador, que recomeça do 0 × 0.',ok:'Repetir partida',cancel:'Cancelar',danger:true}))return;
+ if(el.disabled)return;const old=JSON.stringify(m.sets||[]);await commitScore(f,x,out,'live',el);
+ if(JSON.stringify(m.sets||[])===old)return;   // não salvou (conflito, sem permissão ou cancelado)
+ m.rep={n:out.length,of:i};phaseAudit(c,x.ph,'repeat-game',{summary:'Partida '+N+' anulada para ser jogada de novo.',roundId:x.r.id,matchId:m.id,game:N,previous:g});save();
+ // marcador: recomeça do 0 × 0 na partida repetida e apaga as horas antigas dela (o relógio não conta o tempo da partida anulada)
+ if(CLOUD&&!visitor){try{const S=LIVE.get(m.id),dt={s:out.map(z=>[...z]),p:[0,0],t:1};let r=await rpc('gc_live_save_admin',{p_match_id:m.id,p_data:dt,p_expected_rev:S?S.rev:0});
+   if(r&&!r.ok&&r.rev!=null)r=await rpc('gc_live_save_admin',{p_match_id:m.id,p_data:dt,p_expected_rev:r.rev});
+   if(r&&r.ok)await rpc('gc_live_save_admin',{p_match_id:m.id,p_data:null,p_expected_rev:r.rev})}catch(e){}
+  LIVE.delete(m.id);try{localStorage.removeItem(MKK(m.id))}catch(e){}}
+ render();toast('Partida '+N+' anulada: a disputa está em '+wa+' × '+wb+'. As duplas já podem jogar a repetição.')};
 A.mGameEdit=async(d,el)=>{const c=el.closest('.gcardm');if(!c)return;if(!await confirmBox({title:'Corrigir Partida '+(+d.g+1),msg:'O placar atual desta partida fica guardado no histórico. Depois de salvar a correção, as vitórias da disputa são recalculadas.',ok:'Corrigir'}))return;
  c.querySelectorAll('input').forEach(i=>i.disabled=false);const b=c.querySelector('[data-a=mGame]');b.hidden=false;el.hidden=true;c.classList.add('cur');c.querySelector('input').focus()};
 A.mGame=async(d,el)=>{const f=el.closest('form'),x=f&&findMatch(f.id.value);if(!x)return f&&setErr(f,'Este confronto foi excluído por outra pessoa.');const{m}=x,i=+d.g,N=i+1;
@@ -3215,7 +3238,7 @@ function mkHTML(){const x=findMatch(mk.id);if(!x)return'<div class="mkdim"><div 
    (visitor?(tm?'<p class="note" style="margin:0">O placar vale quando a outra dupla também confirmar (pelo marcador ou pelo “Informar placar”).</p>':byField(m)):'')+
    '<p class="err" role="alert"></p><button class="pill" type="submit">'+(visitor?'Confirmar placar':'Salvar resultado')+'</button><button type="button" class="pill ghost" data-a="mkHide">Voltar e corrigir a marcação</button></form>'}
  else if(end&&!mk.hide){const n=L.s.length+1;pan='<h3>Partida '+n+' encerrada</h3><p>'+(L.p[0]===12?NA:NB)+' venceu a partida '+n+'.</p><div class="mkfin"><span>'+NA+'</span>'+L.p[0]+' × '+L.p[1]+'<span>'+NB+'</span></div><p class="mkgl">Disputa: '+wa+' × '+wb+'</p><button class="pill" data-a="mkNext">Começar a Partida '+(n+1)+'</button><button class="pill ghost" data-a="mkHide">Voltar e corrigir a marcação</button>'}
- return'<div class="mkh"><button class="mkib" data-a="closeM" aria-label="Sair do marcador">'+I.back+'</button><div class="mkhd"><b>'+esc(c.name)+'</b><small>'+esc(r.title)+' · '+(one?'Partida única':'Melhor de 3 · Partida '+Math.min(3,L.s.length+1))+'</small></div><button class="mkib" data-a="mkUndo" '+(mk.undo.length&&!mk.wait&&!mk.done?'':'disabled')+' aria-label="Desfazer a última marcação">↶</button></div>'+'<div class="mksl">'+sync+(()=>{const t=tmCur(m.id,L);return t?clkHTML(t,'mktm'):''})()+'</div>'+(one?'':'<div class="mkb" role="img" aria-label="Partidas '+wa+' × '+wb+'">'+mkPds(L,0,dec,end)+'<small>PARTIDAS</small>'+mkPds(L,1,dec,end)+'</div>')+
+ return'<div class="mkh"><button class="mkib" data-a="closeM" aria-label="Sair do marcador">'+I.back+'</button><div class="mkhd"><b>'+esc(c.name)+'</b><small>'+esc(r.title)+' · '+(one?'Partida única':'Melhor de 3 · Partida '+Math.min(3,L.s.length+1)+repTxt(m,L.s.length))+'</small></div><button class="mkib" data-a="mkUndo" '+(mk.undo.length&&!mk.wait&&!mk.done?'':'disabled')+' aria-label="Desfazer a última marcação">↶</button></div>'+'<div class="mksl">'+sync+(()=>{const t=tmCur(m.id,L);return t?clkHTML(t,'mktm'):''})()+'</div>'+(one?'':'<div class="mkb" role="img" aria-label="Partidas '+wa+' × '+wb+'">'+mkPds(L,0,dec,end)+'<small>PARTIDAS</small>'+mkPds(L,1,dec,end)+'</div>')+
   '<div class="mkts'+(lkH?' lkd':'')+'">'+team(0,NA)+team(1,NB)+'</div><div class="mkf">'+tr+'</div>'+(pan?'<div class="mkdim"><div class="mkpan">'+pan+'</div></div>':'')}
 // cada marcação: guarda o estado anterior (para desfazer), grava neste aparelho e envia
 // Trava por dupla: enquanto um celular da dupla marca (última marcação há menos de 2 min), o parceiro só acompanha
