@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-dWms6GGULGFkAg+fXVYEK6SW0mkOsHgrc5vX5pdn0ZQ='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://wevourgmybqckzarhynq.supabase.co http://localhost:*; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-D9/9Qa2UBGRddOShiQv+C39HBdNABvZxGAEtMwO7Mz0='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://wevourgmybqckzarhynq.supabase.co http://localhost:*; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nossa Liga</title>
 <meta name="theme-color" content="#164734">
@@ -395,7 +395,7 @@ tr.qt .posb{background:#FFE08A;color:#5C4300}
 .cols3{column-count:3}
 .cols3 li{break-inside:avoid;-webkit-column-break-inside:avoid}
 .cols3 .name{flex:1;min-width:0;text-align:left;overflow-wrap:anywhere}
-.tacts{display:flex;gap:6px;flex-wrap:wrap;width:100%;justify-content:flex-end}
+
 .selbar{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin:12px 0 8px}
 @media(max-width:1180px){.cols3{column-count:2}}
 @media(max-width:700px){.cols3{column-count:1}}
@@ -699,6 +699,7 @@ table.cls .posb.lead{background:linear-gradient(180deg,#FFE27A,var(--gold2))!imp
 .bindbox .pill{height:38px;font-size:14px}
 @media(min-width:1100px){.vis .bindbox{zoom:.8}}
 
+.tag.fix{background:var(--amb-bg);color:#8A5A00}.cprev{font-size:12px;color:var(--t2)}
 .tag.wo{background:var(--red-bg);color:var(--red-t);font-weight:800}
 
 .gopt{display:flex;align-items:flex-start;gap:10px;border:1.5px solid var(--line);border-radius:var(--r-md);background:var(--w);padding:12px 14px;margin:0 0 10px;cursor:pointer;transition:border-color .15s,background .15s}
@@ -740,12 +741,18 @@ table.cls .posb.lead{background:linear-gradient(180deg,#FFE27A,var(--gold2))!imp
 .nxc.off{background:var(--bg);border-left-color:var(--line2);box-shadow:none}.nxc.off .op{color:var(--t2);font-size:15px;font-weight:700}
 .nxr{display:flex;align-items:baseline;justify-content:space-between;gap:10px}.mg-s{white-space:nowrap;font-size:14px}.mg-s.w{color:var(--ok-t)}.mg-s.l{color:var(--red-t)}
 
-.mg-free{color:var(--ok-t)!important;font-weight:700}.mg-busy{color:var(--amb-t)!important;font-weight:700}
+.mg-busy{color:var(--amb-t)!important;font-weight:700}
 
 .nxc.wait{background:var(--amb-bg);border-left-color:var(--gold2)}.nxc.wait .op{font-size:15px}
 .nxc.wait.dv{background:var(--red-bg2);border-left-color:var(--red-t)}
 .nxc.conf{border-left-color:var(--gold2)}
 .nxc .pill.pend{background:var(--gold);color:#3B2C00;border-color:var(--gold2);font-weight:800}
+
+.nxst{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);border-radius:var(--r-md);padding:8px 12px;margin:0 0 12px;font-weight:800;font-size:15px;color:#fff}
+.nxst small{display:block;font-weight:600;font-size:12.5px;opacity:.85;margin-top:2px}.nxst.x{background:rgba(0,0,0,.18);border-color:rgba(255,255,255,.2);color:#F2D6D3}
+
+.nxc .sit .tag.now{background:var(--g3);color:#0B3A22;font-weight:800}
+.nxnow{margin-top:8px;display:inline-block;background:var(--g3);color:#0B3A22;font-weight:800;font-size:13px;border-radius:var(--r-pill);padding:4px 12px}
 </style>
 </head>
 <body>
@@ -867,11 +874,11 @@ const userName=()=>isCreator()?db.user.name:(me.name||me.username||me.email||'Us
 const ws={rev:0,last:'',busy:false,again:false,state:'ok',empty:false};let srvRev=new Map(),mut=0,loaded=null,loading=null,shSig='';
 const syncTxt=()=>!CLOUD?'Modo local (dados só neste navegador)':({ok:(ws.dirty?'Pendente · enviando alterações':'Online · sincronizado')+(offConf.length?' · '+offConf.length+' conflito(s)':''),saving:'Sincronizando…',err:'Erro de sincronização — tentando de novo',serr:'Erro de sincronização · '+offPendN()+' pendente(s)',off:'Offline · '+(offPendN()?offPendN()+' alteração(ões) pendente(s)':'dados locais')})[ws.state];
 function setSync(x){ws.state=x;document.querySelectorAll('.syncv').forEach(e=>e.textContent=syncTxt())}
-function wsData(){const d=JSON.parse(JSON.stringify(db));delete d.caixa;d.champs.forEach(c=>c.phases.forEach(p=>p.rounds.forEach(r=>r.matches.forEach(m=>{delete m.sets;delete m.pending;delete m.history;delete m.rev;delete m.claims;delete m.lq}))));return d}
+function wsData(){const d=JSON.parse(JSON.stringify(db));delete d.caixa;d.champs.forEach(c=>c.phases.forEach(p=>p.rounds.forEach(r=>r.matches.forEach(m=>{delete m.sets;delete m.pending;delete m.history;delete m.rev;delete m.claims;delete m.lq;delete m.corr}))));return d}
 // No banco, a revisão de cada placar vem só da tabela de resultados: zera o que veio no cadastro antes de aplicar os resultados.
 function setCloudDb(d){setDb(d);eachM(m=>{m.rev=0;m.sets=[];m.pending=null;m.claims=null})}
 const pendObj=x=>x?(typeof x==='object'?x:{sets:[]}):null;
-function applyRemote(m,r){m.sets=r.sets||[];m.rev=r.rev||0;m.claims=r.claims&&typeof r.claims==='object'&&Object.keys(r.claims).length?r.claims:null;const auto=autoStatus(m,m.sets);m.status=m.stRev===m.rev&&(m.status==='live'||m.status==='done')?m.status:auto;m.pending=pendObj(r.pending);srvRev.set(m.id,m.rev)}
+function applyRemote(m,r){m.sets=r.sets||[];m.rev=r.rev||0;m.claims=r.claims&&typeof r.claims==='object'&&Object.keys(r.claims).length?r.claims:null;const auto=autoStatus(m,m.sets);m.status=m.stRev===m.rev&&(m.status==='live'||m.status==='done')?m.status:auto;m.pending=pendObj(r.pending);m.corr=r.corr&&typeof r.corr==='object'&&!Array.isArray(r.corr)?r.corr:null;srvRev.set(m.id,m.rev)}
 function mergeResults(rows){let ch=false;const map=new Map(rows.map(r=>[r.match_id,r]));rows.forEach(r=>srvRev.set(r.match_id,r.rev));
  eachM(m=>{const x=map.get(m.id);if(x&&x.rev>(m.rev||0)){applyRemote(m,x);ch=true}});return ch}
 async function loadCloud(){const L=await rpc('gc_load',{});me=(L&&L.me)||{};
@@ -923,12 +930,12 @@ function nextCard(c,me){const tm=me.team,mineM=m=>m.a===tm||m.b===tm,open=m=>min
  let pos='',gn='';if(ph&&ph.type!=='elim'&&ph.teamIds.includes(tm))for(const sx of standData(ph,false,false)){const rw=sx.rows.find(x=>x.id===tm);if(rw){pos=rw.pos+'º';gn=sx.title||'Classificação'}}
  const st=(ph&&phaseStats(ph)[tm])||{pts:0,v:0,d:0},nm=id=>esc(dl(T(id)));
  const busy=id=>{for(const p of c.phases)for(const m of phMatches(p))if((m.a===id||m.b===id)&&liveOf(m))return m;return null};
- const cards=[];let first=true,waitN=0;
+ const cards=[];let first=true,waitN=0,nowN=0;
  for(const r of (ph?ph.rounds:[])){if(r.hidden)continue;
   if((r.rest||[]).includes(tm)||(r.byes||[]).includes(tm)){cards.push('<div class="nxf">'+esc(r.title)+' · '+((r.byes||[]).includes(tm)?'avança direto':'folga')+'</div>');continue}
   for(const m of r.matches){if(!mineM(m))continue;const op=m.a===tm?m.b:m.a;
    if(m.a&&m.b&&mStatus(m)==='done'&&!m.pending){const w=winner(m)===tm,sc=(m.sets||[]).map(x=>m.a===tm?x:[x[1],x[0]]).map(x=>x.join('×')).join(' ');
-    cards.push('<div class="nxc off"><div class="rd">'+esc(r.title)+' · <span class="tag done">Encerrado</span>'+(m.wo?' <span class="tag wo">W.O.</span>':'')+'</div><div class="nxr"><div class="op">contra '+nm(op)+'</div><b class="mg-s '+(w?'w':'l')+'">'+(w?'Vitória ':'Derrota ')+sc+'</b></div>'+
+    cards.push('<div class="nxc off"><div class="rd">'+esc(r.title)+' · <span class="tag done">Encerrado</span>'+(m.wo?' <span class="tag wo">W.O.</span>':'')+'</div><div class="nxr"><div class="op">contra '+nm(op)+'</div><b class="mg-s '+(w?'w':'l')+'">'+(w?'Vitória ':'Derrota ')+sc+'</b></div>'+(m.corr?'<div class="sit">'+corrTag(m,tm)+'</div>':'')+
      (ownFix(c,m)?'<div class="acts"><button class="pill sm ghost" data-a="mFix" data-id="'+m.id+'">Corrigir meu informe</button></div>':'')+'</div>');continue}
    if(!m.a||!m.b){cards.push('<div class="nxc"><div class="rd">'+esc(r.title)+'</div><div class="op">Adversário a definir</div></div>');continue}
    // placar já informado e ainda não confirmado: mostra o que falta (e só quem informou vê o próprio placar)
@@ -943,17 +950,24 @@ function nextCard(c,me){const tm=me.team,mineM=m=>m.a===tm||m.b===tm,open=m=>min
     :m.pending?'<small>Placar enviado · aguardando a aprovação do organizador.</small>'
     :!teamOK(c,m)?'<small>Sua dupla já informou o placar · aguardando a outra dupla confirmar.</small>'
     :m.claims&&(m.claims.A||m.claims.B)?'<small>A outra dupla já informou o placar · confira e informe o seu.</small>'
-    :'<small class="'+(ob?'mg-busy':'mg-free')+'">'+(ob?'adversário jogando agora (contra '+nm(ob.a===op?ob.b:ob.a)+')':mb?'você está jogando agora':'adversário livre · dá para adiantar')+'</small>';
+    :m.bo!==1&&(m.sets||[]).length?(()=>{const w=setsWon(m);return'<span class="tag live">Série em andamento</span> <small>'+(m.a===tm?w[0]+' × '+w[1]:w[1]+' × '+w[0])+' na série (melhor de 3)</small>'})()
+    :ob?'<small class="mg-busy">adversário jogando agora (contra '+nm(ob.a===op?ob.b:ob.a)+')</small>':mb?'<small class="mg-busy">você está jogando agora</small>':(nowN++,'<span class="tag now">▶ Pode começar agora</span> <small>você e o adversário estão livres</small>');
    cards.push('<div class="nxc'+(first?' nx1':'')+'"><div class="rd">'+esc(r.title)+' · '+(m.bo===1?'partida única':'melhor de 3')+(first?' <span class="tag mine">Próximo</span>':'')+'</div><div class="op">contra '+nm(op)+'</div><div class="sit">'+sit+'</div>'+
     (can?'<div class="acts">'+(mkk?'<button class="pill sm gold" data-a="mkOpen" data-id="'+m.id+'">'+(L&&lvDecided(m,L)?'Confirmar placar':'♣ Marcador')+'</button>':'')+'<button class="pill sm ghost" data-a="mOpen" data-id="'+m.id+'">Informar placar</button></div>':!linkOK(r)?'<div class="sit"><small>O placar desta rodada é lançado pelo organizador.</small></div>':'')+
     (ownFix(c,m)?'<div class="acts"><button class="pill sm ghost" data-a="mFix" data-id="'+m.id+'">Corrigir meu informe</button></div>':'')+'</div>');first=false}}
  const nPend=ph?phMatches(ph).filter(open).length:0,nTot=ph?phMatches(ph).filter(mineM).length:0,nDone=ph?phMatches(ph).filter(m=>mineM(m)&&m.a&&m.b&&mStatus(m)==='done'&&!m.pending).length:0;
- const head='<div class="nxt nxh"><span class="k">SEUS JOGOS'+(ph?' · '+esc(ph.name):'')+(nTot?' · '+nDone+' de '+nTot+' jogados':'')+(waitN?' · '+waitN+(waitN>1?' pendentes':' pendente')+' de confirmação':'')+'</span>'+(nPend?'':'<div class="rd" style="margin-top:4px">Sem jogo pendente. Você pode acompanhar o campeonato normalmente.</div>')+
+ // situação da dupla: campeã/pódio, classificada (fase encerrada ou garantida), eliminada
+ let sit='';if(ph){const pi=c.phases.indexOf(ph),nx=c.phases[pi+1],R=c.result||{},pl=[R.champion,R.vice,R.third,R.fourth].indexOf(tm);
+  if(statusKey(c)==='done'&&pl>=0)sit=['🏆 Campeã do torneio','🥈 Vice-campeã','🥉 3º lugar','4º lugar'][pl];
+  else if(ph.status==='done'&&nx){const ids=ph.finalizedSnapshot?.ids||nx.teamIds;if(ids.includes(tm)){const g=nx.groups.find(g=>g.teamIds.includes(tm)),gen=phMatches(nx).some(m=>m.a===tm||m.b===tm);sit='✓ Classificada para a '+esc(nx.name)+(g?' · '+esc(g.name):'')+(gen?'':'<small>Aguardando os jogos da '+esc(nx.name)+'</small>')}else sit='!Eliminada'+(pos?' · '+pos+' '+esc(gn):'')}
+  else if(ph.status!=='done'&&nx&&ph.type==='pc'){const CL=clinchState(ph);if(CL.q.has(tm))sit='✓ Classificação garantida para a '+esc(nx.name);else if(CL.x.has(tm))sit='!Sem chance de classificação'}}
+ const sitH=sit?'<div class="nxst'+(sit[0]==='!'?' x':'')+'">'+(sit[0]==='!'?sit.slice(1):sit)+'</div>':'';
+ const head='<div class="nxt nxh">'+sitH+'<span class="k">SEUS JOGOS'+(ph?' · '+esc(ph.name):'')+(nTot?' · '+nDone+' de '+nTot+' jogados':'')+(waitN?' · '+waitN+(waitN>1?' pendentes':' pendente')+' de confirmação':'')+'</span>'+(nowN?'<div class="nxnow">▶ '+nowN+(nowN>1?' jogos podem':' jogo pode')+' começar agora</div>':'')+(nPend?'':'<div class="rd" style="margin-top:4px">Sem jogo pendente. Você pode acompanhar o campeonato normalmente.</div>')+
   (pos||st.pts||st.v||st.d?'<div class="stt"><div><b>'+(pos||'—')+'</b><span>'+esc(gn||(ph?ph.name:''))+'</span></div><div><b>'+(st.pts||0)+'</b><span>pontos</span></div><div><b>'+(st.v||0)+'–'+(st.d||0)+'</b><span>vitórias–derrotas</span></div></div>':'')+'</div>';
  return head+(cards.length?'<div class="nxl">'+cards.join('')+'</div>':'')}
 function lkBar(c,t){if(!tmOn(c))return'';const me=lkMe();
  if(me){const p=P(me.player),open=c.phases.some(ph=>phMatches(ph).some(m=>(m.a===me.team||m.b===me.team)&&m.a&&m.b&&mStatus(m)!=='done'));
-  return'<div class="lkme">'+I.user+'<span>Você: <b>'+esc(p?p.name:'—')+'</b> · '+esc(dl(T(me.team)))+'</span></div>'+(statusKey(c)!=='done'?nextCard(c,me):'')+(me.pin===false&&statusKey(c)!=='done'?'<div class="lkpin sm">🔑 <span>Crie seu PIN para usar o link em outro navegador.</span><button class="lnk" data-a="pinNew">Criar PIN</button></div>':'')}
+  return'<div class="lkme">'+I.user+'<span>Você: <b>'+esc(p?p.name:'—')+'</b> · '+esc(dl(T(me.team)))+'</span></div>'+nextCard(c,me)+(me.pin===false&&statusKey(c)!=='done'?'<div class="lkpin sm">🔑 <span>Crie seu PIN para usar o link em outro navegador.</span><button class="lnk" data-a="pinNew">Criar PIN</button></div>':'')}
  if(lkWatch(t))return'<div class="lkme"><span>Você está só acompanhando.</span><button class="pill ghost sm" data-a="bindBack">Sou jogador — vincular este celular</button></div>';return''}
 const LQK=t=>'gc_lq:'+t,LSK=t=>'gc_ls:'+t;let lk={off:false,busy:false};
 const lkTok=()=>{const h=location.hash.replace(/^#\/?/,'').split('/');return h[0]==='s'?h[1]:''};
@@ -1498,7 +1512,7 @@ const firstInitial=n=>{const w=clean(n).split(' ')[0]||'';return Array.from(w)[0
 // Painel do torneio (tela Início): números do dia, o que precisa de atenção, ao vivo, andamento e próximos jogos. Só consulta.
 function attnOf(c){const all=c.phases.flatMap(ph=>ph.rounds.flatMap(r=>r.matches.map(m=>({m,r,ph})))).filter(x=>x.m.a&&x.m.b),open=x=>mStatus(x.m)!=='done'&&!x.m.pending,ncl=x=>x.m.claims?Object.keys(x.m.claims).filter(k=>x.m.claims[k]).length:0;
  return{all,live:all.filter(x=>open(x)&&liveOf(x.m)),wait:all.filter(x=>open(x)&&ncl(x)===1),div:all.filter(x=>open(x)&&ncl(x)===2),appr:all.filter(x=>mStatus(x.m)!=='done'&&x.m.pending)}}
-const attnN=c=>{if(!canEdit()||statusKey(c)==='done')return 0;const a=attnOf(c);return a.div.length+a.appr.length};
+
 const attnChips=c=>{if(!canEdit()||statusKey(c)==='done')return'';const a=attnOf(c),n=a.div.length+a.appr.length,ch=[];
  if(a.div.length)ch.push('<span class="achip bad">'+a.div.length+' '+(a.div.length>1?'divergências':'divergência')+'</span>');
  if(a.appr.length)ch.push('<span class="achip warn">'+a.appr.length+' '+(a.appr.length>1?'aprovações':'aprovação')+'</span>');
@@ -1512,13 +1526,17 @@ function dashHTML(c){const{all,live,wait,div,appr}=attnOf(c);
  const kpi=(n,l,sub,k)=>'<div class="dk '+k+'"><small>'+l+'</small><b>'+n+'</b><span>'+sub+'</span></div>';
  const row=(x,tag,cls,extra,act)=>'<div class="drow"><span class="dtag '+cls+'">'+tag+'</span><div class="dtx"><b>'+nm(x.m.a)+'</b> × <b>'+nm(x.m.b)+'</b><small>'+esc(x.ph.name)+' · '+esc(x.r.title)+(extra?' · '+extra:'')+'</small></div><button class="pill sm ghost" data-a="'+(act||'mMenu')+'" data-id="'+x.m.id+'">'+(act?'Resolver':'Abrir')+'</button></div>';
  const att=[...div.map(x=>row(x,'Divergente','bad','placares diferentes','mOpen')),...appr.map(x=>row(x,'Aprovação','warn','aguarda sua aprovação','mOpen')),...wait.map(x=>row(x,'Aguardando','warn','falta a outra dupla'))];
- const nr=ph&&ph.rounds.find(r=>r.matches.some(m=>m.a&&m.b&&mStatus(m)!=='done')),nxt=nr?nr.matches.filter(m=>m.a&&m.b&&mStatus(m)!=='done'&&!liveOf(m)&&!m.pending&&!(m.claims&&Object.keys(m.claims).length)):[];
+ // jogos que podem começar agora: em aberto, sem placar informado, e nenhuma das duas duplas está no marcador
+ const busyT=new Set();for(const p of c.phases)for(const m of phMatches(p))if(liveOf(m)){busyT.add(m.a);busyT.add(m.b)}
+ // cada dupla entra uma vez só (não joga dois ao mesmo tempo), começando pela rodada mais antiga
+ const free=[],used=new Set(busyT);if(ph)for(const r of ph.rounds){if(r.hidden)continue;for(const m of r.matches)if(m.a&&m.b&&mStatus(m)!=='done'&&!liveOf(m)&&!m.pending&&!(m.claims&&Object.keys(m.claims).length)&&!used.has(m.a)&&!used.has(m.b)){free.push({m,r,ph});used.add(m.a);used.add(m.b)}}
+ const nOpen=ph?phMatches(ph).filter(m=>m.a&&m.b&&mStatus(m)!=='done'&&!liveOf(m)&&!m.pending&&!(m.claims&&Object.keys(m.claims).length)).length:0;
  const bars=c.phases.map(p=>{const q=phMatches(p).filter(m=>m.a&&m.b),d=q.filter(m=>mStatus(m)==='done').length,t=q.length;return'<div class="dbar"><div><span>'+esc(p.name)+' · '+TYPE[p.type]+'</span><span>'+(t?d+' de '+t:'aguardando a fase anterior')+'</span></div><i><b style="width:'+(t?Math.round(d/t*100):0)+'%"></b></i></div>'}).join('');
  return'<div class="dkpis">'+kpi(ms.length?dn+'/'+ms.length:'—','JOGOS DA FASE',ms.length?Math.round(dn/ms.length*100)+'% concluído':'sem jogos gerados','')+kpi(live.length,'AO VIVO AGORA','no marcador','g')+kpi(wait.length+appr.length,'AGUARDANDO',appr.length?'confirmação ou aprovação':'a outra dupla confirmar','y')+kpi(div.length,'DIVERGÊNCIAS',div.length?'precisam de você':'nenhuma','r')+'</div>'+
   '<div class="dgrid">'+(!att.length&&!live.length?'<section class="dbox dmini">✓ Nada pendente e nenhum jogo no marcador agora</section>':'<section class="dbox"><h2>⚠ Precisa da sua atenção</h2>'+(att.join('')||'<p class="muted">Nada pendente.</p>')+'</section>'+
   '<section class="dbox"><h2>♣ Ao vivo agora</h2>'+(live.map(x=>{const L=liveOf(x.m);return row(x,x.m.bo===1?L.p[0]+' × '+L.p[1]:lvWins(L).join(' × '),'ok','no marcador')}).join('')||'<p class="muted">Nenhum jogo sendo marcado.</p>')+'</section>')+
   '<section class="dbox"><h2>Andamento por fase</h2>'+bars+'</section>'+
-  '<section class="dbox"><h2>Próximos jogos'+(nr?' · '+esc(nr.title):'')+'</h2>'+(nxt.map(m=>row({m,r:nr,ph},'A jogar','neu')).join('')||'<p class="muted">Nenhum jogo a iniciar.</p>')+'</section></div>'}
+  '<section class="dbox"><h2>▶ Podem começar agora'+(free.length?' ('+free.length+')':'')+'</h2><p class="muted" style="margin:-4px 0 2px;font-size:13px">Jogos que dá para chamar juntos agora: as duas duplas estão livres, cada dupla aparece uma vez.</p>'+(free.slice(0,8).map(x=>row(x,esc(x.r.title.replace(' Rodada',' rod.')),'neu')).join('')+(free.length>8?'<p class="muted">e mais '+(free.length-8)+'…</p>':'')||'<p class="muted">'+(nOpen?'Nenhum agora: as duplas com jogo em aberto estão jogando.':'Nenhum jogo a iniciar.')+'</p>')+'</section></div>'}
 function vHome(c){const sk=statusKey(c),teams=[...new Set(champTeams(c))].map(T).filter(t=>t&&t.players.length===2).sort((a,b)=>cmpN(dl(a),dl(b)));
  return`<div class="dhead"><img src="icon-192.png" alt=""><div><h1 style="margin:0">${esc(c.name)}</h1><small>${sk==='done'?'Campeonato encerrado':'Painel do torneio · atualiza sozinho'}</small></div></div>
  ${sk!=='prep'?dashHTML(c):''}
@@ -1684,7 +1702,7 @@ function matchCard(m,r,ro){const L=liveOf(m),mv=L?{...m,sets:lvSets(L)}:m,st=sho
  return '<div class="match'+(L?' lv':'')+(mine?' mine':'')+'"><button class="mt l'+na+'" data-a="'+action+'" data-id="'+m.id+'" '+(ro||!canEdit()?'disabled':'')+'>'+nm(m.a)+'</button>'+
  '<button class="score" data-a="'+action+'" data-id="'+m.id+'" '+(can?'':'disabled')+' aria-label="'+(ro?'Informar placar':'Opções do confronto')+'"><span class="sbox'+(myC?' pend':'')+ca+'"'+(myC?' title="Informado pela sua dupla · aguardando a outra"':'')+'>'+va+'</span>×<span class="sbox'+(myC?' pend':'')+cb+'">'+vb+'</span></button>'+
  '<button class="mt r'+nb+'" data-a="'+action+'" data-id="'+m.id+'" '+(ro||!canEdit()?'disabled':'')+'>'+nm(m.b)+'</button>'+
- '<div class="mfoot"><span>'+(mine?'<span class="tag mine">Seu jogo</span> ':'')+(m.wo?'<span class="tag wo" title="Vitória por W.O.">W.O.</span> ':'')+'<span class="tag '+st+'">'+ST[st]+'</span> '+(m.lq?'<span class="tag lq">Aguardando envio</span>':m.pending?'<span class="tag pend">Aguardando aprovação</span>':'')+(m.third?' <span class="tag pend">Disputa de 3º lugar</span>':'')+(one?'':' <small class="muted">'+esc(fmt)+'</small>')+'</span><span class="mbtns">'+
+ '<div class="mfoot"><span>'+(mine?'<span class="tag mine">Seu jogo</span> ':'')+(m.wo?'<span class="tag wo" title="Vitória por W.O.">W.O.</span> ':'')+'<span class="tag '+st+'">'+ST[st]+'</span> '+(m.lq?'<span class="tag lq">Aguardando envio</span>':m.pending?'<span class="tag pend">Aguardando aprovação</span>':'')+(m.third?' <span class="tag pend">Disputa de 3º lugar</span>':'')+(m.corr?' '+corrTag(m,null):'')+(one?'':' <small class="muted">'+esc(fmt)+'</small>')+'</span><span class="mbtns">'+
  (ro?(mkS?'<button class="pill sm ghost" data-a="mkOpen" data-id="'+m.id+'">'+(L&&lvDecided(m,L)?'Confirmar placar':'♣ Marcador')+'</button> ':'')+(can?'<button class="pill sm" data-a="mOpen" data-id="'+m.id+'">Informar placar</button>':'')+(!can&&ownFix(cur.c,m)&&linkOK(r)&&statusKey(cur.c)!=='done'&&!/\/telao$/.test(location.hash)?'<button class="pill sm ghost" data-a="mFix" data-id="'+m.id+'">Corrigir meu informe</button>':''):'')+'</span></div>'+(m.lq||m.pending?'':claimLine(m))+games+'</div>'}
 
 // Confrontos aguardando a confirmação da outra dupla (ou com placares divergentes), em todo o campeonato.
@@ -1692,10 +1710,6 @@ function confList(c,ro){const out=[];c.phases.forEach(ph=>ph.rounds.forEach(r=>{
   out.push({ph,r,m,div:ks.length===2,done:ks[0],miss:ks.length===2?null:(ks[0]==='A'?'B':'A'),at:Math.min(...ks.map(k=>Date.parse(cl[k].at)||+cl[k].at||Date.now()))})})}));return out.sort((a,b)=>b.div-a.div||a.at-b.at)}
 const agoTxt=t=>{const mi=Math.max(0,Math.round((Date.now()-t)/60000));return mi<1?'agora':mi<60?'há '+mi+' min':'há '+Math.floor(mi/60)+' h'+(mi%60?' '+mi%60+' min':'')};
 const sideT=(m,k)=>esc(dl(T(k==='A'?m.a:m.b)));
-function confItem(x,ro){const{ph,r,m}=x,can=ro?linkOK(r)&&statusKey(cur.c)!=='done'&&teamOK(cur.c,m):canEdit();
- const txt=x.div?'<b class="neg">Placar informado divergente</b>'+(m.claims.A.sets&&m.claims.B.sets?' — '+sideT(m,'A')+' informou <b>'+esc(setsTxt(m.claims.A.sets)||'?')+'</b> · '+sideT(m,'B')+' informou <b>'+esc(setsTxt(m.claims.B.sets)||'?')+'</b>':'')
-  :'Pendente de confirmação — falta <b>'+sideT(m,x.miss)+'</b> informar <small class="muted">('+sideT(m,x.done)+' informou '+agoTxt(x.at)+')</small>';
- return'<li><span style="flex:1;min-width:200px"><small class="muted">'+esc(ph.name)+' · '+esc(r.title)+'</small><br><b>'+sideT(m,'A')+' × '+sideT(m,'B')+'</b><br>'+txt+'</span>'+(can?'<button class="pill sm'+(x.div?'':' ghost')+'" data-a="mOpen" data-id="'+m.id+'">'+(ro?'Informar':'Resolver')+'</button>':'')+'</li>'}
 // ---------- painéis do master: celulares vinculados e confirmação de placares ----------
 async function lkFetch(c,force){if(!c||!tmOn(c)||!isMaster())return;const A0=ui.lkAdm[c.id];if(!force&&A0&&(A0.busy||Date.now()-A0.at<5000))return;ui.lkAdm[c.id]={...(A0||{}),busy:true,at:Date.now()};
  try{const r=await rpc('gc_link_admin',{p_champ:c.id});ui.lkAdm[c.id]={...r,at:Date.now(),busy:false}}catch(e){ui.lkAdm[c.id]={...(A0||{}),err:errTxt(e),at:Date.now(),busy:false}}
@@ -2758,6 +2772,9 @@ A.mLinkMenu=d=>{const x=findMatch(d.id);if(!x)return;const on=mkLinkOK(x.m);
  modal('<div style="display:flex;flex-direction:column;gap:6px">'+(on?'<button data-a="mkOpen" data-id="'+d.id+'" data-close="1"><span class="mkico">♣</span><span>Marcador</span></button>':'')+'<button data-a="mOpen" data-id="'+d.id+'" data-close="1">'+I.edit+'Informar placar</button></div>',{cls:'menu'})};
 // Confirmação pelas duas duplas: uma informou → aguarda a outra; as duas informaram valores diferentes → divergência.
 // Linha discreta embaixo do confronto: falta uma dupla informar / placares diferentes.
+// VERSÃO 17 do banco: placar encerrado que o organizador corrigiu depois (o "antes" só chega para as duas duplas do jogo)
+function corrTag(m,tm){const k=m.corr;if(!k||mStatus(m)!=='done'||m.pending)return'';const pv=Array.isArray(k.prev)&&k.prev.length?k.prev.map(g=>tm&&m.b===tm?[g[1],g[0]]:g).map(g=>g.join('×')).join(' '):'';
+ return'<span class="tag fix">✎ Corrigido pelo organizador</span>'+(pv?' <small class="cprev">antes: '+esc(pv)+'</small>':'')}
 function claimLine(m){const c=m.claims,ks=c?['A','B'].filter(k=>c[k]):[];if(!ks.length||mStatus(m)==='done'||!m.a||!m.b)return'';const tv=/\/telao$/.test(location.hash),nm=k=>esc(dl(T(k==='A'?m.a:m.b)));
  if(ks.length<2)return'<div class="cline">'+I.info+'<span>Pendente de confirmação'+(tv?'':' — falta <b>'+nm(ks[0]==='A'?'B':'A')+'</b> informar o placar')+'</span></div>';
  return'<div class="cline div">'+I.alert+'<span><b>Placar informado divergente</b>'+(!tv&&c.A.sets&&c.B.sets?' — '+nm('A')+' informou <b>'+esc(setsTxt(c.A.sets))+'</b> · '+nm('B')+' informou <b>'+esc(setsTxt(c.B.sets))+'</b>':'')+'</span></div>'}
