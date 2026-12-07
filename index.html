@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-X3G/GLn2lwH6IJZSqulg0vmoHp4rOsIeN5S9D8dk7Us='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://wevourgmybqckzarhynq.supabase.co http://localhost:*; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-u1okWE1SApq3ifn9sdtgZkZYdRhiTbdUOxXZ9s+FQLE='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://wevourgmybqckzarhynq.supabase.co http://localhost:*; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nossa Liga</title>
 <meta name="theme-color" content="#164734">
@@ -670,7 +670,7 @@ table.cls .posb.lead{background:linear-gradient(180deg,#FFE27A,var(--gold2))!imp
 .mksl{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;min-height:16px}.mksl .mks{margin:0}
 .mktm{display:inline-flex;align-items:center;padding:1px 9px;border-radius:7px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);color:#fff;font-weight:700;font-size:13px;white-space:nowrap;font-variant-numeric:tabular-nums}
 .tmb{display:inline-flex;align-items:center;padding:1px 7px;border-radius:7px;background:#EEF1EF;border:1px solid #D5DDD8;color:#25332B;font-weight:700;font-size:12.5px;white-space:nowrap;font-variant-numeric:tabular-nums;vertical-align:middle}
-.dk.pv b{font-variant-numeric:tabular-nums}.pvl{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;color:#5E6D63;margin-top:4px;font-weight:600}.pvl em{font-style:normal;color:#25332B;white-space:nowrap}.pvl .tclk{font-variant-numeric:tabular-nums}
+.dk.pv b{font-variant-numeric:tabular-nums}.pvl{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;color:#5E6D63;margin-top:4px;font-weight:600}.pvl.pvt{border-top:1px solid #E3E8E5;margin-top:12px;padding-top:9px;color:#25332B;font-weight:700}.pvl em{font-style:normal;color:#25332B;white-space:nowrap}.pvl .tclk{font-variant-numeric:tabular-nums}
 
 .mkdim{position:absolute;inset:0;background:rgba(0,0,0,.55);display:grid;place-items:center;padding:16px;z-index:2}
 .mkpan{width:100%;max-width:420px;background:#fff;color:#20302A;border-radius:var(--r-xl);padding:20px;box-shadow:var(--sh-3)}
@@ -1581,9 +1581,12 @@ function tmForecast(c){const D=TMS.cid===c.id&&TMS.d;if(!D)return null;const now
 // Duração só quando o início é conhecido (1º ponto medido no marcador, versão 18); senão mostra a hora do 1º placar.
 const MES=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
 const durTxt=ms=>{const m=Math.round(ms/60000);return m<60?m+' min':Math.floor(m/60)+'h'+p2(m%60)};
+// início do campeonato: 1º ponto medido; placar lançado pouco antes (até 3 h) conta como início; horas antes → desconhecido (0)
+function tmStart(c){const D=TMS.cid===c.id&&TMS.d;if(!D)return 0;let a=0,r0=0;for(const p of c.phases)for(const m of phMatches(p)){for(const x of D.P.get(m.id)||[])if(x.s&&(!a||x.s<a))a=x.s;const r=D.R.get(m.id);if(r&&(!r0||r<r0))r0=r}
+ if(!a)return 0;if(r0&&r0<a)return a-r0>3*3600000?0:r0;return a}
 function tmEnd(c){const D=TMS.cid===c.id&&TMS.d;if(!D)return null;let a=0,r0=0,end=0;
  for(const p of c.phases)for(const m of phMatches(p)){for(const x of D.P.get(m.id)||[])if(x.s&&(!a||x.s<a))a=x.s;const r=D.R.get(m.id);if(r){if(!r0||r<r0)r0=r;if(r>end)end=r}}
- if(!end)return{end:0};let st=0;if(a&&(!r0||r0>=a||a-r0<=3*3600000))st=r0&&r0<a?r0:a;
+ if(!end)return{end:0};const st=tmStart(c);
  const d=new Date(end);return{end,day:d.getDate()+' '+MES[d.getMonth()],dur:st&&end>st?end-st:0,first:r0}}
 function tmPhase(ph){const D=TMS.d;if(!D)return null;let a=0,b=0,r0=0;for(const m of phMatches(ph)){for(const x of D.P.get(m.id)||[]){if(x.s&&(!a||x.s<a))a=x.s;if(x.e&&x.e>b)b=x.e}const r=D.R.get(m.id);if(r&&r>b)b=r;if(r&&(!r0||r<r0))r0=r}
  // placar lançado antes do 1º ponto medido: pouco antes (mesma sessão) → a fase começou ali; horas antes (ex.: jogada antes da versão 18) → início desconhecido, não mostra tempo
@@ -1601,14 +1604,14 @@ function dashHTML(c){tmLoad(c);const FC=statusKey(c)!=='done'&&CLOUD?tmForecast(
  const free=[],used=new Set(busyT);if(ph)for(const r of ph.rounds){if(r.hidden)continue;for(const m of r.matches)if(m.a&&m.b&&mStatus(m)!=='done'&&!liveOf(m)&&!m.pending&&!(m.claims&&Object.keys(m.claims).length)&&!used.has(m.a)&&!used.has(m.b)){free.push({m,r,ph});used.add(m.a);used.add(m.b)}}
  const nOpen=ph?phMatches(ph).filter(m=>m.a&&m.b&&mStatus(m)!=='done'&&!liveOf(m)&&!m.pending&&!(m.claims&&Object.keys(m.claims).length)).length:0;
  const bars=c.phases.map(p=>{const q=phMatches(p).filter(m=>m.a&&m.b),d=q.filter(m=>mStatus(m)==='done').length,t=q.length;const tp=TP&&tmPhase(p),eta=FC&&FC.phase[p.id];let tl='';
-  if(tp&&p.status==='done'&&tp.b>tp.a)tl='<div class="pvl"><span>⏱ durou '+fmtClk(tp.b-tp.a)+'</span><em></em></div>';
+  if(tp&&p.status==='done'&&tp.b>tp.a)tl='<div class="pvl"><span>⏱ durou '+durTxt(tp.b-tp.a)+'</span><em></em></div>';
   else if(p.status!=='done'&&(tp||eta))tl='<div class="pvl"><span>'+(tp?clkHTML({t0:tp.a},'','⏱ em jogo há '):'')+'</span><em>'+(eta?'termina '+hhmm(eta):'')+'</em></div>';
   return'<div class="dbar"><div><span>'+esc(p.name)+' · '+TYPE[p.type]+'</span><span>'+(t?d+' de '+t:'aguardando a fase anterior')+'</span></div><i><b style="width:'+(t?Math.round(d/t*100):0)+'%"></b></i>'+tl+'</div>'}).join('');
  return'<div class="dkpis">'+(()=>{let D=0,T=0,F=0;for(const p of c.phases){const q=phMatches(p).filter(m=>m.a&&m.b);T+=q.length;D+=q.filter(m=>mStatus(m)==='done').length;if(!q.length&&p.status!=='done')F++}return kpi(T?D+'/'+T:'—','JOGOS DO CAMPEONATO',T?Math.round(D/T*100)+'% concluído'+(F?' · '+F+(F>1?' fases':' fase')+' sem jogos ainda':''):'sem jogos gerados','')})()+kpi(live.length,'AO VIVO AGORA','no marcador','g')+kpi(wait.length+appr.length,'AGUARDANDO',appr.length?'confirmação ou aprovação':'a outra dupla confirmar','y')+kpi(div.length,'DIVERGÊNCIAS',div.length?'precisam de você':'nenhuma','r')+(statusKey(c)==='done'?(CLOUD&&!TMS.off?(()=>{const E=tmEnd(c);return'<div class="dk pv" title="Hora do último placar lançado'+(E&&E.dur?'; a duração conta a partir do 1º ponto marcado no marcador':'')+'"><small>TÉRMINO</small>'+(!E?'<b>…</b><span>calculando</span>':!E.end?'<b>—</b><span>sem horários registrados</span>':'<b>'+hhmm(E.end)+'</b><span>'+E.day+' · '+(E.dur?'durou '+durTxt(E.dur):'1º placar às '+(d=>d.getHours()+'h'+p2(d.getMinutes()))(new Date(E.first)))+'</span>')+'</div>'})():''):FC||(CLOUD&&!TMS.off)?'<div class="dk pv" title="Calculada com o ritmo da última hora e a duração típica das últimas partidas marcadas no marcador"><small>PREVISÃO DE TÉRMINO</small>'+
    (!FC?'<b>…</b><span>calculando</span>':FC.n<5?'<b>—</b><span>após 5 partidas · '+FC.n+' de 5</span>':FC.tour?'<b>'+hhmm(FC.tour)+'</b><span>'+(FC.round?esc(FC.round.title)+' '+hhmm(FC.round.at):'fim do campeonato')+'</span>':'<b>'+(FC.phase[ph.id]?hhmm(FC.phase[ph.id]):'—')+'</b><span>fim da '+esc(ph.name)+'</span>')+'</div>':'')+'</div>'+
   '<div class="dgrid">'+(!att.length&&!live.length?'<section class="dbox dmini">✓ Nada pendente e nenhum jogo no marcador agora</section>':'<section class="dbox"><h2>⚠ Precisa da sua atenção</h2>'+(att.join('')||'<p class="muted">Nada pendente.</p>')+'</section>'+
   '<section class="dbox"><h2>♣ Ao vivo agora</h2>'+(live.map(x=>{const L=liveOf(x.m);const tc=tmCur(x.m.id,L);return row(x,x.m.bo===1?L.p[0]+' × '+L.p[1]:lvWins(L).join(' × '),'ok',tc?clkHTML(tc,'tmb'):'no marcador')}).join('')||'<p class="muted">Nenhum jogo sendo marcado.</p>')+'</section>')+
-  '<section class="dbox"><h2>Andamento por fase</h2>'+bars+'</section>'+
+  '<section class="dbox"><h2>Andamento por fase</h2>'+bars+(()=>{if(!TP)return'';if(statusKey(c)==='done'){const E=tmEnd(c);return E&&E.dur?'<div class="pvl pvt"><span>⏱ Tempo total</span><em>durou '+durTxt(E.dur)+'</em></div>':''}const st=tmStart(c);return st?'<div class="pvl pvt"><span>⏱ Tempo total</span><em>'+clkHTML({t0:st},'','em jogo há ')+'</em></div>':''})()+'</section>'+
   '<section class="dbox"><h2>▶ Podem começar agora'+(free.length?' ('+free.length+')':'')+'</h2><p class="muted" style="margin:-4px 0 2px;font-size:13px">Jogos que dá para chamar juntos agora: as duas duplas estão livres, cada dupla aparece uma vez.</p>'+(free.slice(0,8).map(x=>row(x,esc(x.r.title.replace(' Rodada',' rod.')),'neu')).join('')+(free.length>8?'<p class="muted">e mais '+(free.length-8)+'…</p>':'')||'<p class="muted">'+(nOpen?'Nenhum agora: as duplas com jogo em aberto estão jogando.':'Nenhum jogo a iniciar.')+'</p>')+'</section></div>'}
 function vHome(c){const sk=statusKey(c),teams=[...new Set(champTeams(c))].map(T).filter(t=>t&&t.players.length===2).sort((a,b)=>cmpN(dl(a),dl(b)));
  return`<div class="dhead"><img src="icon-192.png" alt=""><div><h1 style="margin:0">${esc(c.name)}</h1><small>${sk==='done'?'Campeonato encerrado':'Painel do torneio · atualiza sozinho'}</small></div></div>
