@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tV0y1PLiu5lNXevfaKakXhB/eQ1j+c6xZI1LV57bO8E='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://wevourgmybqckzarhynq.supabase.co http://localhost:*; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-n7TJdW1bOkHWQTmoQsBEv++YPvYWvRcHw/i+eC78Ug4='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://wevourgmybqckzarhynq.supabase.co http://localhost:*; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nossa Liga</title>
 <meta name="theme-color" content="#164734">
@@ -309,6 +309,7 @@ tr.qt .posb{background:#FFE08A;color:#5C4300}
 .panel{height:100dvh;background:var(--bg)}
 .main{background:var(--w)}
 @media(max-width:900px){.top.app{display:flex;height:48px}.panel{height:calc(100dvh - 48px)}.sidesync{display:none}}
+@media(max-width:600px){.cls-ctl{gap:8px}.cls-top .cls-ctl select{flex:1 1 100%;width:100%}}
 @media(max-width:520px){.cls-ctl select{flex:1}.gcard{padding:8px 6px}table.cls td{padding:6px 6px}}
 
 /* grade da Classificação: linha 1 = controles; linha 2 = cards (esquerda) e Jogos (direita), começando na mesma altura */
@@ -384,6 +385,17 @@ tr.qt .posb{background:#FFE08A;color:#5C4300}
 .tv-f:hover .tv-ctl,.tv-ctl:focus-within{opacity:1}
 .tv-ctl button{border:1px solid var(--line);background:#fff;border-radius:var(--r-pill);padding:4px 12px;font-size:13px;min-height:28px}
 .tvon .toasts{display:none}
+.tv-nx{flex:none;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.3em .7em;padding:1.2vh 2vw;background:#143D2C;color:#fff;border:3px solid #E0B43A;font-size:clamp(13px,2.5vh,30px);line-height:1.35}
+.tv-nx>b{color:#F2C94C;font-size:.78em;letter-spacing:.08em;text-transform:uppercase;margin-right:.4em}.tv-nx span{white-space:nowrap}.tv-nx span i{color:#9FC8B3;font-style:normal}.tv-nx .tv-sep{color:#6E9C85;font-style:normal}.tv-nx em{color:#CFE3D8;font-style:normal;font-size:.85em}
+.tv-stage{position:relative}.tv-cel .tv-stage{background:radial-gradient(ellipse at 50% 45%,#2B7A55 0%,#18513A 55%,#0E3324 100%)}
+.tv-cf{position:absolute;inset:0;overflow:hidden;pointer-events:none}.tv-cf i{position:absolute;top:-4%;border-radius:2px;opacity:.9;animation:cff linear infinite}
+@keyframes cff{from{transform:translateY(-6vh) rotate(var(--r))}to{transform:translateY(96vh) rotate(calc(var(--r) + 540deg))}}
+@media(prefers-reduced-motion:reduce){.tv-cf i{animation:none;top:var(--y);transform:rotate(var(--r))}}
+.tvc{position:relative;text-align:center;color:#fff;padding:20px 0}.tvc-logo{width:190px;height:190px;border-radius:38px;box-shadow:0 10px 40px #0006}
+.tvc small{display:block;margin-top:26px;color:#F2C94C;font-weight:800;letter-spacing:.3em;font-size:34px;text-transform:uppercase}
+.tvc h2{margin:6px 0 4px;font-size:104px;line-height:1.05;font-weight:800;color:#fff}.tvc p{margin:8px 0 0;font-size:28px;color:#D7EADF}
+.tvc-pod{display:flex;justify-content:center;gap:48px;margin-top:34px;font-size:26px;color:#D7EADF}.tvc-pod b{color:#fff}
+.cchamp .cpod{flex-basis:100%;font-size:13px;color:#6B5313}.cchamp .cpod b{color:#4A3A0E;font-size:inherit;font-weight:700;margin:0;flex:none;white-space:nowrap}
 .tv-pod{max-width:820px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
 .tv-pl{display:flex;align-items:center;gap:16px;background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);padding:14px 18px;font-size:24px}
 .tv-pl.first{border-color:var(--g3);font-size:30px}
@@ -452,7 +464,7 @@ table.rk tr.qt .posb{background:#DBEAFE;color:#1E3A8A;box-shadow:inset 0 0 0 1.5
 .gcardm .gh{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
 .gcardm .score-pair{grid-template-columns:minmax(0,1fr) 60px 16px 60px minmax(0,1fr)}
 .gcardm .score-team-label.w{color:var(--g1);font-weight:700}
-.gacts{display:flex;gap:8px;justify-content:flex-end;margin-top:8px;flex-wrap:wrap}.gacts .rep{color:#B3261E;border-color:#E8B4B0}.reptag{display:block;font-size:12px;font-weight:600;color:#8A5A00;margin-top:1px}
+.gacts{display:flex;gap:8px;justify-content:flex-end;margin-top:8px;flex-wrap:wrap}.gacts.one{justify-content:center;margin:6px 0 2px}.gacts .rep{color:#B3261E;border-color:#E8B4B0}.reptag{display:block;font-size:12px;font-weight:600;color:#8A5A00;margin-top:1px}
 .gacts:empty{display:none}
 @media(max-width:520px){.gcardm .score-pair{grid-template-columns:minmax(0,1fr) 48px 14px 48px minmax(0,1fr)}}
 
@@ -572,6 +584,20 @@ table.rk tr.qt .posb{background:#DBEAFE;color:#1E3A8A;box-shadow:inset 0 0 0 1.5
 header.top .nname{font-weight:900;font-size:17px;letter-spacing:.2px}
 .sbrand{display:flex;align-items:center;gap:10px;padding:4px 10px 14px;margin-bottom:8px;border-bottom:1px solid rgba(255,255,255,.15)}.sbrand img{width:38px;height:38px;border-radius:var(--r-md);box-shadow:0 2px 6px rgba(0,0,0,.3)}.sbrand b{color:#fff;font-size:18px;font-weight:900}
 .toasts{pointer-events:none}
+.tfull{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px 12px;padding:12px 14px;border:1px solid #DCE7E0;border-radius:var(--r-lg);background:#F7FAF8;font-size:14px;margin:6px 0 4px}.tfull span{color:var(--ok-t);font-weight:800}.tfull a{color:var(--g1);font-weight:700;white-space:nowrap}
+.rkq{flex:1 1 260px;max-width:420px}.rkq .tsearch{margin:0;height:40px}@media(max-width:600px){.rkq{flex:1 1 100%;max-width:none}.rkq .tsearch{height:44px}}
+.cxc .cxm{display:none}.cxc i{font-style:normal}
+@media(max-width:600px){table.cxc thead,table.cxc td.c-o,.cxc .cxl{display:none}table.cxc,table.cxc tbody{display:block;width:100%}
+ table.cxc tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 10px;align-items:center;padding:10px 12px}
+ table.cxc td{display:block;padding:0;border:0;text-align:left;white-space:normal}table.cxc td.c-n{grid-row:1/span 2;font-weight:700;font-size:15px}
+ table.cxc td.c-s{grid-column:2;justify-self:end}table.cxc td.c-b{grid-column:2;justify-self:end}table.cxc td.c-b:empty{display:none}
+ .cxc small.cxm{display:block;font-weight:400;font-size:12.5px;color:var(--t2);margin-top:2px}.cxc i.cxm{display:inline}.cxc i.cxst{display:none}
+ table.cxc td,table.cxc tr td{background:transparent!important}table.cxc tbody tr+tr{border-top:1px solid var(--line)}table.cxc tbody tr:nth-child(even){background:#F7FAF8}}
+.toasts{top:calc(60px + env(safe-area-inset-top));bottom:auto!important;width:min(520px,calc(100vw - 24px));max-width:none}
+.toast{pointer-events:auto;display:flex;align-items:flex-start;gap:10px;padding:10px 6px 10px 14px;cursor:pointer;animation:tin .18s ease-out}
+.toast .tic{color:#7BE0A6;font-weight:900;flex:none}.toast.err .tic{color:#fff}.toast .tmsg{flex:1;min-width:0;padding-top:1px}
+.toast .tx{flex:none;background:none;border:0;color:#fff;opacity:.85;font-size:16px;line-height:1;padding:3px 8px;min-height:0;height:auto;width:auto;cursor:pointer;box-shadow:none}
+@keyframes tin{from{opacity:0;transform:translateY(-6px)}}@media(prefers-reduced-motion:reduce){.toast{animation:none}}
 .ccard{display:block;padding:16px;border-radius:var(--r-lg);box-shadow:var(--sh-2)}
 .ccard .go{display:flex;align-items:center;gap:12px;width:100%}
 .ccard .clogo{width:48px;height:48px;border-radius:var(--r-md);flex:none}
@@ -735,6 +761,9 @@ table.cls .posb.lead{background:linear-gradient(180deg,#FFE27A,var(--gold2))!imp
 @media(max-width:900px){.tv-t span{display:none}.tv-t b{min-width:0}.tv-s{overflow:hidden;text-overflow:ellipsis;min-width:0}.tv-c{flex:none}}
 .tmore{margin-left:auto;width:40px;height:40px;font-size:22px;line-height:1;border-radius:var(--r-pill);flex:none}
 .cb-b{display:none}@media(max-width:600px){.crumb{flex-wrap:nowrap;gap:6px;font-size:15px}.crumb .cb-t,.crumb .cb-s{display:none}.crumb .cb-b{display:inline;font-size:26px;line-height:1;padding:0 6px 0 0}.crumb .cb-n{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;font-weight:700;color:var(--t1)}.crumb>b{white-space:nowrap}.crumb .cbtn{width:42px;height:42px;padding:0!important;justify-content:center;margin-right:0!important;flex:none}}
+@media(max-width:600px){.dkpis{grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}.dk{grid-column:span 3}.dk.dk3{grid-column:span 2;order:2;padding:10px 9px 9px}.dk.pv{order:1}.dkpis>.dk:first-child:nth-last-child(4){grid-column:1/-1}.dk.dk3 small{font-size:clamp(9.5px,2.8vw,10.5px);letter-spacing:.2px}.dk.dk3 b{font-size:26px}.dk.dk3 span{font-size:12px}.dkx{display:none!important}.dkpis .dk i.dkm{display:inline}
+ .dmini{display:none!important}.dfree{order:1}.dprog{order:2}}
+.dk i.dkx,.dk i.dkm{font-style:normal}.dk i.dkm{display:none}.dmk{white-space:nowrap;flex:none}
 .dmini{grid-column:1/-1;flex-direction:row;flex-wrap:wrap;align-items:center;gap:6px 8px;padding:10px 14px;font-weight:600;color:var(--ok-t)}
 @media(max-width:600px){table.rk .rkc-PP,table.rk .rkc-PC,table.rk .rkt{display:none}table.rk td.l{white-space:normal}table.rk td.l .name{text-align:left}}
 
@@ -890,7 +919,12 @@ function setCloudDb(d){setDb(d);eachM(m=>{m.rev=0;m.sets=[];m.pending=null;m.cla
 const pendObj=x=>x?(typeof x==='object'?x:{sets:[]}):null;
 function applyRemote(m,r){m.sets=r.sets||[];m.rev=r.rev||0;m.claims=r.claims&&typeof r.claims==='object'&&Object.keys(r.claims).length?r.claims:null;const auto=autoStatus(m,m.sets);m.status=m.stRev===m.rev&&(m.status==='live'||m.status==='done')?m.status:auto;m.pending=pendObj(r.pending);m.corr=r.corr&&typeof r.corr==='object'&&!Array.isArray(r.corr)?r.corr:null;srvRev.set(m.id,m.rev)}
 function mergeResults(rows){let ch=false;const map=new Map(rows.map(r=>[r.match_id,r]));rows.forEach(r=>srvRev.set(r.match_id,r.rev));
- eachM(m=>{const x=map.get(m.id);if(x&&x.rev>(m.rev||0)){applyRemote(m,x);ch=true}});return ch}
+ eachM(m=>{const x=map.get(m.id);if(x&&x.rev>(m.rev||0)){applyRemote(m,x);ch=true}});resTrack();return ch}
+// setas "subiu / desceu": hora em que cada resultado mudou nesta sessão (a 1ª leitura só registra o estado, não marca nada)
+const RESAT=new Map(),RESIG=new Map();
+function resTrack(){const now=Date.now();eachM(m=>{const g=mStatus(m)+JSON.stringify(m.sets||[]),o=RESIG.get(m.id);if(o!==undefined&&o!==g&&mStatus(m)==='done')RESAT.set(m.id,now);RESIG.set(m.id,g)})}
+// último resultado lançado na fase: o mais recente entre o histórico (quando existe) e o que chegou nesta sessão
+function lastRes(ph){let id=null,t=0;for(const m of phMatches(ph)){if(mStatus(m)!=='done')continue;const h=m.history&&m.history.length?m.history[m.history.length-1].at||0:0,x=Math.max(h,RESAT.get(m.id)||0);if(x>t){t=x;id=m.id}}return id}
 async function loadCloud(){const L=await rpc('gc_load',{});me=(L&&L.me)||{};
  if(!me.role){if(me.must_change&&isMember()){setDb({});members=[];return}if(isMember()){setSess(null);throw Object.assign(new Error('nao_autenticado'),{status:401})}throw Object.assign(new Error('sem_acesso'),{noaccess:true})}
  // trabalho offline ainda não enviado neste aparelho: reabre e envia, em vez de carregar o banco por cima
@@ -1255,13 +1289,13 @@ const phaseLock=(c,ph)=>ph.status==='done'?['Fase finalizada','Reabra a fase (bo
 
 /* ----- classificação da fase ----- */
 function resultGames(ph,m){if(!m.a||!m.b)return[];if(m.bo===1&&(mStatus(m)!=='done'||!winner(m)))return[];const out=[];let a=0,b=0,limit=need(m);for(const s of m.sets||[]){if(a>=limit||b>=limit)break;if(!Array.isArray(s)||s.length!==2||!Number.isInteger(+s[0])||!Number.isInteger(+s[1])||+s[0]===+s[1])continue;const g={a:+s[0],b:+s[1],winner:+s[0]>+s[1]?m.a:m.b};out.push(g);g.winner===m.a?a++:b++}return out}
-function phaseStats(ph,live){const st={},z=id=>st[id]||(st[id]={pts:0,j:0,v:0,d:0,pg:0,pc:0,dp:0,pe:0,e:0});
+function phaseStats(ph,live,skip){const st={},z=id=>st[id]||(st[id]={pts:0,j:0,v:0,d:0,pg:0,pc:0,dp:0,pe:0,e:0});
  ph.teamIds.forEach(z);
- for(const m of phMatches(ph)){const L=live&&liveOf(m),W=live&&!L&&claimWL(m);for(const g of L?liveGames(m,L):W?W.map(w=>({a:0,b:0,winner:w})):resultGames(ph,m)){const A=z(m.a),B=z(m.b),ap=g.a,bp=g.b;
+ for(const m of phMatches(ph)){if(skip&&m.id===skip)continue;const L=live&&liveOf(m),W=live&&!L&&claimWL(m);for(const g of L?liveGames(m,L):W?W.map(w=>({a:0,b:0,winner:w})):resultGames(ph,m)){const A=z(m.a),B=z(m.b),ap=g.a,bp=g.b;
   if(!m.ds){A.pg+=ap;A.pc+=bp;B.pg+=bp;B.pc+=ap}if(!g.winner)continue;A.j++;B.j++;
   const w=winPts(ph);if(g.winner===m.a){A.v++;B.d++;A.pts+=w}else{B.v++;A.d++;B.pts+=w}}}
  const w0=winPts(ph);for(const k in st){const x=st[k];x.dp=x.pg-x.pc;x.ap=x.j?Math.round(x.pts/(x.j*w0)*100):null}return st}
-function rankGroups(ph,st,ids){const D=ph.desist||{},dsx=ids.filter(id=>D[id]).sort((a,b)=>(D[b].at||0)-(D[a].at||0));if(dsx.length)ids=ids.filter(id=>!D[id]);const done=phMatches(ph).filter(m=>mStatus(m)==='done');
+function rankGroups(ph,st,ids,skip){const D=ph.desist||{},dsx=ids.filter(id=>D[id]).sort((a,b)=>(D[b].at||0)-(D[a].at||0));if(dsx.length)ids=ids.filter(id=>!D[id]);const done=phMatches(ph).filter(m=>mStatus(m)==='done'&&m.id!==skip);
  const part=(g,i)=>{if(g.length<2||i>=ph.criteria.length)return[g];const k=ph.criteria[i];let val;
   if(k==='h2h'){const set=new Set(g),w={};g.forEach(t=>w[t]=0);done.forEach(m=>{if(set.has(m.a)&&set.has(m.b))resultGames(ph,m).forEach(x=>w[x.winner]++)});val=t=>w[t]}
   else val=t=>st[t][k];
@@ -1269,11 +1303,11 @@ function rankGroups(ph,st,ids){const D=ph.desist||{},dsx=ids.filter(id=>D[id]).s
   for(let j=1;j<s.length;j++){if(val(s[j])===val(s[j-1]))cur.push(s[j]);else{out.push(...part(cur,i+1));cur=[s[j]]}}
   out.push(...part(cur,i+1));return out};
  return(ids.length?part(ids,0):[]).concat(dsx.map(id=>[id]))}
-function standData(ph,all,live){const st=phaseStats(ph,live);
+function standData(ph,all,live,skip){const st=phaseStats(ph,live,skip);
  const secs=all?[{title:ph.groups.length?'Classificação geral':'',ids:[...ph.teamIds]}]:ph.groups.length?ph.groups.map(g=>({title:g.name,groupId:g.id,ids:g.teamIds.filter(id=>ph.teamIds.includes(id))})):[{title:'',ids:[...ph.teamIds]}];
  if(ph.groups.length&&!all){const un=ph.teamIds.filter(id=>!ph.groups.some(g=>g.teamIds.includes(id)));if(un.length)secs.push({title:'Sem grupo',ids:un})}
  return secs.map(s=>{let pos=1;const rows=[];
-  rankGroups(ph,st,s.ids).forEach(g=>{g.map(id=>({pos,tie:g.length>1&&st[id].j>0,id,name:dl(T(id)),s:st[id]})).sort((a,b)=>ph.preview?s.ids.indexOf(a.id)-s.ids.indexOf(b.id):a.name.localeCompare(b.name)).forEach(r=>rows.push(r));pos+=g.length});
+  rankGroups(ph,st,s.ids,skip).forEach(g=>{g.map(id=>({pos,tie:g.length>1&&st[id].j>0,id,name:dl(T(id)),s:st[id]})).sort((a,b)=>ph.preview?s.ids.indexOf(a.id)-s.ids.indexOf(b.id):a.name.localeCompare(b.name)).forEach(r=>rows.push(r));pos+=g.length});
   return{title:s.title,groupId:s.groupId,ids:s.ids,rows}})}
 
 /* ----- ranking geral (sempre calculado a partir das partidas: nunca duplica) ----- */
@@ -1337,7 +1371,10 @@ function rankHTML(st){const{tours,list,enc,minP,seasonV}=computeRanking(st),q=no
  return top+tie+tbl}
 
 /* ===================== Interface base ===================== */
-function toast(msg,type){const t=document.createElement('div');t.className='toast '+(type||'');t.textContent=msg;document.getElementById('toasts').appendChild(t);setTimeout(()=>t.remove(),3800)}
+// aviso: um por vez (o novo substitui o anterior), no topo, fecha ao tocar; erro fica mais tempo
+function toast(msg,type){const box=document.getElementById('toasts');if(!box)return;box.querySelectorAll('.toast').forEach(x=>x.remove());const t=document.createElement('div');t.className='toast '+(type||'');t.setAttribute('role',type==='err'?'alert':'status');
+ t.innerHTML='<span class="tic" aria-hidden="true">'+(type==='err'?'!':'✓')+'</span><span class="tmsg"></span><button type="button" class="tx" aria-label="Fechar aviso">✕</button>';t.querySelector('.tmsg').textContent=msg;
+ const kill=()=>t.remove();t.addEventListener('click',kill);box.appendChild(t);setTimeout(kill,type==='err'?6000:3800)}
 const stack=[];
 function modal(html,opt={}){const ov=document.createElement('div');ov.className='ov';ov.innerHTML=`<div class="modal ${opt.cls||''}" role="dialog" aria-modal="true">${html}</div>`;
  document.body.appendChild(ov);const o={ov,opt,dirty:false,prev:document.activeElement};stack.push(o);
@@ -1421,6 +1458,7 @@ function render(){const root=document.getElementById('root'),h=location.hash.rep
 
 /* ===================== Telas principais ===================== */
 // campeonato encerrado: no lugar da barra da última fase, a dupla campeã (sem campeã definida, nada)
+const champBanner=c=>{const R=c.result||{},b=champBadge(c);if(!b)return'';const x=[R.vice&&T(R.vice)?'Vice: <b>'+esc(dl(T(R.vice)))+'</b>':'',R.third&&T(R.third)?'3º lugar: <b>'+esc(dl(T(R.third)))+'</b>':'',finalScore(c)].filter(Boolean).join(' · ');return x?b.replace(/<\/div>$/,'<small class="cpod">'+x+'</small></div>'):b};
 const champBadge=c=>{const id=c.result&&c.result.champion;return id&&T(id)?'<div class="cchamp">'+I.trophy+'<span>DUPLA CAMPEÃ</span><b>'+esc(dl(T(id)))+'</b></div>':''};
 function vChamps(){const l=[...db.champs].sort((a,b)=>b.createdAt-a.createdAt);
  return`<div class="h1row"><h1>Meus campeonatos</h1>${canEdit()?`<button class="pill ghost" data-a="pShare" title="Um link com todos os campeonatos, inclusive os que forem criados depois">${I.share}Compartilhar</button>`:''}</div>${l.length?`<div class="cards">${l.map(c=>{const ts=champTeams(c),ps=new Set(ts.flatMap(id=>T(id)?.players||[]));
@@ -1438,9 +1476,10 @@ function vTeams(){const free=db.players.filter(p=>!db.teams.some(t=>t.active&&t.
  const l=[...db.teams].sort((a,b)=>(b.active-a.active)||cmpN(a.name,b.name)),ed=canEdit();
  const pick=ui.pick=(ui.pick||[]).filter(id=>free.some(p=>p.id===id));
  return`
+ ${free.length?`
  <h2>Formar dupla</h2><p class="note" style="margin:0">Jogadores disponíveis (${free.length}). Selecione 2 para formar a dupla; o nome da dupla será o nome dos dois jogadores.</p>
  <div class="pick">${free.map(p=>`<button class="pk ${pick.includes(p.id)?'on':''}" data-a="tPick" data-id="${p.id}" aria-pressed="${pick.includes(p.id)}">${esc(p.name)}${p.pending?` <small>(+${fmt(p.pending.points)} pts)</small>`:''}</button>`).join('')||`<span class="muted">${db.players.length?'Todos os jogadores já estão em duplas ativas.':'Nenhum jogador cadastrado. Cadastre em Cadastro de jogadores.'}</span>`}</div>
- <div class="acts" style="justify-content:flex-start;margin-top:4px;align-items:center" ${ed?'':'hidden'}><button class="pill" data-a="tForm" id="tForm" ${pick.length===2?'':'disabled'}>Formar dupla</button><span class="muted">${pick.length===2?esc(pick.map(id=>P(id).name).join(' / ')):pick.length+' de 2 selecionados'}</span></div>
+ <div class="acts" style="justify-content:flex-start;margin-top:4px;align-items:center" ${ed?'':'hidden'}><button class="pill" data-a="tForm" id="tForm" ${pick.length===2?'':'disabled'}>Formar dupla</button><span class="muted">${pick.length===2?esc(pick.map(id=>P(id).name).join(' / ')):pick.length+' de 2 selecionados'}</span></div>`:`<div class="tfull"><span>✓ ${db.players.length?'Todos os jogadores já têm dupla':'Nenhum jogador cadastrado'}</span><a href="#/jogadores">Cadastrar jogador ›</a></div>`}
  <h2 style="margin-top:20px">Equipes cadastradas</h2>${selBar('t',l.map(t=>t.id),ui.selT,true,'Excluir selecionadas')}
  <input class="inp tsearch" type="search" data-i="tQ" value="${esc(ui.tq||'')}" placeholder="Buscar dupla ou jogador" aria-label="Buscar dupla ou jogador">
  <ul class="rows cols3">${l.map((t,i)=>({t,i})).filter(({t})=>{const q=norm(ui.tq||'');return!q||norm(t.name+' '+t.players.map(id=>(P(id)||{}).name||'').join(' ')).includes(q)}).map(({t,i})=>`<li class="${ui.selT.has(t.id)?'sel':''}"><input type="checkbox" data-a="tSel" data-id="${t.id}" ${ui.selT.has(t.id)?'checked':''} aria-label="Selecionar ${esc(t.name)}"><span class="posb blue">${i+1}</span><span class="tav" aria-hidden="true">${esc(t.players.map(id=>firstInitial((P(id)||{}).name)).join('/'))}</span>
@@ -1468,7 +1507,7 @@ function vRank(){const s=ui.rk;if(s.champ!=='all'&&!db.champs.some(c=>c.id===s.c
  <label>Temporada<select data-c="rkSet" data-k="season">${seasons().map(y=>`<option value="${y}" ${s.season===y?'selected':''}>Temporada ${y}</option>`).join('')}<option value="all" ${s.season==='all'?'selected':''}>Histórico geral</option></select></label>
  <label>Torneios<select data-c="rkSet" data-k="champ"><option value="all">Todos</option>${ts.map(c=>`<option value="${c.id}" ${s.champ===c.id?'selected':''}>${esc(c.name)}</option>`).join('')}</select></label>
  <label>Ranking<span class="seg"><button class="${s.mode==='d'?'on':''}" data-a="rkMode" data-v="d">Duplas</button><button class="${s.mode==='i'?'on':''}" data-a="rkMode" data-v="i">Individual</button></span></label>
- <label>Pesquisar<input class="inp" style="height:40px;width:200px" type="search" data-i="rkQ" value="${esc(s.q)}" placeholder="Nome da dupla ou jogador"></label>
+ <label class="rkq">Pesquisar<input class="inp tsearch" type="search" data-i="rkQ" value="${esc(s.q)}" placeholder="Buscar dupla ou jogador" aria-label="Buscar dupla ou jogador"></label>
  ${s.mode==='d'?`<label class="chk" style="flex-direction:row;margin-top:18px"><input type="checkbox" data-a="rkIna" ${s.inactive?'checked':''}>Mostrar duplas inativas</label>`:''}</div>
  <div id="rkBody">${rkPodium(s)}${rankHTML(s)}</div>
  ${podiumHTML(s)}
@@ -1525,8 +1564,8 @@ function vCaixa(){const k=db.caixa,sc=ui.cxScope&&(ui.cxScope==='all'||C(ui.cxSc
  <div class="kpis" style="margin-top:0">${kpi('COTAS RECEBIDAS',pag)}${kpi('PATROCÍNIOS',pat)}${kpi('OUTRAS ENTRADAS',ent)}${kpi('TOTAL GASTO',gas,gas?'neg':'')}${kpi('SALDO EM CAIXA',pag+pat+ent-gas,pag+pat+ent-gas<0?'neg':'')}</div>
  <div class="acts" style="justify-content:flex-start;margin:0 0 20px" ${ed?'':'hidden'}><button class="pill" data-a="cxAdd" data-t="pag">+ Pagamento de cota</button><button class="pill ghost" data-a="cxAdd" data-t="pat">+ Patrocínio</button><button class="pill ghost" data-a="cxAdd" data-t="ent">+ Outra entrada</button><button class="pill ghost" data-a="cxAdd" data-t="gas">+ Gasto</button></div>
  <h2>Cotas dos jogadores</h2><p class="note" style="margin-top:0">${sc==='all'?'Nesta visão contam os pagamentos de cota sem campeonato (cota geral). Escolha um campeonato para ver a cota dele.':'Jogadores das duplas inscritas neste campeonato.'}${cota>0?` ${quit} de ${pl.length} quitaram · falta receber ${money(falta)}.`:' Defina o valor da cota para ver quem está em dia.'}</p>
- ${pl.length?`<div class="tw" style="margin-bottom:22px"><table><thead><tr><th class="l">Jogador</th><th>Pago</th><th>Cota</th><th>Falta</th><th>Situação</th><th></th></tr></thead><tbody>${pl.map(p=>{const v=paid(p.id),st=cota<=0?['—','']:v>=cota?['Pago','ok']:v>0?['Parcial','live']:['Pendente','off'];
-  return`<tr><td class="l">${esc(p.name)}</td><td>${money(v)}</td><td>${cota?money(cota):'—'}</td><td>${cota?money(Math.max(0,cota-v)):'—'}</td><td>${st[1]?`<span class="tag ${st[1]}">${st[0]}</span>`:st[0]}</td><td>${ed?`<button class="pill ghost sm" data-a="cxAdd" data-t="pag" data-p="${p.id}">Registrar pagamento</button>`:''}</td></tr>`}).join('')}</tbody></table></div>`:'<p class="empty">Nenhum jogador nesta visão.</p>'}
+ ${pl.length?`<div class="tw" style="margin-bottom:22px"><table class="cxc"><thead><tr><th class="l">Jogador</th><th>Pago</th><th>Cota</th><th>Falta</th><th>Situação</th><th></th></tr></thead><tbody>${pl.map(p=>{const v=paid(p.id),st=cota<=0?['—','']:v>=cota?['Pago','ok']:v>0?['Parcial','live']:['Pendente','off'];
+  return`<tr><td class="l c-n">${esc(p.name)}<small class="cxm">pago ${money(v)}${cota?' de '+money(cota):''}</small></td><td class="c-o">${money(v)}</td><td class="c-o">${cota?money(cota):'—'}</td><td class="c-o">${cota?money(Math.max(0,cota-v)):'—'}</td><td class="c-s">${st[1]?`<span class="tag ${st[1]}">${cota&&v<cota?`<i class="cxst">${st[0]}</i><i class="cxm">Falta ${money(cota-v)}</i>`:st[0]}</span>`:st[0]}</td><td class="c-b">${ed?`<button class="pill ghost sm" data-a="cxAdd" data-t="pag" data-p="${p.id}">Registrar<i class="cxl"> pagamento</i></button>`:''}</td></tr>`}).join('')}</tbody></table></div>`:'<p class="empty">Nenhum jogador nesta visão.</p>'}
  <h2>Lançamentos</h2>${items.length?`<div class="tw"><table><thead><tr><th>Nº</th><th>Data</th><th class="l">Tipo</th><th class="l">Descrição</th><th class="l">Campeonato</th><th>Valor</th><th></th></tr></thead><tbody>${items.map(i=>`<tr><td>${i.n||''}</td><td>${brDate(i.date)}</td><td class="l">${CXT[i.type]}</td><td class="l" style="white-space:normal">${esc([i.type==='pag'?(P(i.playerId)?.name||i.who):'',i.desc].filter(Boolean).join(' — '))}</td><td class="l">${i.champId?(C(i.champId)?esc(C(i.champId).name):'<span class="muted">(campeonato excluído)</span>'):'—'}</td><td class="${i.type==='gas'?'neg':''}"><b>${i.type==='gas'?'− ':''}${money(i.value)}</b></td><td>${ed?`<button class="ibtn" data-a="cxEdit" data-id="${i.id}" aria-label="Editar lançamento">${I.edit}</button><button class="ibtn" data-a="cxDel" data-id="${i.id}" aria-label="Excluir lançamento">${I.trash}</button>`:''}</td></tr>`).join('')}</tbody></table></div>`:'<p class="empty">Nenhum lançamento.</p>'}`}
 
 /* ===================== Telas do campeonato ===================== */
@@ -1593,6 +1632,12 @@ function tmEnd(c){const D=TMS.cid===c.id&&TMS.d;if(!D)return null;let a=0,r0=0,e
 function tmPhase(ph){const D=TMS.d;if(!D)return null;let a=0,b=0,r0=0;for(const m of phMatches(ph)){for(const x of D.P.get(m.id)||[]){if(x.s&&(!a||x.s<a))a=x.s;if(x.e&&x.e>b)b=x.e}const r=D.R.get(m.id);if(r&&r>b)b=r;if(r&&(!r0||r<r0))r0=r}
  // placar lançado antes do 1º ponto medido: pouco antes (mesma sessão) → a fase começou ali; horas antes (ex.: jogada antes da versão 18) → início desconhecido, não mostra tempo
  if(!a)return null;if(r0&&r0<a){if(a-r0>3*3600000)return null;a=r0}return{a,b}}
+// jogos que podem começar agora: em aberto, sem placar informado, e nenhuma das duas duplas está no marcador;
+// cada dupla entra uma vez só (não joga dois ao mesmo tempo), começando pela rodada mais antiga
+function freeNow(c,ph){const busy=new Set();for(const p of c.phases)for(const m of phMatches(p))if(liveOf(m)){busy.add(m.a);busy.add(m.b)}
+ const ok=m=>m.a&&m.b&&mStatus(m)!=='done'&&!liveOf(m)&&!m.pending&&!(m.claims&&Object.keys(m.claims).length);
+ const free=[],used=new Set(busy);if(ph)for(const r of ph.rounds){if(r.hidden)continue;for(const m of r.matches)if(ok(m)&&!used.has(m.a)&&!used.has(m.b)){free.push({m,r,ph});used.add(m.a);used.add(m.b)}}
+ return{free,nOpen:ph?phMatches(ph).filter(ok).length:0}}
 function dashHTML(c){tmLoad(c);const FC=statusKey(c)!=='done'&&CLOUD?tmForecast(c):null,TP=TMS.cid===c.id;const{all,live,wait,div,appr}=attnOf(c);
  const ph=c.phases.find(p=>p.status!=='done'&&phMatches(p).some(m=>m.a&&m.b))||c.phases.find(p=>phMatches(p).some(m=>m.a&&m.b))||c.phases[0];
  const ms=ph?phMatches(ph).filter(m=>m.a&&m.b):[],dn=ms.filter(m=>mStatus(m)==='done').length;
@@ -1601,20 +1646,17 @@ function dashHTML(c){tmLoad(c);const FC=statusKey(c)!=='done'&&CLOUD?tmForecast(
  const row=(x,tag,cls,extra,act)=>'<div class="drow"><span class="dtag '+cls+'">'+tag+'</span><div class="dtx"><b>'+nm(x.m.a)+'</b> × <b>'+nm(x.m.b)+'</b><small>'+esc(x.ph.name)+' · '+esc(x.r.title)+(extra?' · '+extra:'')+'</small></div><button class="pill sm ghost" data-a="'+(act||'mMenu')+'" data-id="'+x.m.id+'">'+(act?'Resolver':'Abrir')+'</button></div>';
  const att=[...div.map(x=>row(x,'Divergente','bad','placares diferentes','mOpen')),...appr.map(x=>row(x,'Aprovação','warn','aguarda sua aprovação','mOpen')),...wait.map(x=>row(x,'Aguardando','warn','falta a outra dupla'))];
  // jogos que podem começar agora: em aberto, sem placar informado, e nenhuma das duas duplas está no marcador
- const busyT=new Set();for(const p of c.phases)for(const m of phMatches(p))if(liveOf(m)){busyT.add(m.a);busyT.add(m.b)}
- // cada dupla entra uma vez só (não joga dois ao mesmo tempo), começando pela rodada mais antiga
- const free=[],used=new Set(busyT);if(ph)for(const r of ph.rounds){if(r.hidden)continue;for(const m of r.matches)if(m.a&&m.b&&mStatus(m)!=='done'&&!liveOf(m)&&!m.pending&&!(m.claims&&Object.keys(m.claims).length)&&!used.has(m.a)&&!used.has(m.b)){free.push({m,r,ph});used.add(m.a);used.add(m.b)}}
- const nOpen=ph?phMatches(ph).filter(m=>m.a&&m.b&&mStatus(m)!=='done'&&!liveOf(m)&&!m.pending&&!(m.claims&&Object.keys(m.claims).length)).length:0;
+ const{free,nOpen}=freeNow(c,ph);
  const bars=c.phases.map(p=>{const q=phMatches(p).filter(m=>m.a&&m.b),d=q.filter(m=>mStatus(m)==='done').length,t=q.length;const tp=TP&&tmPhase(p),eta=FC&&FC.phase[p.id];let tl='';
   if(tp&&p.status==='done'&&tp.b>tp.a)tl='<div class="pvl"><span>⏱ durou '+durTxt(tp.b-tp.a)+'</span><em></em></div>';
   else if(p.status!=='done'&&(tp||eta))tl='<div class="pvl"><span>'+(tp?clkHTML({t0:tp.a},'','⏱ em jogo há '):'')+'</span><em>'+(eta?'termina '+hhmm(eta):'')+'</em></div>';
   return'<div class="dbar"><div><span>'+esc(p.name)+' · '+TYPE[p.type]+'</span><span>'+(t?d+' de '+t:'aguardando a fase anterior')+'</span></div><i><b style="width:'+(t?Math.round(d/t*100):0)+'%"></b></i>'+tl+'</div>'}).join('');
- return'<div class="dkpis">'+(()=>{let D=0,T=0,F=0;for(const p of c.phases){const q=phMatches(p).filter(m=>m.a&&m.b);T+=q.length;D+=q.filter(m=>mStatus(m)==='done').length;if(!q.length&&p.status!=='done')F++}return kpi(T?D+'/'+T:'—','JOGOS DO CAMPEONATO',T?Math.round(D/T*100)+'% concluído'+(F?' · '+F+(F>1?' fases':' fase')+' sem jogos ainda':''):'sem jogos gerados','')})()+kpi(live.length,'AO VIVO AGORA','no marcador','g')+kpi(wait.length+appr.length,'AGUARDANDO',appr.length?'confirmação ou aprovação':'a outra dupla confirmar','y')+kpi(div.length,'DIVERGÊNCIAS',div.length?'precisam de você':'nenhuma','r')+(statusKey(c)==='done'?(CLOUD&&!TMS.off?(()=>{const E=tmEnd(c);return'<div class="dk pv" title="Hora do último placar lançado'+(E&&E.dur?'; a duração conta a partir do 1º ponto marcado no marcador':'')+'"><small>TÉRMINO</small>'+(!E?'<b>…</b><span>calculando</span>':!E.end?'<b>—</b><span>sem horários registrados</span>':'<b>'+hhmm(E.end)+'</b><span>'+E.day+' · '+(E.dur?'durou '+durTxt(E.dur):'1º placar às '+(d=>d.getHours()+'h'+p2(d.getMinutes()))(new Date(E.first)))+'</span>')+'</div>'})():''):FC||(CLOUD&&!TMS.off)?'<div class="dk pv" title="Calculada com o ritmo da última hora e a duração típica das últimas partidas marcadas no marcador"><small>PREVISÃO DE TÉRMINO</small>'+
-   (!FC?'<b>…</b><span>calculando</span>':FC.n<5?'<b>—</b><span>após 5 partidas · '+FC.n+' de 5</span>':FC.tour?'<b>'+hhmm(FC.tour)+'</b><span>'+(FC.round?esc(FC.round.title)+' '+hhmm(FC.round.at):'fim do campeonato')+'</span>':'<b>'+(FC.phase[ph.id]?hhmm(FC.phase[ph.id]):'—')+'</b><span>fim da '+esc(ph.name)+'</span>')+'</div>':'')+'</div>'+
+ return'<div class="dkpis">'+(()=>{let D=0,T=0,F=0;for(const p of c.phases){const q=phMatches(p).filter(m=>m.a&&m.b);T+=q.length;D+=q.filter(m=>mStatus(m)==='done').length;if(!q.length&&p.status!=='done')F++}return kpi(T?D+'/'+T:'—','JOGOS DO CAMPEONATO',T?Math.round(D/T*100)+'% concluído'+(F?' · '+F+(F>1?' fases':' fase')+' sem jogos ainda':''):'sem jogos gerados','')})()+kpi(live.length,'AO VIVO<i class="dkx"> AGORA</i>','no marcador','g dk3')+kpi(wait.length+appr.length,'AGUARDANDO',appr.length?'confirmação ou aprovação':'<i class="dkx">a outra dupla confirmar</i><i class="dkm">confirmação</i>','y dk3')+kpi(div.length,'DIVERGÊNCIAS',div.length?'precisam de você':'nenhuma','r dk3')+(statusKey(c)==='done'?(CLOUD&&!TMS.off?(()=>{const E=tmEnd(c);return'<div class="dk pv" title="Hora do último placar lançado'+(E&&E.dur?'; a duração conta a partir do 1º ponto marcado no marcador':'')+'"><small>TÉRMINO</small>'+(!E?'<b>…</b><span>calculando</span>':!E.end?'<b>—</b><span>sem horários registrados</span>':'<b>'+hhmm(E.end)+'</b><span>'+E.day+' · '+(E.dur?'durou '+durTxt(E.dur):'1º placar às '+(d=>d.getHours()+'h'+p2(d.getMinutes()))(new Date(E.first)))+'</span>')+'</div>'})():''):FC||(CLOUD&&!TMS.off)?'<div class="dk pv" title="Calculada com o ritmo da última hora e a duração típica das últimas partidas marcadas no marcador"><small>PREVISÃO DE TÉRMINO</small>'+
+   (!FC?'<b>…</b><span>calculando</span>':FC.n<5?'<b>—</b><span>após 5 partidas marcadas no marcador · '+FC.n+' de 5</span>':FC.tour?'<b>'+hhmm(FC.tour)+'</b><span>'+(FC.round?esc(FC.round.title)+' '+hhmm(FC.round.at):'fim do campeonato')+'</span>':'<b>'+(FC.phase[ph.id]?hhmm(FC.phase[ph.id]):'—')+'</b><span>fim da '+esc(ph.name)+'</span>')+'</div>':'')+'</div>'+
   '<div class="dgrid">'+(!att.length&&!live.length?'<section class="dbox dmini">✓ Nada pendente e nenhum jogo no marcador agora</section>':'<section class="dbox"><h2>⚠ Precisa da sua atenção</h2>'+(att.join('')||'<p class="muted">Nada pendente.</p>')+'</section>'+
   '<section class="dbox"><h2>♣ Ao vivo agora</h2>'+(live.map(x=>{const L=liveOf(x.m);const tc=tmCur(x.m.id,L);return row(x,x.m.bo===1?L.p[0]+' × '+L.p[1]:lvWins(L).join(' × '),'ok',tc?clkHTML(tc,'tmb'):'no marcador')}).join('')||'<p class="muted">Nenhum jogo sendo marcado.</p>')+'</section>')+
-  '<section class="dbox"><h2>Andamento por fase</h2>'+bars+(()=>{if(!TP)return'';if(statusKey(c)==='done'){const E=tmEnd(c);return E&&E.dur?'<div class="pvl pvt"><span>⏱ Tempo total</span><em>durou '+durTxt(E.dur)+'</em></div>':''}const st=tmStart(c);return st?'<div class="pvl pvt"><span>⏱ Tempo total</span><em>'+clkHTML({t0:st},'','em jogo há ')+'</em></div>':''})()+'</section>'+
-  '<section class="dbox"><h2>▶ Podem começar agora'+(free.length?' ('+free.length+')':'')+'</h2><p class="muted" style="margin:-4px 0 2px;font-size:13px">Jogos que dá para chamar juntos agora: as duas duplas estão livres, cada dupla aparece uma vez.</p>'+(free.slice(0,8).map(x=>row(x,esc(x.r.title.replace(' Rodada',' rod.')),'neu')).join('')+(free.length>8?'<p class="muted">e mais '+(free.length-8)+'…</p>':'')||'<p class="muted">'+(nOpen?'Nenhum agora: as duplas com jogo em aberto estão jogando.':'Nenhum jogo a iniciar.')+'</p>')+'</section></div>'}
+  '<section class="dbox dprog"><h2>Andamento por fase</h2>'+bars+(()=>{if(!TP)return'';if(statusKey(c)==='done'){const E=tmEnd(c);return E&&E.dur?'<div class="pvl pvt"><span>⏱ Tempo total</span><em>durou '+durTxt(E.dur)+'</em></div>':''}const st=tmStart(c);return st?'<div class="pvl pvt"><span>⏱ Tempo total</span><em>'+clkHTML({t0:st},'','em jogo há ')+'</em></div>':''})()+'</section>'+
+  '<section class="dbox dfree"><h2>▶ Podem começar agora'+(free.length?' ('+free.length+')':'')+'</h2><p class="muted" style="margin:-4px 0 2px;font-size:13px">Jogos que dá para chamar juntos agora: as duas duplas estão livres, cada dupla aparece uma vez.</p>'+(free.slice(0,8).map(x=>'<div class="drow"><div class="dtx"><b>'+nm(x.m.a)+'</b> × <b>'+nm(x.m.b)+'</b><small>'+esc(x.ph.name)+' · '+esc(x.r.title)+'</small></div>'+(mkAdminOK({c,ph:x.ph,m:x.m})?'<button class="pill sm dmk" data-a="mkOpen" data-id="'+x.m.id+'">♣ Marcador</button>':'<button class="pill sm ghost" data-a="mMenu" data-id="'+x.m.id+'">Abrir</button>')+'</div>').join('')+(free.length>8?'<p class="muted">e mais '+(free.length-8)+'…</p>':'')||'<p class="muted">'+(nOpen?'Nenhum agora: as duplas com jogo em aberto estão jogando.':'Nenhum jogo a iniciar.')+'</p>')+'</section></div>'}
 function vHome(c){const sk=statusKey(c),teams=[...new Set(champTeams(c))].map(T).filter(t=>t&&t.players.length===2).sort((a,b)=>cmpN(dl(a),dl(b)));
  return`<div class="dhead"><img src="icon-192.png" alt=""><div><h1 style="margin:0">${esc(c.name)}</h1><small>${sk==='done'?'Campeonato encerrado':'Painel do torneio · atualiza sozinho'}</small></div></div>
  ${sk!=='prep'?dashHTML(c):''}
@@ -1680,8 +1722,11 @@ function clinchState(ph){const out={q:new Set(),x:new Set()};if(ph.type!=='pc'||
 function standHTML(ph,pick){const cols=ph.cols.filter(x=>x.on),all=ui.cls==='all'||!ph.groups.length,lv=phLive(ph),Q=qualState(ph,lv),CL=clinchState(ph);
  // ao vivo: a seta compara com a posição oficial (só partidas encerradas); o placar mostra a partida atual, a dupla primeiro
  const base={};if(lv)standData(ph,all,false).forEach(s=>s.rows.forEach(r=>base[r.id]=r.pos));
+ // sem jogo no marcador: a seta compara com a classificação antes do último resultado lançado
+ const lr=!lv&&ph.status!=='done'&&!ph.preview?lastRes(ph):null;if(lr)standData(ph,all,false,lr).forEach(s=>s.rows.forEach(r=>base[r.id]=r.pos));
  const chip=id=>{if(!lv)return'';const m=phMatches(ph).find(x=>(x.a===id||x.b===id)&&liveOf(x));if(!m)return'';const L=liveOf(m),i=m.a===id?0:1,a=L.p[i],b=L.p[1-i];return'<span class="lvc '+(a>b?'w':a<b?'l':'e')+'" title="Partida em andamento">'+a+'×'+b+'</span>'};
- const arw=r=>{if(!lv||base[r.id]==null)return'';const d=base[r.id]-r.pos;return d>0?'<small class="lva up" title="Subiu '+d+' posição(ões) com os jogos em andamento">▲'+d+'</small>':d<0?'<small class="lva dn" title="Caiu '+(-d)+' posição(ões) com os jogos em andamento">▼'+(-d)+'</small>':''};
+ const why=lv?'com os jogos em andamento':'com o último resultado lançado';
+ const arw=r=>{if((!lv&&!lr)||base[r.id]==null)return'';const d=base[r.id]-r.pos;return d>0?'<small class="lva up" title="Subiu '+d+' posição(ões) '+why+'">▲'+d+'</small>':d<0?'<small class="lva dn" title="Caiu '+(-d)+' posição(ões) '+why+'">▼'+(-d)+'</small>':''};
  return standData(ph,all,lv).filter((s,i)=>!pick||pick.includes(i)).map(s=>`<div class="gcard">${s.title?`<h3 class="gt">${esc(s.title)}</h3>`:''}<div class="tw"><table class="cls${hasNextPhase(ph)&&Q.on?' zoned':''}"><thead><tr><th>Pos.</th><th class="l">Dupla</th>${cols.map(x=>`<th class="c-${x.k}" title="${COL[x.k][0]}">${COL[x.k][1]}</th>`).join('')}</tr></thead><tbody>${
   s.rows.length?s.rows.map(r=>{const k=Q.ok.has(r.id)?'q':Q.pend.has(r.id)?'qt':'';return`<tr class="${k}"><td class="${k}" title="${k==='q'?'Classificada para a próxima fase':k==='qt'?'Empate na última vaga: aguarda decisão':r.tie?'Empatadas em todos os critérios':''}"><span class="posb${r.pos===1?' lead':''}">${r.pos}º${r.tie?'<small>=</small>':''}</span>${arw(r)}</td><td class="l" style="white-space:normal"><button class="name" data-a="tGames" data-id="${r.id}" data-ph="${ph.id}" title="Ver os confrontos desta dupla">${esc(r.name)}${chip(r.id)}</button>${(ph.desist||{})[r.id]?'<span class="tag dsx ctag" title="Desistiu: os jogos dela viraram W.O. para os adversários">Desistiu</span>':Q.open.has(r.id)?'<span class="tag done ctag" title="Classificada pela vaga deixada por uma desistência (melhor campanha entre as não classificadas)">Vaga aberta</span>':CL.q.has(r.id)?'<span class="tag done ctag" title="Vaga garantida, qualquer que seja o resultado dos jogos que faltam">✓ Classificada</span>':CL.x.has(r.id)?'<span class="tag off ctag" title="Não alcança mais a vaga">Eliminada</span>':''}</td>${cols.map(x=>`<td class="c-${x.k}${x.k==='pts'?' tot':''}">${x.k==='ap'?(r.s.ap==null?'–':r.s.ap+'<small>%</small>'):r.s[x.k]}</td>`).join('')}</tr>`}).join(''):`<tr><td colspan="${cols.length+2}" class="muted">Sem duplas neste grupo.</td></tr>`}</tbody></table></div></div>`).join('')+(Q.pend.size?'<p class="note" style="margin:0 0 10px"><b>Posição em amarelo:</b> empate na última vaga de classificação. A definição só acontece na finalização da fase, com decisão registrada.</p>':'')}
 function bracketHTML(ph,ro){if(!ph.rounds.length)return'<div class="center"><span class="muted">O chaveamento aparece aqui depois de gerar as partidas.</span></div>';
@@ -1771,8 +1816,8 @@ function previewPhaseObj(c,ph){const i=c.phases.indexOf(ph);if(i<1||ph.teamIds.l
   const G=planSplit(L,pg,ph.plan.split);G.forEach(g=>g.forEach(x=>{SLOTT[x.id].name=lab(x)}));tmp.groups=G.map((g,gi)=>({id:'?g'+gi,name:gLetter(gi),teamIds:g.map(x=>x.id)}));tmp.teamIds=L.map(x=>x.id)}
  return tmp}
 const emptyPhase=(c,ph,manage)=>phasePreview(c,ph)||('<div class="center"><span class="muted">'+(c.phases.indexOf(ph)>0?'As duplas desta fase chegam da fase anterior. Defina quantas se classificam em + → Fases → Editar fase.':'Ainda não há duplas.')+'</span>'+(manage&&c.phases.indexOf(ph)===0?'<button class="pill dark big" data-a="cDuplas">ADICIONAR DUPLAS</button>':'')+'</div>');
-function classBlock(c,ph,manage){if(ph.type==='elim')return '<div class="cls-top"><div class="cls-ctl"><select data-c="selPhase" aria-label="Fase">'+c.phases.map(p=>'<option value="'+p.id+'" '+(p===ph?'selected':'')+'>'+esc(p.name)+' — '+TYPE[p.type]+'</option>').join('')+'</select><span class="muted" style="font-size:13px">Chaveamento · '+BOT[ph.bo]+'</span></div>'+(manage?'<div class="panel-plus-row"><button class="panel-plus" data-a="cMenu" aria-label="Gerenciar classificação" title="Gerenciar classificação">+</button></div>':'')+'</div><section class="cls-body" aria-label="Chaveamento">'+(ph.teamIds.length?bracketHTML(ph,!manage&&visitor):emptyPhase(c,ph,manage))+'</section>';const grp=ph.groups.length>0,all=ui.cls==='all'||!grp,Q=qualState(ph,phLive(ph));
- return '<div class="cls-top"><div class="cls-ctl"><select data-c="selPhase" aria-label="Fase">'+c.phases.map(p=>'<option value="'+p.id+'" '+(p===ph?'selected':'')+'>'+esc(p.name)+' — '+TYPE[p.type]+'</option>').join('')+'</select><span class="seg" role="group" aria-label="Visualização"><button class="'+(all?'':'on')+'" data-a="clsView" data-v="g" '+(grp?'':'disabled title="Esta fase não tem grupos"')+'>Por grupo</button><button class="'+(all?'on':'')+'" data-a="clsView" data-v="all">Geral</button></span></div>'+
+function classBlock(c,ph,manage){if(ph.type==='elim')return '<div class="cls-top"><div class="cls-ctl"><select data-c="selPhase" aria-label="Fase">'+c.phases.map(p=>'<option value="'+p.id+'" '+(p===ph?'selected':'')+'>'+esc(p.name)+' · '+TYPE[p.type]+'</option>').join('')+'</select><span class="muted" style="font-size:13px">Chaveamento · '+BOT[ph.bo]+'</span></div>'+(manage?'<div class="panel-plus-row"><button class="panel-plus" data-a="cMenu" aria-label="Gerenciar classificação" title="Gerenciar classificação">+</button></div>':'')+'</div><section class="cls-body" aria-label="Chaveamento">'+(ph.teamIds.length?bracketHTML(ph,!manage&&visitor):emptyPhase(c,ph,manage))+'</section>';const grp=ph.groups.length>0,all=ui.cls==='all'||!grp,Q=qualState(ph,phLive(ph));
+ return '<div class="cls-top"><div class="cls-ctl"><select data-c="selPhase" aria-label="Fase">'+c.phases.map(p=>'<option value="'+p.id+'" '+(p===ph?'selected':'')+'>'+esc(p.name)+' · '+TYPE[p.type]+'</option>').join('')+'</select><span class="seg" role="group" aria-label="Visualização"><button class="'+(all?'':'on')+'" data-a="clsView" data-v="g" '+(grp?'':'disabled title="Esta fase não tem grupos"')+'>Por grupo</button><button class="'+(all?'on':'')+'" data-a="clsView" data-v="all">Geral</button></span></div>'+
   (manage?'<div class="panel-plus-row"><button class="panel-plus" data-a="cMenu" aria-label="Gerenciar classificação" title="Gerenciar classificação">+</button></div>':'')+
   (hasNextPhase(ph)&&Q.on?'<div class="zlegend"><span><i class="zq"></i>Classifica</span><span><i class="ze"></i>Eliminada</span><span><i class="zl"></i>Líder</span><span class="muted">Vagas: '+esc(qualTxt(ph))+'</span><span class="mob muted">· toque na dupla para ver PP e PC</span></div>':'')+
   '</div><section class="cls-body" aria-label="Classificação">'+(ph.teamIds.length?standHTML(ph):emptyPhase(c,ph,manage))+'</section>'}
@@ -1897,7 +1942,7 @@ function vVisitor(tk){const c=tk&&db.champs.find(x=>x.shareToken===tk);
  cur.c=c;const ph=getPhase(c);cur.ph=ph;const v=ui.v;
  const tab=(k,l)=>`<button class="${v.tab===k?'on':''}" data-a="vTab" data-v="${k}">${l}</button>`;
  if(hp[0]==='s'&&tmOn(c)&&lkLink&&!lkLink.me&&!lkWatch(hp[1])){cur.c=c;return top+bindHTML(c)}
- return top+`<div class="vis">${hp[0]==='s'?lqBar(hp[1])+lkBar(c,hp[1]):''}<div><span class="tag">${champStatus(c)}</span> <span class="muted">Organizador: ${esc(c.organizer||db.user.name)}</span></div>
+ return top+`<div class="vis">${hp[0]==='s'?lqBar(hp[1])+lkBar(c,hp[1]):''}<div><span class="tag">${champStatus(c)}</span> <span class="muted">Organizador: ${esc(c.organizer||db.user.name)}</span></div>${statusKey(c)==='done'?champBanner(c):''}
  <div class="seg" style="align-self:flex-start">${tab('jogos','Jogos')}${tab('class','Classificação')}${tab('rank','Ranking')}</div>
  ${v.tab==='jogos'?jogosHTML(c,ph,true):v.tab==='class'?`<div>${classBlock(c,ph,false)}</div>`
  :`<div><div class="filters"><span class="seg"><button class="${v.mode==='d'?'on':''}" data-a="vMode" data-v="d">Duplas</button><button class="${v.mode==='i'?'on':''}" data-a="vMode" data-v="i">Individual</button></span></div>${rankHTML({season:String(c.season),champ:c.id,mode:v.mode,q:'',inactive:true})}</div>`}</div>`}
@@ -1923,7 +1968,7 @@ const HELP={
   {k:'placar',t:'Lançar placares',i:()=>I.edit,d:'Como informar, corrigir e acompanhar os resultados.',s:[
    ['Abra o confronto','Em <b>Classificação → Jogos</b>, toque no placar do confronto e em <b>Editar resultado</b>.'],
    ['Partida única ou melhor de 3','Na partida única, um placar decide. No melhor de 3, cada partida é salva separadamente.'],
-   ['Corrigir um resultado','Mude a situação para <b>Em andamento</b>, confirme a reabertura, ajuste e salve.'],
+   ['Corrigir ou repetir','Abra o resultado encerrado: <b>Corrigir</b> ajusta o placar lançado errado (o jogo continua encerrado); <b>↺ Repetir partida</b> anula o placar para as duplas jogarem de novo (precisa de internet).'],
    ['Histórico','Dentro do confronto, <b>Histórico de alterações</b> mostra quem lançou ou corrigiu e quando.']],
    tip:'A classificação, o chaveamento, o Ranking e o Telão se atualizam sozinhos em todos os aparelhos.'},
   {k:'duplas',t:'Lançamento pelas duplas',i:()=>HI.phone,d:'Cada dupla informa o placar pelo celular; só vale quando as duas batem.',s:[
@@ -2934,14 +2979,16 @@ function gamesModal(x){const{m,ph,r}=x,[wa,wb]=setsWon(m),n=(m.sets||[]).filter(
 // Se havia partida depois dela, essa sobe uma posição e a repetição é jogada por último (a ordem não muda quem vence: 2 de 3).
 const repTxt=(m,i)=>{const r=m&&m.rep;return r&&r.n===i?(r.of===i?' · repetida':' · repetição da Partida '+(r.of+1)):''};
 const repLab=(m,i)=>{const t=repTxt(m,i);return t?'<small class="reptag">'+t.slice(3).replace(/^r/,'R')+'</small>':''};
-A.mGameRep=async(d,el)=>{const f=el.closest('form'),x=f&&findMatch(f.id.value);if(!x)return f&&setErr(f,'Este confronto foi excluído por outra pessoa.');const{m,c}=x,i=+d.g,N=i+1;
+A.mGameRep=async(d,el)=>{const f=el.closest('form'),x=f&&findMatch(f.id.value);if(!x)return f&&setErr(f,'Este confronto foi excluído por outra pessoa.');const{m,c}=x,i=+d.g,N=i+1,one=m.bo===1;
  if(+f.rev.value!==(m.rev||0))return setErr(f,conflictMsg(m));
+ // sem internet o marcador não seria zerado junto e poderia devolver o placar anulado: só repete com conexão
+ if(CLOUD&&(ws.offline||navigator.onLine===false))return alertBox('Sem internet','Para repetir '+(one?'a partida':'a Partida '+N)+' é preciso estar com internet: o marcador é zerado junto. Tente de novo quando a conexão voltar.<br><br>Se o placar só foi lançado errado, use <b>Corrigir</b>.');
  const cur0=(m.sets||[]).filter(Boolean).map(z=>[+z[0],+z[1]]);if(!cur0[i])return;
  const out=cur0.filter((z,k)=>k!==i);let wa=0,wb=0;for(const g of out)g[0]>g[1]?wa++:wb++;
  const NA=esc(dl(T(m.a))),NB=esc(dl(T(m.b)));
  if(wa>=2||wb>=2)return alertBox('Não dá para repetir a Partida '+N,'Sem a Partida '+N+', <b>'+(wa>=2?NA:NB)+'</b> já tem 2 vitórias nas outras partidas: a repetição não mudaria o vencedor. Se o placar da Partida '+N+' estiver errado, use <b>Corrigir</b>.');
  const g=cur0[i],nx=cur0.slice(i+1);
- if(!await confirmBox({title:'Repetir a Partida '+N,msg:'O placar da <b>Partida '+N+' ('+g[0]+' × '+g[1]+')</b> sai da disputa e fica guardado no histórico. As outras partidas continuam valendo.'+
+ if(!await confirmBox(one?{title:'Repetir a partida',msg:'O placar <b>'+NA+' '+g[0]+' × '+g[1]+' '+NB+'</b> deixa de valer e fica guardado no histórico. O jogo volta a ficar em aberto e as duplas jogam de novo, inclusive pelo marcador, que recomeça do 0 × 0.',ok:'Repetir partida',cancel:'Cancelar',danger:true}:{title:'Repetir a Partida '+N,msg:'O placar da <b>Partida '+N+' ('+g[0]+' × '+g[1]+')</b> sai da disputa e fica guardado no histórico. As outras partidas continuam valendo.'+
    (nx.length?'<br><br>A Partida '+(i+2)+' ('+nx[0][0]+' × '+nx[0][1]+') continua valendo e passa a ser a Partida '+(i+1)+'; a repetição será jogada como Partida '+(out.length+1)+'.':'')+
    '<br><br>A disputa fica em <b>'+wa+' × '+wb+'</b> e as duplas jogam a partida de novo, inclusive pelo marcador, que recomeça do 0 × 0.',ok:'Repetir partida',cancel:'Cancelar',danger:true}))return;
  if(el.disabled)return;const old=JSON.stringify(m.sets||[]);await commitScore(f,x,out,'live',el);
@@ -2952,7 +2999,11 @@ A.mGameRep=async(d,el)=>{const f=el.closest('form'),x=f&&findMatch(f.id.value);i
    if(r&&!r.ok&&r.rev!=null)r=await rpc('gc_live_save_admin',{p_match_id:m.id,p_data:dt,p_expected_rev:r.rev});
    if(r&&r.ok)await rpc('gc_live_save_admin',{p_match_id:m.id,p_data:null,p_expected_rev:r.rev})}catch(e){}
   LIVE.delete(m.id);try{localStorage.removeItem(MKK(m.id))}catch(e){}}
- render();toast('Partida '+N+' anulada: a disputa está em '+wa+' × '+wb+'. As duplas já podem jogar a repetição.')};
+ render();toast(one?'Partida anulada: as duplas já podem jogar de novo.':'Partida '+N+' anulada: a disputa está em '+wa+' × '+wb+'. As duplas já podem jogar a repetição.')};
+// Corrigir (partida única): libera o placar na mesma janela; o jogo continua encerrado e o placar antigo vai para o histórico
+A.mOneEdit=async(d,el)=>{const f=el.closest('form');if(!f)return;if(!await confirmBox({title:'Corrigir placar',msg:'O placar atual fica guardado no histórico. O jogo continua encerrado; depois de salvar, o vencedor e a classificação são recalculados.',ok:'Corrigir'}))return;
+ f.querySelectorAll('.score-list input').forEach(i=>i.disabled=false);const g=f.querySelector('.gacts.one');if(g)g.hidden=true;const n=f.querySelector('.onote');if(n)n.hidden=true;
+ const sv=f.querySelector('.acts .pill[hidden]');if(sv)sv.hidden=false;const cl=f.querySelector('.acts [data-a=closeM]');if(cl)cl.textContent='Cancelar';const i0=f.querySelector('.score-list input');if(i0)i0.focus()};
 A.mGameEdit=async(d,el)=>{const c=el.closest('.gcardm');if(!c)return;if(!await confirmBox({title:'Corrigir Partida '+(+d.g+1),msg:'O placar atual desta partida fica guardado no histórico. Depois de salvar a correção, as vitórias da disputa são recalculadas.',ok:'Corrigir'}))return;
  c.querySelectorAll('input').forEach(i=>i.disabled=false);const b=c.querySelector('[data-a=mGame]');b.hidden=false;el.hidden=true;c.classList.add('cur');c.querySelector('input').focus()};
 A.mGame=async(d,el)=>{const f=el.closest('form'),x=f&&findMatch(f.id.value);if(!x)return f&&setErr(f,'Este confronto foi excluído por outra pessoa.');const{m}=x,i=+d.g,N=i+1;
@@ -2978,7 +3029,8 @@ A.mOpen=d=>{const fnd=findMatch(d.id);if(!fnd)return;const fix=visitor&&ui.fix==
  if(!visitor&&m.bo!==1)return gamesModal(fnd);
  const LV=!visitor&&!hasSets(m)&&LIVE.get(m.id),lvS=LV&&LV.d&&lvDecided(m,LV.d)?lvSets(LV.d):null;
  const mineS=fix&&m.claims[lkSide(m)].sets,score=i=>(mineS?mineS[i]:lvS?lvS[i]:m.sets?.[i])||['',''],state=locked?'done':'live';
- const statusInput=visitor?'<input type="hidden" name="state" value="done">':
+ const one=!visitor&&m.bo===1&&locked&&canEdit();
+ const statusInput=visitor||one?'<input type="hidden" name="state" value="done">':
   '<label class="field"><span>Situação da partida</span><select name="state" data-c="mState" data-id="'+m.id+'" data-was-done="'+(locked?'true':'false')+'" style="width:auto;min-width:190px"><option value="live" '+(state==='live'?'selected':'')+'>Em andamento</option><option value="done" '+(state==='done'?'selected':'')+'>Encerrado</option></select></label>';
  const teamLabel=(side,id)=>id&&T(id)?esc(dl(T(id))):'Dupla '+(side==='a'?'1':'2');
  const participant=side=>'<span class="score-team-label '+side+'">'+teamLabel(side,side==='a'?m.a:m.b)+'</span>';
@@ -2986,9 +3038,9 @@ A.mOpen=d=>{const fnd=findMatch(d.id);if(!fnd)return;const fix=visitor&&ui.fix==
  const participantNote=lvS?'<p class="note"><b>Placar do marcador:</b> '+esc(lvSets(LV.d).map(g=>g[0]+' × '+g[1]).join(' · '))+'. Confira e salve para valer.</p>':'';
  modal('<form data-f="mSave" novalidate>'+mHead(fix?'Corrigir meu informe':visitor?'Informar placar':'Editar resultado',esc(ph.name)+' · '+esc(r.title))+
   '<input type="hidden" name="id" value="'+m.id+'"><input type="hidden" name="rev" value="'+(m.rev||0)+'">'+(fix?'<input type="hidden" name="fix" value="1"><p class="note">O placar novo <b>substitui</b> o que sua dupla informou'+(mineS?' ('+esc(setsTxt(mineS))+')':'')+'. Fica registrado no histórico.</p>':'')+statusInput+(visitor?byField(m):'')+
-  '<div class="score-list">'+scoreFields+'</div><p class="vinfo" aria-live="polite"></p>'+participantNote+'<p class="note">'+(m.bo===1?'Partida única: o placar define o vencedor.':'Melhor de 3 partidas: a disputa termina quando uma dupla alcançar duas vitórias. A 3ª partida fica vazia se não for necessária.')+'</p>'+
-  (locked?'<p class="note">Para corrigir um resultado encerrado, altere a situação para “Em andamento” e confirme a reabertura.</p>':'')+resExtras(m)+
-  '<p class="err" role="alert"></p><div class="acts"><button type="button" class="pill ghost" data-a="closeM">Cancelar</button><button class="pill">Salvar</button></div></form>',{cls:'res',guard:true});scorePaint(document.querySelector('form[data-f=mSave]'))};
+  '<div class="score-list">'+scoreFields+'</div><p class="vinfo" aria-live="polite"></p>'+participantNote+(one?'<div class="gacts one"><button type="button" class="pill ghost sm rep" data-a="mGameRep" data-g="0">↺ Repetir partida</button><button type="button" class="pill ghost sm" data-a="mOneEdit">Corrigir</button></div><p class="note onote" style="text-align:center">Encerrada · para mudar o placar use <b>Corrigir</b>; para jogar de novo, <b>Repetir partida</b>.</p>':'<p class="note">'+(m.bo===1?'Partida única: o placar define o vencedor.':'Melhor de 3 partidas: a disputa termina quando uma dupla alcançar duas vitórias. A 3ª partida fica vazia se não for necessária.')+'</p>'+
+  (locked?'<p class="note">Para corrigir um resultado encerrado, altere a situação para “Em andamento” e confirme a reabertura.</p>':''))+resExtras(m)+
+  '<p class="err" role="alert"></p><div class="acts"><button type="button" class="pill ghost" data-a="closeM">'+(one?'Fechar':'Cancelar')+'</button><button class="pill"'+(one?' hidden':'')+'>Salvar</button></div></form>',{cls:'res',guard:true});scorePaint(document.querySelector('form[data-f=mSave]'))};
 // pinta o placar enquanto digita: verde quem fez 12, vermelho quem perdeu; e diz quem venceu
 function scorePaint(f){const box=f&&f.querySelector('.score-list');if(!box)return;const x=findMatch(f.elements.id&&f.elements.id.value);let wa=0,wb=0,ok=0;
  box.querySelectorAll('.score-game').forEach(g=>{const ins=g.querySelectorAll('input'),a=ins[0],b=ins[1];if(!a||!b)return;a.classList.remove('w','l');b.classList.remove('w','l');
@@ -3179,18 +3231,31 @@ const vFirst=()=>`<header class="top">${LOGO}<span class="nname">Nossa Liga</spa
 F.firstPw=async f=>{const b=f.querySelector('.acts .pill:not(.ghost)');if(b.disabled)return;if(f.n.value.length<6)return setErr(f,'A nova senha precisa ter pelo menos 6 caracteres.');if(f.n.value!==f.c.value)return setErr(f,'As duas senhas não são iguais. Digite de novo.');b.disabled=true;
  try{const r=await rpc('gc_change_password',{p_old:null,p_new:f.n.value});if(!r||!r.ok){b.disabled=false;return setErr(f,'Não foi possível salvar a nova senha. Saia e entre de novo.')}me.must_change=false;pendingPw=f.n.value;loaded=null;render();toast('Senha criada. O acesso está liberado.')}
  catch(e){b.disabled=false;setErr(f,errTxt(e))}};
+// placar da final, com o campeão primeiro (partida única: pontos; melhor de 3: partidas vencidas)
+function finalScore(c){const R=c.result||{},ph=c.phases.find(p=>p.id===R.phaseId)||c.phases[c.phases.length-1];if(!ph||ph.type!=='elim'||!R.vice)return'';
+ const m=phMatches(ph).filter(m=>mStatus(m)==='done'&&[m.a,m.b].includes(R.champion)&&[m.a,m.b].includes(R.vice)).pop();if(!m||!m.sets||!m.sets.length)return'';
+ let w=m.sets.length===1?[+m.sets[0][0],+m.sets[0][1]]:m.sets.reduce((a,g)=>(+g[0]>+g[1]?a[0]++:+g[1]>+g[0]?a[1]++:0,a),[0,0]);if(m.b===R.champion)w=[w[1],w[0]];return'final '+w[0]+' × '+w[1]}
+function champTV(c){const R=c.result,nm=id=>esc(dl(T(id))),fs=finalScore(c);
+ return'<div class="tvc"><img class="tvc-logo" src="icon-192.png" alt=""><small>Campeões</small><h2>'+nm(R.champion)+'</h2><p>'+[esc(c.name),esc(c.season),fs].filter(Boolean).join(' · ')+'</p>'+
+  '<div class="tvc-pod">'+(R.vice&&T(R.vice)?'<span>🥈 Vice: <b>'+nm(R.vice)+'</b></span>':'')+(R.third&&T(R.third)?'<span>🥉 3º lugar: <b>'+nm(R.third)+'</b></span>':'')+'</div></div>'}
+// confete só com CSS; posições fixas (não mudam a cada redesenho); some o movimento com "reduzir movimento"
+function confetti(){const K=['#E0B43A','#2FB36B','#D9534F','#6BB8E6','#F4F1E8'];let h='';for(let i=0;i<42;i++){const x=(i*37+11)%100,y=(i*53+7)%96,d=7+(i*13%6),dl=-((i*29)%(d*10))/10,r=(i*67)%360,w=i%3?10:14;
+  h+='<i style="left:'+x+'%;--y:'+y+'%;--r:'+r+'deg;width:'+w+'px;height:'+(i%4?7:16)+'px;background:'+K[i%5]+';animation-duration:'+d+'s;animation-delay:'+dl+'s"></i>'}return'<div class="tv-cf" aria-hidden="true">'+h+'</div>'}
 /* ----- modo telão: tela cheia, só leitura, alterna sozinho entre classificação, jogos e chaveamento ----- */
 const tvWide=()=>innerWidth/Math.max(1,innerHeight)>=1.5;   // TV larga (16:9): 3 grupos lado a lado; quadrada (4:3): 2 + 1
 function vTelao(c,ro){cur.c=c;const ph=c.phases.find(p=>p.status!=='done'&&p.teamIds.length)||c.phases[c.phases.length-1];cur.ph=ph;const S=[];
- if(statusKey(c)==='done'&&c.result&&T(c.result.champion)){const R=c.result;S.push(['Classificação final','<div class="tv-pod">'+[['1º',R.champion],['2º',R.vice],['3º',R.third],['4º',R.fourth]].filter(x=>x[1]&&T(x[1])).map(([p,id],i)=>'<div class="tv-pl'+(i?'':' first')+'"><span class="posb">'+p+'</span><b>'+esc(dl(T(id)))+'</b>'+(i?'':I.trophy)+'</div>').join('')+'</div>'])}
+ if(statusKey(c)==='done'&&c.result&&T(c.result.champion)){const R=c.result;S.push(['Campeões',champTV(c)]);S.push(['Classificação final','<div class="tv-pod">'+[['1º',R.champion],['2º',R.vice],['3º',R.third],['4º',R.fourth]].filter(x=>x[1]&&T(x[1])).map(([p,id],i)=>'<div class="tv-pl'+(i?'':' first')+'"><span class="posb">'+p+'</span><b>'+esc(dl(T(id)))+'</b>'+(i?'':I.trophy)+'</div>').join('')+'</div>'])}
  if(ph.type==='elim'){if(ph.rounds.length)S.push(['Chaveamento',bracketHTML(ph,ro)])}
  else if(ph.teamIds.length){const old=ui.cls;ui.cls=ph.groups.length?'g':'all';const n=standData(ph,!ph.groups.length).length;for(let i=0;i<n;i+=4){const k=Math.min(4,n-i);S.push(['Classificação'+(n>4?' ('+(i/4+1)+'/'+Math.ceil(n/4)+')':''),'<div class="tv-grid tv-cls'+(k===3&&tvWide()?' g3':k%2&&k>1?' odd':'')+'">'+standHTML(ph,[i,i+1,i+2,i+3])+'</div>'])}ui.cls=old}
  const rs=ro?ph.rounds.filter(r=>!r.hidden):ph.rounds,rd=rs.find(r=>r.matches.some(m=>m.a&&m.b&&mStatus(m)!=='done'))||rs[rs.length-1];
  if(rd&&rd.matches.length)for(let i=0;i<rd.matches.length;i+=8)S.push(['Jogos — '+rd.title+(rd.matches.length>8?' ('+(i/8+1)+'/'+Math.ceil(rd.matches.length/8)+')':''),'<div class="tv-grid">'+rd.matches.slice(i,i+8).map(m=>matchCard(m,rd,true)).join('')+'</div>']);
  if(!S.length)S.push(['Aguardando','<p class="empty" style="font-size:22px">O campeonato ainda não tem jogos para exibir.</p>']);
- const i=((ui.tv.i%S.length)+S.length)%S.length,now=new Date(),hh=String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0');
- return'<div class="tv" data-slides="'+S.length+'"><header class="tv-h"><span class="tv-t">'+LOGO+'<b>'+esc(c.name)+'</b><span>'+esc(ph.name)+' · '+TYPE[ph.type]+'</span></span><span class="tv-s">'+esc(S[i][0])+'</span><span class="tv-c">'+(ws.offline?'<i class="status-dot" style="background:#E0A800"></i>offline':CLOUD?'<i class="status-dot live"></i>ao vivo':'')+' <b>'+hh+'</b></span></header>'+
-  '<div class="tv-stage"><div class="tv-body" id="tvBody">'+S[i][1]+'</div></div>'+
+ const NX=statusKey(c)!=='done'?freeNow(c,ph).free:[],nm=id=>id&&T(id)?esc(dl(T(id))):'A definir';
+ const nx=NX.length?'<div class="tv-nx" role="status"><b>▶ Próximos a jogar</b>'+NX.slice(0,4).map(x=>'<span><b>'+nm(x.m.a)+'</b> <i>×</i> <b>'+nm(x.m.b)+'</b></span>').join('<i class="tv-sep">·</i>')+(NX.length>4?'<em>e mais '+(NX.length-4)+'</em>':'')+'</div>':'';
+const i=((ui.tv.i%S.length)+S.length)%S.length,now=new Date(),hh=String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0');
+ const cel=S[i][0]==='Campeões';
+ return'<div class="tv'+(cel?' tv-cel':'')+'" data-slides="'+S.length+'"><header class="tv-h"><span class="tv-t">'+LOGO+'<b>'+esc(c.name)+'</b><span>'+esc(ph.name)+' · '+TYPE[ph.type]+'</span></span><span class="tv-s">'+esc(S[i][0])+'</span><span class="tv-c">'+(ws.offline?'<i class="status-dot" style="background:#E0A800"></i>offline':CLOUD?'<i class="status-dot live"></i>ao vivo':'')+' <b>'+hh+'</b></span></header>'+
+  '<div class="tv-stage">'+(cel?confetti():'')+'<div class="tv-body" id="tvBody">'+S[i][1]+'</div></div>'+nx+
   '<footer class="tv-f"><span class="tv-dots">'+S.map((_,k)=>'<i class="'+(k===i?'on':'')+'"></i>').join('')+'</span><span class="tv-ctl"><button data-a="tvPause">'+(ui.tv.pause?'Continuar':'Pausar')+'</button><button data-a="tvNext">Próximo</button><button data-a="tvExit">Sair do telão</button></span></footer></div>'}
 // Ajusta o conteúdo ao tamanho da tela (amplia numa TV grande, reduz num celular), sem barra de rolagem.
 function fitTelao(){const b=document.getElementById('tvBody');if(!b)return;const st=b.parentElement,cs=getComputedStyle(st),aw=st.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight),ah=st.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom);
@@ -3198,7 +3263,7 @@ function fitTelao(){const b=document.getElementById('tvBody');if(!b)return;const
 A.tvOpen=()=>{const h=location.hash.replace(/^#\/?/,'').split('/');ui.tv.i=0;ui.tv.pause=false;location.hash='#/'+h[0]+'/'+h[1]+(h[0]==='p'?'/'+h[2]:'')+'/telao';try{const d=document.documentElement;d.requestFullscreen&&d.requestFullscreen().catch(()=>{})}catch(e){}};
 A.tvExit=()=>{const h=location.hash.replace(/^#\/?/,'').split('/');try{document.fullscreenElement&&document.exitFullscreen().catch(()=>{})}catch(e){}location.hash='#/'+h[0]+'/'+h[1]+(h[0]==='p'?'/'+h[2]:'')+(h[0]==='c'?'/classificacao':'')};
 A.tvNext=()=>{ui.tv.i++;render()};A.tvPause=()=>{ui.tv.pause=!ui.tv.pause;render()};
-setInterval(()=>{if(/\/telao$/.test(location.hash)&&document.querySelector('.tv')&&!ui.tv.pause&&!stack.length&&!document.hidden){ui.tv.i++;render()}},12000);
+let tvHold=0;setInterval(()=>{if(/\/telao$/.test(location.hash)&&document.querySelector('.tv')&&!ui.tv.pause&&!stack.length&&!document.hidden){if(document.querySelector('.tv-cel')&&++tvHold<4)return;tvHold=0;ui.tv.i++;render()}},12000);
 /* ===================== Marcador de pontos =====================
    Uma tela por confronto. Cada toque grava o placar ao vivo no banco (com versão: se outro celular marcou antes,
    este adota o placar do servidor em vez de somar duas vezes). Sem internet, continua marcando e guarda neste aparelho.
