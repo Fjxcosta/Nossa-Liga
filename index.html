@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-ciQ+Obuu7rYICcaloUM4umdnkRkB5b/cJpQfg+1AjaY='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://wevourgmybqckzarhynq.supabase.co http://localhost:*; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-73rQPSwey8PtBxR6/uwq06Jc2p0sCmeINvX2TPafbPU='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://wevourgmybqckzarhynq.supabase.co http://localhost:*; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nossa Liga</title>
 <meta name="theme-color" content="#164734">
@@ -726,7 +726,7 @@ table.cls .posb.lead{background:linear-gradient(180deg,#FFE27A,var(--gold2))!imp
 .fzmd .pill.fzdel{margin-top:8px;color:#B42318}
 .fzm .fznm{background:none;border:0;cursor:pointer;color:#fff;justify-content:center;padding:2px 6px;border-radius:var(--r-sm)}
 .fzm .fznm:focus-visible{outline:2px solid #fff}
-.fzm .mkpan a.pill{display:flex;text-decoration:none;color:#20302A}
+.fzm .mkpan a.pill{display:flex;align-items:center;justify-content:center;text-decoration:none;color:#20302A}
 /* Canastra */
 .cnhd{background:none;border:0;cursor:pointer;padding:0}
 .cnsc{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:6px 14px 0}
@@ -751,7 +751,20 @@ table.cls .posb.lead{background:linear-gradient(180deg,#FFE27A,var(--gold2))!imp
 .cnfin{display:flex;align-items:center;justify-content:center;gap:12px;margin:8px 0;color:var(--g1)}.cnfin div{display:flex;flex-direction:column;min-width:0;max-width:42%}
 .cnfin span{font-size:12px;font-weight:700;color:var(--t2s);overflow-wrap:anywhere}.cnfin b{font-size:28px;font-weight:900;font-variant-numeric:tabular-nums}.cnfin i{font-style:normal;font-weight:900;font-size:22px}
 .fzmd .cnin{display:flex;gap:6px}.fzmd .cnin .inp{flex:1;min-width:0;font-size:22px;font-weight:800;text-align:center}
-.cnpm{flex:none;width:44px;border:1.5px solid var(--line);border-radius:var(--r-md);background:#fff;font-size:20px;font-weight:800;cursor:pointer;color:#20302A}
+.fzmd .cnin .inp::-webkit-outer-spin-button,.fzmd .cnin .inp::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}.fzmd .cnin .inp{-moz-appearance:textfield;appearance:textfield}
+.cndt{display:flex;align-items:center;justify-content:center;gap:2px 3px;margin:2px 0 4px;min-height:16px;flex-wrap:wrap;max-width:100%}.cndt i{flex:none;width:15px;height:15px;border-radius:50%;font-style:normal;font-size:9px;font-weight:900;display:grid;place-items:center;color:#fff}.cndt i.w{background:#22A55A}.cndt i.l{background:#E5383B}.cndt em{font-style:normal;font-size:11px;font-weight:800;opacity:.8;margin-left:2px;white-space:nowrap}
+/* abertura: verde com o logo enquanto carrega (também aparece antes do app terminar de abrir) */
+.spl{position:fixed;inset:0;z-index:50;background:radial-gradient(120% 70% at 50% 38%,#1E7A52 0%,#164734 55%,#0E3D2B 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;text-align:center;padding:0 16px}
+.spl>img{width:112px;height:112px;border-radius:28px;box-shadow:0 14px 40px rgba(0,0,0,.35),0 0 0 1px rgba(255,255,255,.08)}
+.spl>b{font-size:32px;font-weight:900;letter-spacing:-.5px;margin-top:22px}.spl>small{font-size:15px;opacity:.75;margin-top:6px}
+.spl .bar{width:132px;height:4px;border-radius:4px;background:rgba(255,255,255,.15);margin-top:34px;overflow:hidden}.spl .bar i{display:block;width:40%;height:100%;border-radius:4px;background:linear-gradient(90deg,#F2C94C,#F2A900);animation:splbar 1.3s ease-in-out infinite}
+@keyframes splbar{0%{transform:translateX(-100%)}100%{transform:translateX(250%)}}@media (prefers-reduced-motion:reduce){.spl .bar i{animation:none;transform:translateX(70%)}}
+.spl .ft{position:absolute;bottom:34px;left:16px;right:16px;font-size:12px;opacity:.55;letter-spacing:.5px}
+.spl .ft:has(b,button){position:static;opacity:1;font-size:15px;letter-spacing:0;margin-top:26px;display:flex;flex-direction:column;align-items:center;gap:8px;max-width:360px;line-height:1.4}.spl .ft .muted{color:rgba(255,255,255,.8)}
+.spl:has(.ft b,.ft button) .bar{display:none}
+.fzm.tr .mkbx .cndt i{box-shadow:0 0 0 1.5px rgba(255,255,255,.9)}.fzcf{display:flex;align-items:center;justify-content:center;gap:8px;margin:2px 0 6px}.fzcf>div{flex:1;display:flex;justify-content:center}.fzcf small{font-size:11px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;opacity:.6}
+.cnfin .cndt{flex-direction:row!important;align-items:center!important;max-width:none!important}.cnfin .cndt i{font-size:9px}.fzsw .opt{display:flex;gap:10px;align-items:center;border:1.5px solid var(--line);border-radius:var(--r-md);padding:11px 12px;margin-bottom:8px;font-weight:700;cursor:pointer}.fzsw .opt small{display:block;font-weight:600;color:var(--mut,#5C6B63)}.cnlk{display:block;margin:8px auto 0;background:none;border:0;color:#fff;font-weight:800;font-size:14px;text-decoration:underline;cursor:pointer;opacity:.9}
+.mkpan .pill.fzsub{height:auto;min-height:44px;padding:9px 14px;line-height:1.25;flex-direction:column}.mkpan .pill small{display:block;white-space:normal;font-weight:600;font-size:12.5px;opacity:.75;margin-top:2px}
 .fzmd .field.cnf{margin:8px 0 0}.fzmd .field.cnf>span:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cnlb{margin:14px 0 0;font-weight:800;font-size:12.5px;letter-spacing:.5px;color:var(--t2s)}.cnlb small{font-weight:600;letter-spacing:0}
 .cnsum{margin-top:12px;background:#F3F6F4;border-radius:var(--r-md);padding:8px 12px;font-size:14px}
@@ -860,7 +873,7 @@ table.cls .posb.lead{background:linear-gradient(180deg,#FFE27A,var(--gold2))!imp
 </style>
 </head>
 <body>
-<div id="root"></div>
+<div id="root"><div class="spl"><img src="icon-192.png" alt=""><b>Nossa Liga</b><small>Campeonatos · Jogos · Ranking</small><div class="bar"><i></i></div><div class="ft">Carregando…</div></div></div>
 <div class="toasts" id="toasts" aria-live="polite"></div>
 <script>
 'use strict';
@@ -1228,7 +1241,7 @@ async function scoreAdmin(m,sets,by,status){if(by!=='W.O.'&&m.wo)delete m.wo;mut
   else{mut++;if(!r.ok){applyRemote(m,r);return false}m.sets=sets;m.pending=null;m.claims=null;m.rev=r.rev;srvRev.set(m.id,r.rev)}}
  m.status=status||autoStatus(m,sets);m.stRev=m.rev;m.history.push({at:Date.now(),by:by||'organizador',previous:previousSets,sets,status:m.status});const x=findMatch(m.id);if(x)phaseAudit(x.c,x.ph,'update-result',{summary:'Resultado alterado.',roundId:x.r.id,matchId:m.id,previousSets,sets:sets.map(z=>z?[...z]:z),previousStatus,status:m.status});if(x)elimSync(x.ph);if(ws.offline){offPersist();setSync('off')}return true}
 function ensure(key,fn){const root=document.getElementById('root');
- root.innerHTML=`<header class="top">${I.trophy}<span>Gerenciamento de Campeonatos</span></header><div class="vis"><div class="box center" id="ldg">Carregando…</div></div>`;
+ root.innerHTML=`<div class="spl"><img src="icon-192.png" alt=""><b>Nossa Liga</b><small>Campeonatos · Jogos · Ranking</small><div class="bar"><i></i></div><div class="ft" id="ldg">Carregando…</div></div>`;
  if(loading===key)return;loading=key;
  fn().then(()=>{loading=null;loaded=key;render();if(key==='admin'&&!me.must_change)offerMigration()},
   e=>{loading=null;if(!/^(s|p):/.test(key)&&!sess)return render();
@@ -2005,7 +2018,7 @@ function lqBar(t){const o=lqGet(t),n=Object.keys(o.items).length;let h='';
  if(o.conf.length)h+='<div class="offbar" role="alert" style="background:#FDECEC;border-color:#F2A9A4;color:#7A2E2A"><b>Placares não aplicados.</b> <span>'+o.conf.length+' placar(es) guardado(s) sem internet não puderam ser aplicados.</span><span style="flex:1"></span><button class="pill sm" data-a="lqConf">Ver detalhes</button></div>';return h}
 function vVisitor(tk){const c=tk&&db.champs.find(x=>x.shareToken===tk);
  const hp=location.hash.replace(/^#\/?/,'').split('/'),back=hp[0]==='p'?`<a class="vback" href="#/p/${esc(hp[1])}" aria-label="Todos os campeonatos" title="Todos os campeonatos">${I.back||'‹'}</a>`:'';
- const top=`<header class="top">${back}${LOGO}<span>${c?esc(c.name):'Gerenciamento de Campeonatos'}</span><button class="hbtn" data-a="help" style="margin-left:auto" aria-label="Ajuda">${HI.help}<span>Ajuda</span></button>${c?'<button class="pill sm" data-a="tvOpen">Telão</button>':''}</header>`;
+ const top=`<header class="top">${back}${LOGO}<span>${c?esc(c.name):'Nossa Liga'}</span><button class="hbtn" data-a="help" style="margin-left:auto" aria-label="Ajuda">${HI.help}<span>Ajuda</span></button>${c?'<button class="pill sm" data-a="tvOpen">Telão</button>':''}</header>`;
  if(!c)return top+`<div class="vis"><div class="box center">${I.alert}<b>Link inválido ou expirado.</b><span class="muted">Peça um novo link ao organizador do campeonato.</span></div></div>`;
  cur.c=c;const ph=getPhase(c);cur.ph=ph;const v=ui.v;
  const tab=(k,l)=>`<button class="${v.tab===k?'on':''}" data-a="vTab" data-v="${k}">${l}</button>`;
@@ -3516,25 +3529,47 @@ function run(name,d,el,e){if(visitor){if(!VIS.has(name))return}
    Para jogar com os amigos, fora dos campeonatos: nada vai para o banco, não conta para ranking e funciona sem internet.
    Cada jogo fica salvo neste aparelho (se o app fechar, continua de onde parou). O item do menu aparece para quem organiza.
    A tela não depende do carregamento dos dados da liga: abre na hora, mesmo sem rede. */
-const FZK={t:'nl_fz_truco',c:'nl_fz_canastra',pt:'nl_fz_pref_truco',pc:'nl_fz_pref_canastra'};
-const fzGet=k=>{try{const o=JSON.parse(localStorage.getItem(FZK[k]));return o&&typeof o==='object'?o:null}catch(e){return null}};
-const fzPut=(k,o)=>{try{if(o)localStorage.setItem(FZK[k],JSON.stringify(o));else localStorage.removeItem(FZK[k])}catch(e){}};
+const FZK={t:'nl_fz_truco',c:'nl_fz_canastra',pt:'nl_fz_pref_truco',pc:'nl_fz_pref_canastra',cf:'nl_fz_confrontos'};
+// os Marcadores guardam tudo só neste aparelho (chaves nl_fz_*), separado dos campeonatos (gc_*).
+// o jogo de Truco, o de Canastra e o histórico dos confrontos somem sozinhos 2 dias depois do último lançamento.
+const FZ_DIAS=2*24*3600*1000,FZ_JOGO={t:1,c:1};
+const fzGet=k=>{try{const o=JSON.parse(localStorage.getItem(FZK[k]));if(o&&FZ_JOGO[k]&&o.at>0&&Date.now()-o.at>FZ_DIAS){localStorage.removeItem(FZK[k]);return null}return o&&typeof o==='object'?o:null}catch(e){return null}};
+const fzPut=(k,o)=>{try{if(o&&FZ_JOGO[k]){o.at=Date.now();if(!o.gid)o.gid=fzId();fzSync(k,o)}if(o)localStorage.setItem(FZK[k],JSON.stringify(o));else localStorage.removeItem(FZK[k])}catch(e){}};
 // número digitado: aceita "10.000", "-100" e "−100"; até 7 dígitos
 const fzNum=v=>{const s=String(v??'').replace(/[\s.]/g,'').replace(/[−–]/g,'-');return/^-?\d{1,7}$/.test(s)?parseInt(s,10):null};
 const fzF=n=>(n<0?'−':'')+Math.abs(n).toLocaleString('pt-BR');
 const fzNm=o=>Array.isArray(o&&o.n)&&o.n.length===2?o.n.map(x=>clean(x)||'?'):['Nós','Eles'];
 function fzT(){const T=fzGet('t');if(!T||!T.st||!Array.isArray(T.st.s)||!Array.isArray(T.st.p))return null;T.n=fzNm(T);T.bo=T.bo===1?1:3;T.u=Array.isArray(T.u)?T.u:[];return T}
-function fzC(){const C=fzGet('c');if(!C||!Array.isArray(C.r)||!(C.meta>0))return null;C.n=fzNm(C);C.obg=C.obg>0?C.obg:0;C.u=Array.isArray(C.u)?C.u:[];return C}
+function fzC(){const C=fzGet('c');if(!C||!Array.isArray(C.r)||!(C.meta>0))return null;C.n=fzNm(C);C.obg=C.obg>0?C.obg:0;C.u=Array.isArray(C.u)?C.u:[];delete C.h;return C}
 // tela acesa enquanto se marca; apaga sozinha depois de 5 minutos sem nenhum toque ou ao sair do marcador
 var fzWl=null,fzIdle=0;
 async function fzWake(on){clearTimeout(fzIdle);fzIdle=0;try{if(on){fzIdle=setTimeout(()=>fzWake(false),5*60*1000);if(!fzWl&&navigator.wakeLock&&document.visibilityState==='visible'){const w=await navigator.wakeLock.request('screen');if(fzWl||!/^#\/marcadores\/./.test(location.hash)){w.release();return}fzWl=w;w.addEventListener('release',()=>{if(fzWl===w)fzWl=null})}}else if(fzWl){const w=fzWl;fzWl=null;await w.release()}}catch(e){}}
 function fzLeave(){if(fzWl||fzIdle)fzWake(false)}
 document.addEventListener('pointerdown',()=>{if(/^#\/marcadores\/./.test(location.hash))fzWake(true)},true);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&/^#\/marcadores\/./.test(location.hash))fzWake(true)});
-function vFz(sub){return sub==='truco'?fzTrucoHTML():sub==='canastra'?fzCanHTML():fzListHTML()}
+function vFz(sub){fzPurge();return sub==='truco'?fzTrucoHTML():sub==='canastra'?fzCanHTML():fzListHTML()}
 const fzTFim=T=>{const[a,b]=lvWins(T.st),nd=T.bo===1?1:2;return a>=nd||b>=nd};
 const fzTot=C=>C.r.reduce((a,x)=>x.c?[a[0]+x.s[0]+x.c[0],a[1]+x.s[1]+x.c[1]]:a,[0,0]);
 const fzCFim=C=>{const t=fzTot(C);if(Math.max(t[0],t[1])<C.meta||t[0]===t[1])return null;return t[0]>t[1]?0:1};
+// vitórias (1) e derrotas (0) de cada lado no confronto atual; mostra as 5 últimas e o total
+const fzDots=h=>{const v=h.filter(x=>x).length,d=h.length-v;return'<div class="cndt" role="img" aria-label="'+v+' vitória'+(v===1?'':'s')+' e '+d+' derrota'+(d===1?'':'s')+'">'+(h.length?h.slice(-5).map(x=>x?'<i class="w">✓</i>':'<i class="l">✕</i>').join('')+'<em>'+v+'V · '+d+'D</em>':'<em>estreando</em>')+'</div>'};
+// histórico de cada confronto (par de duplas), só neste celular; cada resultado some sozinho depois de 2 dias.
+// a dupla é reconhecida pelo nome, sem diferença de maiúsculas, acentos ou ordem ("Fabio / Tchago" = "tchago / fábio")
+const fzKey=n=>String(n||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().split(/\s*[\/&,+]\s*|\s+e\s+/).map(x=>x.trim().replace(/\s+/g,' ')).filter(Boolean).sort().join('/');
+const fzPair=n=>[fzKey(n[0]),fzKey(n[1])].sort().join(' x ');
+const fzConf=()=>{const o=fzGet('cf'),l=o&&Array.isArray(o.l)?o.l:[],now=Date.now(),v=l.filter(x=>x&&typeof x.p==='string'&&typeof x.w==='string'&&x.t>now-FZ_DIAS&&x.t<now+60000);
+ if(o&&v.length!==l.length)fzPut('cf',v.length?{v:1,l:v}:null);return v};
+// limpeza ao abrir os Marcadores: apaga o que passou de 2 dias
+function fzPurge(){fzGet('t');fzGet('c');fzConf()}
+const fzId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+// quem venceu o jogo todo (truco: a disputa; canastra: a partida); null = ainda não terminou
+const fzWin=(k,o)=>{try{if(k==='c')return fzCFim(o);if(!fzTFim(o))return null;const[a,b]=lvWins(o.st);return a>b?0:1}catch(e){return null}};
+// o resultado entra no histórico no momento em que o jogo termina; corrigir ou desfazer reabre e tira de volta
+function fzSync(k,o){if(!o||!o.gid||!Array.isArray(o.n))return;const l=fzConf(),i=l.findIndex(x=>x.id===o.gid),w=fzWin(k,o),old=i>=0?l[i]:null;
+ const e=w===null?null:{id:o.gid,g:k,p:fzPair(o.n),w:fzKey(o.n[w]),t:old?old.t:Date.now()};
+ if(JSON.stringify(old)===JSON.stringify(e))return;if(i>=0)l.splice(i,1);if(e)l.push(e);fzPut('cf',l.length?{v:1,l:l.slice(-500)}:null)}
+// bolinhas do confronto atual: só os jogos entre essas duas duplas, neste marcador (truco ou canastra)
+const fzHist=(k,o)=>{if(!o.gid){o.gid=fzId();fzPut(k,o)}else fzSync(k,o);const p=fzPair(o.n),n=o.n.map(fzKey),l=fzConf().filter(x=>(x.g||'c')===k&&x.p===p).sort((a,b)=>a.t-b.t);return[0,1].map(i=>l.map(x=>x.w===n[i]?1:0))};
 const fzPend=C=>{const x=C.r[C.r.length-1];return x&&!x.c?C.r.length-1:-1};
 // ----- lista (escolher o marcador)
 function fzListHTML(){const T=fzT(),C=fzC();
@@ -3545,15 +3580,15 @@ function fzListHTML(){const T=fzT(),C=fzC();
  if(C){const t=fzTot(C),f=fzCFim(C)!==null;rc=(f?'Última partida (encerrada)':'Partida em andamento')+': <b>'+esc(C.n[0])+' '+fzF(t[0])+' × '+fzF(t[1])+' '+esc(C.n[1])+'</b> · '+C.r.length+' rodada'+(C.r.length===1?'':'s')}
  return'<div class="fzl"><header class="top">'+(authed()?'<a class="fzbk" href="#/campeonatos" aria-label="Voltar">'+I.back+'</a>':'')+LOGO+'<span class="nname">Nossa Liga</span></header><div class="fzlw"><h1>Marcadores</h1><p class="muted" style="margin:0">Para jogar com os amigos. Não conta para campeonato nem ranking.</p><div class="fzg">'+
   card('truco','tr','♣','Truco','Partida de 12 · truco, seis, nove e doze · mão de onze',rt,T&&fzTFim(T))+
-  card('canastra','cn','♦','Canastra','Soma por rodada (saída + cartas) até a meta que vocês combinarem',rc,C&&fzCFim(C)!==null)+
-  '</div><p class="fzn">Fica salvo só neste celular e funciona sem internet: se fechar o app, continua de onde parou.</p></div></div>'}
+  card('canastra','cn','♦','Canastra','Soma por rodada (pontos + cartas) até a meta que vocês combinarem',rc,C&&fzCFim(C)!==null)+
+  '</div><p class="fzn">Fica salvo só neste celular e funciona sem internet: se fechar o app, continua de onde parou. Os jogos e as vitórias de cada confronto são apagados sozinhos 2 dias depois do último lançamento.</p></div></div>'}
 A.fzReset=async d=>{const k=d.k==='t'?'t':'c',o=k==='t'?fzT():fzC(),fim=o&&(k==='t'?fzTFim(o):fzCFim(o)!==null);
  if(o&&!fim&&!await confirmBox({title:'Começar outro jogo?',msg:'O jogo em andamento será apagado deste celular.',ok:'Apagar e começar',danger:true}))return;
  fzPut(k,null);location.hash='#/marcadores/'+(k==='t'?'truco':'canastra')};
 // ----- telas de começar (nomes e regras)
 const fzNames=n=>'<div class="fzq"><b>Nomes</b><div class="fz2"><input class="inp" name="a" maxlength="30" value="'+esc(n[0])+'" aria-label="Nome do lado 1" autocomplete="off"><input class="inp" name="b" maxlength="30" value="'+esc(n[1])+'" aria-label="Nome do lado 2" autocomplete="off"></div><small>Duplas ou jogadores, como quiserem. Dá para trocar depois tocando no nome.</small></div>';
 const fzShell=(cls,t,sub,body)=>'<div class="fzm fzcfg '+cls+'"><div class="fzw"><div class="mkh"><a class="mkib" href="#/marcadores" aria-label="Voltar">'+I.back+'</a><div class="mkhd"><b>'+t+'</b><small>'+sub+'</small></div><span class="mkib" style="visibility:hidden"></span></div>'+body+'</div></div>';
-const fzRead2=f=>{const n=[clean(f.a.value)||'Nós',clean(f.b.value)||'Eles'];return n[0].toLowerCase()===n[1].toLowerCase()?null:n};
+const fzRead2=f=>{const n=[clean(f.a.value)||'Nós',clean(f.b.value)||'Eles'];return fzKey(n[0])===fzKey(n[1])?null:n};
 function fzTNewHTML(){const P=fzGet('pt')||{},n=fzNm(P),bo=P.bo===1?1:3;
  return fzShell('tr','Truco','novo jogo','<form data-f="fzTStart" class="fzk8" novalidate>'+fzNames(n)+'<div class="fzq"><b>Disputa</b><div class="fzseg"><label><input type="radio" name="bo" value="3"'+(bo===3?' checked':'')+'><span>Melhor de 3</span></label><label><input type="radio" name="bo" value="1"'+(bo===1?' checked':'')+'><span>Partida única</span></label></div></div><p class="err" role="alert"></p><button class="pill fzgo">Começar</button></form>')}
 F.fzTStart=f=>{const n=fzRead2(f);if(!n)return setErr(f,'Use nomes diferentes para os dois lados.');const bo=f.querySelector('[name=bo]:checked')?.value==='1'?1:3;
@@ -3570,11 +3605,17 @@ F.fzCStart=f=>{const n=fzRead2(f);if(!n)return setErr(f,'Use nomes diferentes pa
 A.fzName=d=>{const k=d.k==='t'?'t':'c',o=k==='t'?fzT():fzC();if(!o)return;const i=+d.s?1:0;
  modal(mHead('Trocar nome')+'<form data-f="fzNameF" data-k="'+k+'" data-s="'+i+'" novalidate><label class="field"><span>Nome do lado '+(i+1)+'</span><input class="inp" name="n" maxlength="30" value="'+esc(o.n[i])+'" autocomplete="off" autofocus></label><p class="err" role="alert"></p><button class="pill fzok">Salvar</button></form>',{cls:'fzmd'})};
 F.fzNameF=f=>{const k=f.dataset.k==='t'?'t':'c',i=+f.dataset.s?1:0,o=k==='t'?fzT():fzC();if(!o)return closeModal(true);const v=clean(f.n.value);
- if(!v)return setErr(f,'Informe um nome.');if(v.toLowerCase()===o.n[1-i].toLowerCase())return setErr(f,'Este nome já é do outro lado.');
+ if(!v)return setErr(f,'Informe um nome.');if(fzKey(v)===fzKey(o.n[1-i]))return setErr(f,'Este nome já é do outro lado.');
  o.n[i]=v;fzPut(k,o);const pk=k==='t'?'pt':'pc',P=fzGet(pk)||{};P.n=o.n;fzPut(pk,P);closeModal(true);render()};
 A.fzHide=d=>{const k=d.k==='t'?'t':'c',o=k==='t'?fzT():fzC();if(!o)return;o.hide=true;fzPut(k,o);render()};
 A.fzShow=d=>{const k=d.k==='t'?'t':'c',o=k==='t'?fzT():fzC();if(!o)return;o.hide=false;fzPut(k,o);render()};
-A.fzAgain=d=>{if(d.k==='t'){const T=fzT();if(!T)return;T.st={s:[],p:[0,0],t:1};T.u=[];T.hide=false;fzPut('t',T)}else{const C=fzC();if(!C)return;C.r=[];C.u=[];C.hide=false;fzPut('c',C)}fzWake(true);render()};
+A.fzAgain=d=>{if(d.k==='t'){const T=fzT();if(!T)return;T.gid=fzId();T.st={s:[],p:[0,0],t:1};T.u=[];T.hide=false;fzPut('t',T)}else{const C=fzC();if(!C)return;C.gid=fzId();C.r=[];C.u=[];C.hide=false;fzPut('c',C)}fzWake(true);render()};
+A.fzCSwap=()=>{const C=fzC();if(!C)return;const w=fzCFim(C),out=w===null?1:1-w,N=C.n.map(esc);
+ modal(mHead('Entra outra dupla','As bolinhas mostram só os jogos entre as duas duplas da mesa (dos últimos 2 dias).')+'<form data-f="fzCSwapF" class="fzsw" novalidate><p class="cnlb">QUEM SAI?</p>'+[0,1].map(i=>'<label class="opt"><input type="radio" name="o" value="'+i+'"'+(i===out?' checked':'')+'><span>'+N[i]+(w!==null?'<small>'+(i===w?'venceu esta partida':'perdeu esta partida')+'</small>':'')+'</span></label>').join('')+
+  '<label class="field"><span>Nome de quem entra</span><input class="inp" name="n" maxlength="30" autocomplete="off" placeholder="ex.: Zé / Tonho"></label><p class="err" role="alert"></p><button class="pill fzok">Começar a próxima partida</button></form>',{cls:'fzmd'})};
+F.fzCSwapF=f=>{const C=fzC();if(!C)return closeModal(true);const o=f.querySelector('[name=o]:checked'),i=o&&+o.value?1:0,v=clean(f.n.value);
+ if(!v)return setErr(f,'Informe o nome de quem entra.');if(fzKey(v)===fzKey(C.n[1-i])||fzKey(v)===fzKey(C.n[i]))return setErr(f,'Use um nome diferente das duplas atuais.');
+ C.gid=fzId();C.n[i]=v;C.r=[];C.u=[];C.hide=false;fzPut('c',C);const P=fzGet('pc')||{};P.n=C.n;fzPut('pc',P);closeModal(true);fzWake(true);render();toast(v+' entrou no lugar.')};
 A.fzUndo=d=>{if(d.k==='t'){const T=fzT();if(!T||!T.u.length)return;T.st=JSON.parse(T.u.pop());T.hide=false;fzPut('t',T)}else{const C=fzC();if(!C||!C.u.length)return;C.r=JSON.parse(C.u.pop());C.hide=false;fzPut('c',C)}render()};
 // ----- Truco: as mesmas regras e o mesmo visual do marcador dos campeonatos
 function fzTDo(fn){const T=fzT();if(!T)return;const before=JSON.stringify(T.st),st=JSON.parse(before);fn(st,T);if(JSON.stringify(st)===before)return;
@@ -3585,62 +3626,61 @@ A.fzTru=()=>fzTDo(L=>{const nx={1:3,3:6,6:9,9:12}[L.t];if(nx&&!lvEnd(L)&&L.p[0]!
 A.fzTruX=()=>fzTDo(L=>{L.t=1});
 A.fzNext=()=>fzTDo((L,T)=>{if(fzTFim(T)||!lvEnd(L))return;L.s.push([L.p[0],L.p[1]]);L.p=[0,0];L.t=1});
 function fzTrucoHTML(){const T=fzT();if(!T)return fzTNewHTML();
- const L=T.st,one=T.bo===1,[wa,wb]=lvWins(L),dec=fzTFim(T),end=lvEnd(L),onze=!end&&(L.p[0]===11||L.p[1]===11),val=onze?1:(TRN[L.t]?L.t:1),N=T.n.map(esc);
+ const H=fzHist('t',T),hh=H[0].length,L=T.st,one=T.bo===1,[wa,wb]=lvWins(L),dec=fzTFim(T),end=lvEnd(L),onze=!end&&(L.p[0]===11||L.p[1]===11),val=onze?1:(TRN[L.t]?L.t:1),N=T.n.map(esc);
  const seg=n=>'<div class="mkseg" aria-hidden="true">'+Array.from({length:12},(_,k)=>'<i'+(k<n?' class="on"':'')+'></i>').join('')+'</div>',fal=n=>n>=12?'fechou a partida':'faltam '+(12-n);
- const team=i=>'<div class="mkt"><div class="mkbx'+(L.p[i]>L.p[1-i]?' lead':'')+'"><button type="button" class="mkn fznm" data-a="fzName" data-k="t" data-s="'+i+'" aria-label="Trocar o nome '+N[i]+'">'+N[i]+'<span aria-hidden="true"> ✎</span></button><div class="mkp">'+L.p[i]+'</div>'+seg(L.p[i])+'<div class="mkfal">'+fal(L.p[i])+'</div><button class="mkminus" data-a="fzSub" data-s="'+i+'" '+(L.p[i]?'':'disabled')+' aria-label="Tirar 1 ponto de '+N[i]+'">−</button></div>'+
+ const team=i=>'<div class="mkt"><div class="mkbx'+(L.p[i]>L.p[1-i]?' lead':'')+'"><button type="button" class="mkn fznm" data-a="fzName" data-k="t" data-s="'+i+'" aria-label="Trocar o nome '+N[i]+'">'+N[i]+'<span aria-hidden="true"> ✎</span></button>'+(hh?fzDots(H[i]):'')+'<div class="mkp">'+L.p[i]+'</div>'+seg(L.p[i])+'<div class="mkfal">'+fal(L.p[i])+'</div><button class="mkminus" data-a="fzSub" data-s="'+i+'" '+(L.p[i]?'':'disabled')+' aria-label="Tirar 1 ponto de '+N[i]+'">−</button></div>'+
   '<button class="mkplus'+(val>1?' hot':'')+'" data-a="fzAdd" data-s="'+i+'" '+(end?'disabled':'')+' aria-label="Mão para '+N[i]+': mais '+val+'"><span class="s1">♣</span><big>+'+val+'</big><em>'+(onze?'mão de onze':TRN[val][2])+'</em><span class="s2">♣</span></button></div>';
  const tr=end&&T.hide?'<button class="mktr" data-a="fzShow" data-k="t"><b>'+(dec?'VER RESULTADO':'PRÓXIMA PARTIDA')+'</b></button>'
   :onze?'<div class="mktr off"><div style="flex:1"><b>MÃO DE ONZE</b><small>esta mão vale 1 ponto</small></div></div>'
   :'<button class="mktr'+(L.t>1?' on':'')+'" data-a="fzTru" '+(end||L.t===12?'disabled':'')+' aria-label="'+TRN[val][0]+' '+TRN[val][1]+'"><b>'+TRN[val][0]+'</b><span class="stp">'+[3,6,9,12].map(v=>'<span'+(v===L.t?' class="on"':'')+'>'+v+'</span>').join('')+'</span></button>'+(L.t>1&&!end?'<button class="mkcan" data-a="fzTruX">cancelar aposta (volta a valer 1)</button>':'');
  let pan='';
  if(end&&dec&&!T.hide){const ss=lvSets(L),fin=one?ss[0][0]+' × '+ss[0][1]:wa+' × '+wb;
-  pan='<h3>Fim de jogo</h3><p>'+(wa>wb?N[0]:N[1])+' venceu'+(one?'':' a disputa')+'.</p><div class="mkfin"><span>'+N[0]+'</span>'+fin+'<span>'+N[1]+'</span></div>'+(one?'':'<p class="mkgl">'+ss.map((g,i)=>'Partida '+(i+1)+': '+g[0]+' × '+g[1]).join(' · ')+'</p>')+
-   '<button class="pill" data-a="fzAgain" data-k="t">Novo jogo (mesmos nomes)</button><button class="pill ghost" data-a="fzHide" data-k="t">Voltar e corrigir a marcação</button><a class="pill ghost" href="#/marcadores">Sair</a>'}
+  pan='<h3>Fim de jogo</h3><p>'+(wa>wb?N[0]:N[1])+' venceu'+(one?'':' a disputa')+'.</p><div class="mkfin"><span>'+N[0]+'</span>'+fin+'<span>'+N[1]+'</span></div>'+(hh?'<div class="fzcf"><div>'+fzDots(H[0])+'</div><small>confronto</small><div>'+fzDots(H[1])+'</div></div>':'')+(one?'':'<p class="mkgl">'+ss.map((g,i)=>'Partida '+(i+1)+': '+g[0]+' × '+g[1]).join(' · ')+'</p>')+
+   '<button class="pill" data-a="fzAgain" data-k="t">Novo jogo (mesmas duplas)</button><button class="pill ghost" data-a="fzHide" data-k="t">Voltar e corrigir a marcação</button><a class="pill ghost" href="#/marcadores">Sair</a>'}
  else if(end&&!T.hide){const n=L.s.length+1;pan='<h3>Partida '+n+' encerrada</h3><p>'+(L.p[0]===12?N[0]:N[1])+' venceu a partida '+n+'.</p><div class="mkfin"><span>'+N[0]+'</span>'+L.p[0]+' × '+L.p[1]+'<span>'+N[1]+'</span></div><p class="mkgl">Disputa: '+wa+' × '+wb+'</p><button class="pill" data-a="fzNext">Começar a Partida '+(n+1)+'</button><button class="pill ghost" data-a="fzHide" data-k="t">Voltar e corrigir a marcação</button>'}
  return'<div class="fzm tr"><div class="mkwrap"><div class="mkh"><a class="mkib" href="#/marcadores" aria-label="Sair do marcador">'+I.back+'</a><div class="mkhd"><b>Truco</b><small>Jogo livre · '+(one?'Partida única':'Melhor de 3 · Partida '+Math.min(3,L.s.length+1))+'</small></div><button class="mkib" data-a="fzUndo" data-k="t" '+(T.u.length?'':'disabled')+' aria-label="Desfazer a última marcação">↶</button></div>'+
   (one?'':'<div class="mkb" role="img" aria-label="Partidas '+wa+' × '+wb+'">'+mkPds(L,0,dec,end)+'<small>PARTIDAS</small>'+mkPds(L,1,dec,end)+'</div>')+
   '<div class="mkts">'+team(0)+team(1)+'</div><div class="mkf">'+tr+'</div>'+(pan?'<div class="mkdim"><div class="mkpan">'+pan+'</div></div>':'')+'</div></div>'}
-// ----- Canastra: cada rodada tem a saída (canastras, 3 vermelho; 3 preto negativo) e depois as cartas, que fecham a rodada
+// ----- Canastra: cada rodada tem os pontos (canastras, 3 vermelho; 3 preto negativo) e depois as cartas, que finalizam a rodada
 function fzCDo(fn){const C=fzC();if(!C)return;const before=JSON.stringify(C.r),r=JSON.parse(before);if(fn(r,C)===false)return;if(JSON.stringify(r)===before)return;
  C.u.push(before);if(C.u.length>60)C.u.shift();C.r=r;C.hide=false;fzPut('c',C);render()}
 function fzCanHTML(){const C=fzC();if(!C)return fzCNewHTML();
- const t=fzTot(C),N=C.n.map(esc),w=fzCFim(C),pi=fzPend(C),nr=C.r.length,obg=C.obg;
+ const t=fzTot(C),N=C.n.map(esc),w=fzCFim(C),pi=fzPend(C),nr=C.r.length,obg=C.obg,H=fzHist('c',C),hh=H[0].length;
  const box=i=>{const pct=Math.max(0,Math.min(100,t[i]/C.meta*100)),f=C.meta-t[i];
-  return'<div class="cnbx'+(t[i]>t[1-i]?' ld':'')+'"><button type="button" class="fznm" data-a="fzName" data-k="c" data-s="'+i+'" aria-label="Trocar o nome '+N[i]+'">'+N[i]+'<span aria-hidden="true"> ✎</span></button><div class="cnpt">'+fzF(t[i])+'</div><div class="cnbr"><i style="width:'+pct.toFixed(1)+'%"></i></div><div class="cnfl">'+(f>0?'faltam '+fzF(f):'passou da meta')+'</div>'+
+  return'<div class="cnbx'+(t[i]>t[1-i]?' ld':'')+'"><button type="button" class="fznm" data-a="fzName" data-k="c" data-s="'+i+'" aria-label="Trocar o nome '+N[i]+'">'+N[i]+'<span aria-hidden="true"> ✎</span></button>'+(hh?fzDots(H[i]):'')+'<div class="cnpt">'+fzF(t[i])+'</div><div class="cnbr"><i style="width:'+pct.toFixed(1)+'%"></i></div><div class="cnfl">'+(f>0?'faltam '+fzF(f):'passou da meta')+'</div>'+
    (obg?(t[i]>obg?'<span class="cnob">OBRIGADA</span>':'<span class="cnob n">obrigada acima de '+fzF(obg)+'</span>'):'')+'</div>'};
  const cell=(v,sub)=>'<span class="'+(v<0?'neg':'')+'">'+fzF(v)+'<small>'+sub+'</small></span>';
- const rows=C.r.map((x,i)=>x.c?'<button type="button" class="cnrr" data-a="fzCEdit" data-i="'+i+'" aria-label="Corrigir a '+(i+1)+'ª rodada"><span>'+(i+1)+'ª</span>'+[0,1].map(j=>cell(x.s[j]+x.c[j],'saída '+fzF(x.s[j])+' · cartas '+fzF(x.c[j]))).join('')+'</button>'
-  :'<button type="button" class="cnrr pd" data-a="fzCEdit" data-i="'+i+'" aria-label="Corrigir a saída da '+(i+1)+'ª rodada"><span>'+(i+1)+'ª<small>em jogo</small></span>'+[0,1].map(j=>cell(x.s[j],'saída · falta cartas')).join('')+'</button>').join('');
+ const rows=C.r.map((x,i)=>x.c?'<button type="button" class="cnrr" data-a="fzCEdit" data-i="'+i+'" aria-label="Corrigir a '+(i+1)+'ª rodada"><span>'+(i+1)+'ª</span>'+[0,1].map(j=>cell(x.s[j]+x.c[j],fzF(x.s[j])+' + cartas '+fzF(x.c[j]))).join('')+'</button>'
+  :'<button type="button" class="cnrr pd" data-a="fzCEdit" data-i="'+i+'" aria-label="Corrigir os pontos da '+(i+1)+'ª rodada"><span>'+(i+1)+'ª<small>em jogo</small></span>'+[0,1].map(j=>cell(x.s[j],'faltam as cartas')).join('')+'</button>').join('');
  const tie=t[0]===t[1]&&t[0]>=C.meta;let foot,pan='';
- if(w!==null&&C.hide)foot='<div class="cnwin">🏆 <b>'+N[w]+'</b> venceu</div><button class="cngo" data-a="fzAgain" data-k="c">Nova partida (mesmos nomes)</button>';
- else foot=(tie?'<p class="cntie">Empate acima da meta: joguem mais uma rodada.</p>':'')+(pi>=0?'<button class="cngo" data-a="fzCCartas">Contar cartas da '+(pi+1)+'ª rodada</button>':'<button class="cngo" data-a="fzCSaida">+ Lançar saída da '+(nr+1)+'ª rodada</button>');
- if(w!==null&&!C.hide)pan='<div class="mkdim"><div class="mkpan" style="text-align:center"><div style="font-size:44px;line-height:1" aria-hidden="true">🏆</div><h3 style="margin-top:6px">Fim de partida</h3><p><b>'+N[w]+'</b> passou da meta de '+fzF(C.meta)+'.</p><div class="cnfin"><div><span>'+N[0]+'</span><b>'+fzF(t[0])+'</b></div><i>×</i><div><span>'+N[1]+'</span><b>'+fzF(t[1])+'</b></div></div><p class="mkgl">'+nr+' rodada'+(nr===1?'':'s')+'</p>'+
-  '<button class="pill" data-a="fzAgain" data-k="c">Nova partida (mesmos nomes)</button><button class="pill ghost" data-a="fzHide" data-k="c">Voltar e corrigir uma rodada</button><a class="pill ghost" href="#/marcadores">Sair</a></div></div>';
+ if(w!==null&&C.hide)foot='<div class="cnwin">🏆 <b>'+N[w]+'</b> venceu</div><button class="cngo" data-a="fzAgain" data-k="c">Próxima partida (mesmas duplas)</button><button type="button" class="cnlk" data-a="fzCSwap">Entra outra dupla</button>';
+ else foot=(tie?'<p class="cntie">Empate acima da meta: joguem mais uma rodada.</p>':'')+(pi>=0?'<button class="cngo" data-a="fzCCartas">Finalizar a '+(pi+1)+'ª rodada</button>':'<button class="cngo" data-a="fzCSaida">Lançar pontos da '+(nr+1)+'ª rodada</button>');
+ if(w!==null&&!C.hide)pan='<div class="mkdim"><div class="mkpan" style="text-align:center"><div style="font-size:44px;line-height:1" aria-hidden="true">🏆</div><h3 style="margin-top:6px">Fim de partida</h3><p>'+(Math.min(t[0],t[1])>=C.meta?'As duas passaram da meta de '+fzF(C.meta)+'.<br><b>'+N[w]+'</b> venceu por ter mais pontos (+'+fzF(Math.abs(t[0]-t[1]))+').':'<b>'+N[w]+'</b> passou da meta de '+fzF(C.meta)+'.')+'</p><div class="cnfin"><div><span>'+N[0]+'</span><b>'+fzF(t[0])+'</b>'+fzDots(H[0])+'</div><i>×</i><div><span>'+N[1]+'</span><b>'+fzF(t[1])+'</b>'+fzDots(H[1])+'</div></div><p class="mkgl">'+nr+' rodada'+(nr===1?'':'s')+'</p>'+
+  '<button class="pill" data-a="fzAgain" data-k="c">Próxima partida (mesmas duplas)</button><button class="pill ghost fzsub" data-a="fzCSwap">Entra outra dupla<small>escolha quem sai e digite quem entra</small></button><button class="pill ghost" data-a="fzHide" data-k="c">Voltar e corrigir uma rodada</button><a class="pill ghost" href="#/marcadores">Sair</a></div></div>';
  return'<div class="fzm cn"><div class="fzw"><div class="mkh"><a class="mkib" href="#/marcadores" aria-label="Sair do marcador">'+I.back+'</a><button type="button" class="mkhd cnhd" data-a="fzCCfg" aria-label="Alterar a meta e a obrigada"><b>Canastra</b><small>meta '+fzF(C.meta)+(obg?' · obrigada acima de '+fzF(obg):'')+' ✎</small></button><button class="mkib" data-a="fzUndo" data-k="c" '+(C.u.length?'':'disabled')+' aria-label="Desfazer o último lançamento">↶</button></div>'+
-  '<div class="cnsc">'+box(0)+box(1)+'</div><div class="cnrd"><div class="cnrr hd" aria-hidden="true"><span>Rodada</span><span>'+N[0]+'</span><span>'+N[1]+'</span></div>'+(rows||'<p class="cnem">Nenhuma rodada ainda. Comece lançando a saída da 1ª rodada.</p>')+(nr?'<p class="cnem">toque numa rodada para corrigir ou excluir</p>':'')+'</div><div class="cnft">'+foot+'</div>'+pan+'</div></div>'}
-const fzSum=(n,s)=>'<div class="cnsum"><div class="g3 hd"><span></span><span>'+esc(n[0])+'</span><span>'+esc(n[1])+'</span></div>'+(s?'<div class="g3"><span>Saída</span><span>'+fzF(s[0])+'</span><span>'+fzF(s[1])+'</span></div>':'')+'<div class="g3 t"><span>Total da rodada</span><b></b><b></b></div></div>';
-const fzFld=(nm,lab,v)=>'<label class="field cnf"><span>'+esc(lab)+'</span><span class="cnin"><input class="inp" name="'+nm+'" inputmode="numeric" autocomplete="off" value="'+(v==null?'':v)+'" data-i="fzCSum"><button type="button" class="cnpm" data-a="fzSign" data-n="'+nm+'" aria-label="Trocar o sinal (positivo ou negativo)">±</button></span></label>';
-A.fzSign=(d,el)=>{const f=el.closest('form'),i=f&&f.querySelector('[name="'+d.n+'"]');if(!i)return;const v=i.value.trim();i.value=/^[-−–]/.test(v)?v.slice(1):'-'+v;i.focus();A.fzCSum({},i)};
-// total da rodada enquanto digita (saída + cartas)
+  '<div class="cnsc">'+box(0)+box(1)+'</div><div class="cnrd"><div class="cnrr hd" aria-hidden="true"><span>Rodada</span><span>'+N[0]+'</span><span>'+N[1]+'</span></div>'+(rows||'<p class="cnem">Nenhuma rodada ainda. Comece lançando os pontos da 1ª rodada.</p>')+(nr?'<p class="cnem">toque numa rodada para corrigir ou excluir</p>':'')+'</div><div class="cnft">'+foot+'</div>'+pan+'</div></div>'}
+const fzSum=(n,s)=>'<div class="cnsum"><div class="g3 hd"><span></span><span>'+esc(n[0])+'</span><span>'+esc(n[1])+'</span></div>'+(s?'<div class="g3"><span>Pontos</span><span>'+fzF(s[0])+'</span><span>'+fzF(s[1])+'</span></div>':'')+'<div class="g3 t"><span>Total da rodada</span><b></b><b></b></div></div>';
+const fzFld=(nm,lab,v)=>'<label class="field cnf"><span>'+esc(lab)+'</span><span class="cnin"><input class="inp" type="number" step="1" name="'+nm+'" autocomplete="off" value="'+(v==null?'':v)+'" data-i="fzCSum"></span></label>';
+// total da rodada enquanto digita (pontos + cartas)
 A.fzCSum=(d,el)=>{const f=el&&el.closest('form'),o=f&&f.querySelector('.cnsum b');if(!o||!f.ca)return;
  const s=f.a?[fzNum(f.a.value)||0,fzNum(f.b.value)||0]:[+f.dataset.s0||0,+f.dataset.s1||0],c=[fzNum(f.ca.value)||0,fzNum(f.cb.value)||0];
  f.querySelectorAll('.cnsum b').forEach((x,i)=>{const v=s[i]+c[i];x.textContent=fzF(v);x.classList.toggle('neg',v<0)})};
 A.fzCSaida=()=>{const C=fzC();if(!C||fzPend(C)>=0||fzCFim(C)!==null)return;const n=C.r.length+1;
- modal(mHead(n+'ª rodada · Saída','Pontos de canastras e 3 vermelho. O 3 preto tira pontos: use o ± para deixar negativo.')+'<form data-f="fzCSaidaF" novalidate><div class="fz2">'+fzFld('a',C.n[0])+fzFld('b',C.n[1])+'</div><p class="err" role="alert"></p><button class="pill fzok">Salvar saída</button><p class="muted" style="text-align:center;margin:10px 0 0;font-size:13px">As cartas você lança depois, quando contar.</p></form>',{cls:'fzmd'})};
+ modal(mHead(n+'ª rodada · Pontos','Canastras e 3 vermelho. O 3 preto tira pontos: digite com o sinal de menos (ex.: −100).')+'<form data-f="fzCSaidaF" novalidate><div class="fz2">'+fzFld('a',C.n[0])+fzFld('b',C.n[1])+'</div><p class="err" role="alert"></p><button class="pill fzok">Salvar pontos</button><p class="muted" style="text-align:center;margin:10px 0 0;font-size:13px">As cartas você lança depois, em "Finalizar a rodada".</p></form>',{cls:'fzmd'})};
 F.fzCSaidaF=f=>{const a=fzNum(f.a.value),b=fzNum(f.b.value);if(a===null||b===null)return setErr(f,'Informe os pontos dos dois lados (pode ser 0).');
  closeModal(true);fzCDo(r=>{if(r.length&&!r[r.length-1].c)return false;r.push({s:[a,b],c:null})})};
 A.fzCCartas=()=>{const C=fzC();if(!C)return;const i=fzPend(C);if(i<0)return;const x=C.r[i];
- modal(mHead((i+1)+'ª rodada · Cartas','Contagem das cartas de cada lado.')+'<form data-f="fzCCartasF" data-s0="'+x.s[0]+'" data-s1="'+x.s[1]+'" novalidate><div class="fz2">'+fzFld('ca',C.n[0])+fzFld('cb',C.n[1])+'</div>'+fzSum(C.n,x.s)+'<p class="err" role="alert"></p><button class="pill fzok">Fechar rodada</button></form>',{cls:'fzmd'});
+ modal(mHead('Finalizar a '+(i+1)+'ª rodada','Pontos das cartas de cada lado. Ao salvar, a rodada termina.')+'<form data-f="fzCCartasF" data-s0="'+x.s[0]+'" data-s1="'+x.s[1]+'" novalidate><div class="fz2">'+fzFld('ca',C.n[0])+fzFld('cb',C.n[1])+'</div>'+fzSum(C.n,x.s)+'<p class="err" role="alert"></p><button class="pill fzok">Finalizar rodada</button></form>',{cls:'fzmd'});
  A.fzCSum({},document.querySelector('[data-f=fzCCartasF] [name=ca]'))};
 F.fzCCartasF=f=>{const a=fzNum(f.ca.value),b=fzNum(f.cb.value);if(a===null||b===null)return setErr(f,'Informe as cartas dos dois lados (pode ser 0).');
  closeModal(true);fzCDo(r=>{const x=r[r.length-1];if(!x||x.c)return false;x.c=[a,b]})};
 A.fzCEdit=d=>{const C=fzC();if(!C)return;const i=+d.i,x=C.r[i];if(!x)return;const last=i===C.r.length-1;
- modal(mHead('Corrigir '+(i+1)+'ª rodada','Altere o que estiver errado. O placar é recalculado na hora.')+'<form data-f="fzCEditF" data-r="'+i+'" novalidate><p class="cnlb">SAÍDA</p><div class="fz2">'+fzFld('a',C.n[0],x.s[0])+fzFld('b',C.n[1],x.s[1])+'</div>'+
+ modal(mHead('Corrigir '+(i+1)+'ª rodada','Altere o que estiver errado. O placar é recalculado na hora.')+'<form data-f="fzCEditF" data-r="'+i+'" novalidate><p class="cnlb">PONTOS</p><div class="fz2">'+fzFld('a',C.n[0],x.s[0])+fzFld('b',C.n[1],x.s[1])+'</div>'+
   '<p class="cnlb">CARTAS'+(x.c?'':' <small>(ainda não contadas'+(last?': pode deixar em branco':'')+')</small>')+'</p><div class="fz2">'+fzFld('ca',C.n[0],x.c?x.c[0]:null)+fzFld('cb',C.n[1],x.c?x.c[1]:null)+'</div>'+
   fzSum(C.n)+'<p class="err" role="alert"></p><button class="pill fzok">Salvar correção</button><button type="button" class="pill ghost fzdel" data-a="fzCDel" data-i="'+i+'">Excluir esta rodada</button></form>',{cls:'fzmd',guard:true});
  A.fzCSum({},document.querySelector('[data-f=fzCEditF] [name=a]'))};
 F.fzCEditF=f=>{const i=+f.dataset.r,a=fzNum(f.a.value),b=fzNum(f.b.value),ca=f.ca.value.trim(),cb=f.cb.value.trim();
- if(a===null||b===null)return setErr(f,'Informe a saída dos dois lados (pode ser 0).');const C=fzC();if(!C||!C.r[i])return closeModal(true);let c=null;
+ if(a===null||b===null)return setErr(f,'Informe os pontos dos dois lados (pode ser 0).');const C=fzC();if(!C||!C.r[i])return closeModal(true);let c=null;
  if(ca||cb){const x=fzNum(ca),y=fzNum(cb);if(x===null||y===null)return setErr(f,'Informe as cartas dos dois lados (pode ser 0).');c=[x,y]}
  else if(i!==C.r.length-1)return setErr(f,'Informe as cartas dos dois lados (pode ser 0).');
  closeModal(true);fzCDo(r=>{if(!r[i])return false;r[i]={s:[a,b],c}});toast('Rodada corrigida.')};
@@ -3649,7 +3689,7 @@ A.fzCDel=async d=>{const i=+d.i;if(!await confirmBox({title:'Excluir a '+(i+1)+'
 A.fzCCfg=()=>{const C=fzC();if(!C)return;modal(mHead('Regras da partida')+'<form data-f="fzCCfgF" novalidate>'+fzRules(C.meta,C.obg)+'<p class="err" role="alert"></p><button class="pill fzok">Salvar</button></form>',{cls:'fzmd'})};
 F.fzCCfgF=f=>{const o=fzRulesRead(f);if(typeof o==='string')return setErr(f,o);const C=fzC();if(!C)return closeModal(true);
  C.meta=o.meta;C.obg=o.obg;C.hide=false;fzPut('c',C);const P=fzGet('pc')||{};P.meta=o.meta;P.obg=o.obg;fzPut('pc',P);closeModal(true);render()};
-['fzReset','fzName','fzHide','fzShow','fzAgain','fzUndo','fzAdd','fzSub','fzTru','fzTruX','fzNext','fzSign','fzCSum','fzCSaida','fzCCartas','fzCEdit','fzCDel','fzCCfg'].forEach(n=>READ.add(n));
+['fzReset','fzName','fzHide','fzShow','fzAgain','fzUndo','fzAdd','fzSub','fzTru','fzTruX','fzNext','fzCSum','fzCSwap','fzCSaida','fzCCartas','fzCEdit','fzCDel','fzCCfg'].forEach(n=>READ.add(n));
 document.addEventListener('click',e=>{const link=e.target.closest('.side a');if(link)document.body.classList.remove('nav');const el=e.target.closest('[data-a]');if(!el||el.disabled)return;
  if(el.tagName==='BUTTON')e.preventDefault();if(el.dataset.close)closeModal(true);run(el.dataset.a,el.dataset,el,e)});
 document.addEventListener('change',e=>{const el=e.target.closest('[data-c]');el&&run(el.dataset.c,el.dataset,el,e)});
